@@ -1,0 +1,47 @@
+[run.sh] WANDB_MODE=disabled
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:241: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(terminated, (bool, np.bool8)):
+########################
+logging outputs to  homework/hw1_2023_imitation_learning_bc_dagger/cs285/scripts/../../data/q1_bc_Hopper_Hopper-v4_06-11-2026_18-51-23
+########################
+GPU not detected. Defaulting to CPU.
+Loading expert policy from... cs285/policies/experts/Hopper.pkl
+obs (1, 11) (1, 11)
+Done restoring expert policy...
+
+
+********** Iteration 0 ************
+
+Collecting data to be used for training...
+expert data kept: 250 transitions
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : 2.749 0.823 -0.647 -1.788 -2.642 -3.485 -3.947 -4.278 -4.547 -4.761
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 1021.2991333007812
+Eval_StdReturn : 258.630126953125
+Eval_MaxReturn : 1486.1912841796875
+Eval_MinReturn : 724.5618896484375
+Eval_AverageEpLen : 339.0
+Train_AverageReturn : 3717.5129936182307
+Train_StdReturn : 0.3530361779417035
+Train_MaxReturn : 3717.8660297961724
+Train_MinReturn : 3717.159957440289
+Train_AverageEpLen : 1000.0
+Training Loss : -4.8503217697143555
+Train_EnvstepsSoFar : 0
+TimeSinceStart : 5.128855228424072
+Initial_DataCollection_AverageReturn : 3717.5129936182307
+Done logging...
+
+

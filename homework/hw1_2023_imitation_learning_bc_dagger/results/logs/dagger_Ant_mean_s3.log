@@ -1,0 +1,326 @@
+[run.sh] WANDB_MODE=disabled
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:241: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(terminated, (bool, np.bool8)):
+########################
+logging outputs to  homework/hw1_2023_imitation_learning_bc_dagger/cs285/scripts/../../data/q2_dagger_Ant_Ant-v4_06-11-2026_20-06-37
+########################
+GPU not detected. Defaulting to CPU.
+Loading expert policy from... cs285/policies/experts/Ant.pkl
+obs (1, 111) (1, 111)
+Done restoring expert policy...
+
+
+********** Iteration 0 ************
+
+Collecting data to be used for training...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : 5.458 1.461 -2.395 -5.998 -9.178 -11.650 -13.544 -14.647 -15.503 -16.159
+PolicyStd : 0.030 0.036 0.049 0.041 0.031 0.020 0.045 0.023
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4716.28271484375
+Eval_StdReturn : 57.37306594848633
+Eval_MaxReturn : 4786.0009765625
+Eval_MinReturn : 4624.7021484375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4681.891673935816
+Train_StdReturn : 30.70862278765526
+Train_MaxReturn : 4712.600296723471
+Train_MinReturn : 4651.18305114816
+Train_AverageEpLen : 1000.0
+Training Loss : -15.989706993103027
+Train_EnvstepsSoFar : 0
+TimeSinceStart : 5.248493909835815
+Initial_DataCollection_AverageReturn : 4681.891673935816
+Done logging...
+
+
+
+
+********** Iteration 1 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -16.454 -16.832 -17.285 -17.199 -17.919 -18.282 -18.003 -18.716 -18.796 -18.926
+PolicyStd : 0.022 0.026 0.032 0.029 0.022 0.014 0.031 0.015
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4669.85498046875
+Eval_StdReturn : 48.46086120605469
+Eval_MaxReturn : 4709.560546875
+Eval_MinReturn : 4581.734375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4842.0322265625
+Train_StdReturn : 0.0
+Train_MaxReturn : 4842.0322265625
+Train_MinReturn : 4842.0322265625
+Train_AverageEpLen : 1000.0
+Training Loss : -19.289249420166016
+Train_EnvstepsSoFar : 1000
+TimeSinceStart : 12.123389959335327
+Done logging...
+
+
+
+
+********** Iteration 2 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -18.721 -18.738 -19.326 -19.251 -19.668 -19.631 -19.309 -19.827 -20.125 -19.527
+PolicyStd : 0.021 0.023 0.032 0.028 0.022 0.013 0.030 0.014
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4700.67578125
+Eval_StdReturn : 41.865028381347656
+Eval_MaxReturn : 4755.583984375
+Eval_MinReturn : 4651.650390625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4632.1240234375
+Train_StdReturn : 0.0
+Train_MaxReturn : 4632.1240234375
+Train_MinReturn : 4632.1240234375
+Train_AverageEpLen : 1000.0
+Training Loss : -19.995689392089844
+Train_EnvstepsSoFar : 2000
+TimeSinceStart : 17.991786241531372
+Done logging...
+
+
+
+
+********** Iteration 3 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -19.400 -19.887 -19.701 -19.761 -19.781 -19.588 -20.032 -19.845 -20.409 -20.222
+PolicyStd : 0.018 0.020 0.027 0.023 0.018 0.012 0.025 0.014
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4683.3212890625
+Eval_StdReturn : 130.76702880859375
+Eval_MaxReturn : 4799.3701171875
+Eval_MinReturn : 4444.3349609375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4537.689453125
+Train_StdReturn : 0.0
+Train_MaxReturn : 4537.689453125
+Train_MinReturn : 4537.689453125
+Train_AverageEpLen : 1000.0
+Training Loss : -20.615503311157227
+Train_EnvstepsSoFar : 3000
+TimeSinceStart : 23.443721055984497
+Done logging...
+
+
+
+
+********** Iteration 4 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -19.258 -20.670 -19.948 -20.574 -20.415 -20.657 -20.584 -20.050 -20.684 -20.595
+PolicyStd : 0.018 0.021 0.026 0.022 0.017 0.011 0.025 0.013
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4673.56103515625
+Eval_StdReturn : 68.79058837890625
+Eval_MaxReturn : 4785.21875
+Eval_MinReturn : 4593.6533203125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4581.6650390625
+Train_StdReturn : 0.0
+Train_MaxReturn : 4581.6650390625
+Train_MinReturn : 4581.6650390625
+Train_AverageEpLen : 1000.0
+Training Loss : -21.658676147460938
+Train_EnvstepsSoFar : 4000
+TimeSinceStart : 29.184452772140503
+Done logging...
+
+
+
+
+********** Iteration 5 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -20.354 -20.459 -20.841 -20.178 -19.945 -21.370 -20.884 -20.607 -21.362 -20.927
+PolicyStd : 0.016 0.019 0.025 0.022 0.017 0.011 0.023 0.012
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4749.3427734375
+Eval_StdReturn : 91.52760314941406
+Eval_MaxReturn : 4844.6552734375
+Eval_MinReturn : 4592.146484375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4787.04052734375
+Train_StdReturn : 0.0
+Train_MaxReturn : 4787.04052734375
+Train_MinReturn : 4787.04052734375
+Train_AverageEpLen : 1000.0
+Training Loss : -21.546762466430664
+Train_EnvstepsSoFar : 5000
+TimeSinceStart : 35.58478617668152
+Done logging...
+
+
+
+
+********** Iteration 6 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -21.064 -20.786 -21.195 -21.011 -20.848 -21.233 -20.803 -21.148 -21.229 -20.988
+PolicyStd : 0.016 0.018 0.024 0.021 0.017 0.010 0.023 0.012
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4757.45068359375
+Eval_StdReturn : 56.48382568359375
+Eval_MaxReturn : 4849.3154296875
+Eval_MinReturn : 4703.02001953125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4712.02099609375
+Train_StdReturn : 0.0
+Train_MaxReturn : 4712.02099609375
+Train_MinReturn : 4712.02099609375
+Train_AverageEpLen : 1000.0
+Training Loss : -22.172513961791992
+Train_EnvstepsSoFar : 6000
+TimeSinceStart : 42.4115514755249
+Done logging...
+
+
+
+
+********** Iteration 7 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -21.233 -21.352 -21.209 -20.560 -21.969 -20.465 -21.768 -21.296 -20.910 -21.149
+PolicyStd : 0.015 0.018 0.025 0.021 0.016 0.010 0.024 0.012
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4635.27099609375
+Eval_StdReturn : 91.43277740478516
+Eval_MaxReturn : 4765.431640625
+Eval_MinReturn : 4478.97314453125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4796.87841796875
+Train_StdReturn : 0.0
+Train_MaxReturn : 4796.87841796875
+Train_MinReturn : 4796.87841796875
+Train_AverageEpLen : 1000.0
+Training Loss : -21.556594848632812
+Train_EnvstepsSoFar : 7000
+TimeSinceStart : 48.33560061454773
+Done logging...
+
+
+
+
+********** Iteration 8 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -21.403 -21.494 -21.421 -21.478 -21.484 -21.290 -21.736 -21.795 -21.113 -21.523
+PolicyStd : 0.016 0.017 0.024 0.020 0.016 0.010 0.022 0.011
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4651.7158203125
+Eval_StdReturn : 142.67897033691406
+Eval_MaxReturn : 4883.0380859375
+Eval_MinReturn : 4467.82568359375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4662.2451171875
+Train_StdReturn : 0.0
+Train_MaxReturn : 4662.2451171875
+Train_MinReturn : 4662.2451171875
+Train_AverageEpLen : 1000.0
+Training Loss : -21.606101989746094
+Train_EnvstepsSoFar : 8000
+TimeSinceStart : 54.21967148780823
+Done logging...
+
+
+
+
+********** Iteration 9 ************
+
+Collecting data to be used for training...
+
+Relabelling collected observations with labels from an expert policy...
+
+Training agent using sampled data from replay buffer...
+TrainLossCurve : -21.863 -21.471 -21.487 -21.376 -21.823 -20.899 -21.744 -21.573 -20.991 -22.011
+PolicyStd : 0.015 0.017 0.022 0.019 0.014 0.010 0.021 0.011
+
+Beginning logging procedure...
+
+Collecting data for eval...
+Eval_AverageReturn : 4601.14990234375
+Eval_StdReturn : 117.95987701416016
+Eval_MaxReturn : 4773.0625
+Eval_MinReturn : 4422.2568359375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4906.75
+Train_StdReturn : 0.0
+Train_MaxReturn : 4906.75
+Train_MinReturn : 4906.75
+Train_AverageEpLen : 1000.0
+Training Loss : -21.839941024780273
+Train_EnvstepsSoFar : 9000
+TimeSinceStart : 59.203423500061035
+Done logging...
+
+

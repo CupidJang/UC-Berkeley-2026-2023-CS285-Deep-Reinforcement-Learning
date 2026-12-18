@@ -1,0 +1,16 @@
+{
+"Eval_AverageEpLen": 10,
+"Eval_AverageReturn": 10,
+"Eval_MaxReturn": 10,
+"Eval_MinReturn": 10,
+"Eval_StdReturn": 10,
+"Initial_DataCollection_AverageReturn": 1,
+"TimeSinceStart": 10,
+"Train_AverageEpLen": 10,
+"Train_AverageReturn": 10,
+"Train_EnvstepsSoFar": 10,
+"Train_MaxReturn": 10,
+"Train_MinReturn": 10,
+"Train_StdReturn": 10,
+"Training_Loss": 10
+}
