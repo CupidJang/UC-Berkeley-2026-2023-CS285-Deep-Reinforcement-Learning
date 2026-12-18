@@ -1,0 +1,189 @@
+{
+ "spec": {
+  "slug": "cs285-hw5-s6a",
+  "device": "gpu",
+  "hours": 12.0,
+  "deadline_s": 42588,
+  "torch": "2.9.1",
+  "compile": true,
+  "tqdm_interval": 60.0,
+  "datasets": [
+   "cube-single-play-v0",
+   "antsoccer-arena-navigate-v0",
+   "antmaze-medium-navigate-v0"
+  ],
+  "check_envs": [
+   "cube-single-play-singletask-task1-v0",
+   "antsoccer-arena-navigate-singletask-task1-v0",
+   "antmaze-medium-navigate-singletask-task1-v0"
+  ],
+  "resume": null,
+  "built_at_kst": "2026-12-12 15:03"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1084       26552           1        4918       31014",
+  "disk": "/dev/loop2       20G  400K   20G   1% /kaggle/working\noverlay         8.0T  5.6T  2.5T  70% /",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.0
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 71.4
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 88.5
+  },
+  "total_s": 165.0
+ },
+ "data": {
+  "s": 26.4,
+  "tail": "5<00:00, 39.6MB/s]\nantmaze-medium-navigate-v0.npz:  87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 202M/232M [00:05<00:00, 39.7MB/s]\nantmaze-medium-navigate-v0.npz:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 207M/232M [00:05<00:00, 39.8MB/s]\nantmaze-medium-navigate-v0.npz:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 212M/232M [00:05<00:00, 40.0MB/s]\nantmaze-medium-navigate-v0.npz:  93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 217M/232M [00:05<00:00, 40.2MB/s]\nantmaze-medium-navigate-v0.npz:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 222M/232M [00:05<00:00, 40.3MB/s]\nantmaze-medium-navigate-v0.npz:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 227M/232M [00:05<00:00, 40.5MB/s]\nantmaze-medium-navigate-v0.npz: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 232M/232M [00:06<00:00, 40.2MB/s]\nDownloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0-val.npz\n\nantmaze-medium-navigate-v0-val.npz:   0%|          | 0/24347849 [00:00<?, ?it/s]\nantmaze-medium-navigate-v0-val.npz:   0%|          | 54.7k/23.2M [00:00<00:52, 463kB/s]\nantmaze-medium-navigate-v0-val.npz:   1%|          | 283k/23.2M [00:00<00:19, 1.26MB/s]\nantmaze-medium-navigate-v0-val.npz:   4%|\u258d         | 1.02M/23.2M [00:00<00:06, 3.44MB/s]\nantmaze-medium-navigate-v0-val.npz:  17%|\u2588\u258b        | 4.06M/23.2M [00:00<00:01, 11.7MB/s]\nantmaze-medium-navigate-v0-val.npz:  37%|\u2588\u2588\u2588\u258b      | 8.69M/23.2M [00:00<00:00, 22.9MB/s]\nantmaze-medium-navigate-v0-val.npz:  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 13.4M/23.2M [00:00<00:00, 29.6MB/s]\nantmaze-medium-navigate-v0-val.npz:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 20.7M/23.2M [00:00<00:00, 43.4MB/s]\nantmaze-medium-navigate-v0-val.npz: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 23.2M/23.2M [00:00<00:00, 27.4MB/s]",
+  "files": "total 878836\ndrwxr-xr-x 2 root root      4096 Dec 12 06:07 .\ndrwxr-xr-x 3 root root      4096 Dec 12 06:06 ..\n-rw-r--r-- 1 root root 243203590 Dec 12 06:07 antmaze-medium-navigate-v0.npz\n-rw-r--r-- 1 root root  24347849 Dec 12 06:07 antmaze-medium-navigate-v0-val.npz\n-rw-r--r-- 1 root root 318056829 Dec 12 06:07 antsoccer-arena-navigate-v0.npz\n-rw-r--r-- 1 root root  31884010 Dec 12 06:07 antsoccer-arena-navigate-v0-val.npz\n-rw-r--r-- 1 root root 256728298 Dec 12 06:06 cube-single-play-v0.npz\n-rw-r--r-- 1 root root  25687020 Dec 12 06:06 cube-single-play-v0-val.npz",
+  "du": "859M\t/root/.ogbench/data"
+ },
+ "checks": {
+  "env": "python 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\nnumpy 1.26.4 | ogbench ? | gymnasium 1.4.0 | mujoco 3.4.0 | wandb 0.23.1 | modal 1.6.3\ndevices ['Tesla T4', 'Tesla T4']\nmlp ok cuda:0 (256, 8)\nmlp ok cuda:1 (256, 8)\nhw5 imports ok: ['fql', 'iql', 'sacbc'] ['fql', 'iql', 'sacbc']\ncube-single-play-singletask-task1-v0: obs (1000000, 28) float32 act (1000000, 5) reward_set [-1.0, 0.0] max_episode_steps 200 load 5.0s maxrss 2176MB\nantsoccer-arena-navigate-singletask-task1-v0: obs (1000000, 42) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.7s maxrss 2237MB\nantmaze-medium-navigate-singletask-task1-v0: obs (1000000, 29) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 1.9s maxrss 2237MB",
+  "env_s": 25.6
+ },
+ "resume": {},
+ "jobs": [
+  {
+   "name": "fqlcube-a100",
+   "cmd": "/tmp/hw5/src/scripts/run.py --run_group=q3 --base_config=fql --seed=0 --env_name=cube-single-play-singletask-task1-v0 --alpha=100 --which_gpu=0",
+   "slot": 1,
+   "threads": 1,
+   "cuda_visible_devices": "1",
+   "device_line": "GPU id 0",
+   "resumed": false,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25672.2,
+   "last_step": 1000001,
+   "last_it_s": 39.01,
+   "peak_rss_mb": 2465,
+   "exp_dir": "exp/q3/sd0_fql_cube-single-play-singletask-task1-v0_a100.0",
+   "exp_files": [
+    "agent.pt",
+    "checkpoint.pt",
+    "eval.csv",
+    "flags.json",
+    "log.pkl",
+    "train.csv",
+    "wandb_run.json"
+   ],
+   "checkpoint": "completed 1000001",
+   "eval_last": {
+    "eval/success_rate": "0.96",
+    "step": "1000000"
+   }
+  },
+  {
+   "name": "fqlcube-a300",
+   "cmd": "/tmp/hw5/src/scripts/run.py --run_group=q3 --base_config=fql --seed=0 --env_name=cube-single-play-singletask-task1-v0 --alpha=300 --which_gpu=0",
+   "slot": 2,
+   "threads": 1,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "resumed": false,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25792.0,
+   "last_step": 1000001,
+   "last_it_s": 38.83,
+   "peak_rss_mb": 2464,
+   "exp_dir": "exp/q3/sd0_fql_cube-single-play-singletask-task1-v0_a300.0",
+   "exp_files": [
+    "agent.pt",
+    "checkpoint.pt",
+    "eval.csv",
+    "flags.json",
+    "log.pkl",
+    "train.csv",
+    "wandb_run.json"
+   ],
+   "checkpoint": "completed 1000001",
+   "eval_last": {
+    "eval/success_rate": "1.0",
+    "step": "1000000"
+   }
+  },
+  {
+   "name": "fqlcube-a1000",
+   "cmd": "/tmp/hw5/src/scripts/run.py --run_group=q3 --base_config=fql --seed=0 --env_name=cube-single-play-singletask-task1-v0 --alpha=1000 --which_gpu=0",
+   "slot": 3,
+   "threads": 1,
+   "cuda_visible_devices": "1",
+   "device_line": "GPU id 0",
+   "resumed": false,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25839.4,
+   "last_step": 1000001,
+   "last_it_s": 38.76,
+   "peak_rss_mb": 2459,
+   "exp_dir": "exp/q3/sd0_fql_cube-single-play-singletask-task1-v0_a1000.0",
+   "exp_files": [
+    "agent.pt",
+    "checkpoint.pt",
+    "eval.csv",
+    "flags.json",
+    "log.pkl",
+    "train.csv",
+    "wandb_run.json"
+   ],
+   "checkpoint": "completed 1000001",
+   "eval_last": {
+    "eval/success_rate": "1.0",
+    "step": "1000000"
+   }
+  },
+  {
+   "name": "fqlcube-a30",
+   "cmd": "/tmp/hw5/src/scripts/run.py --run_group=q3 --base_config=fql --seed=0 --env_name=cube-single-play-singletask-task1-v0 --alpha=30 --which_gpu=0",
+   "slot": 0,
+   "threads": 1,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "resumed": false,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25950.6,
+   "last_step": 1000001,
+   "last_it_s": 38.58,
+   "peak_rss_mb": 2467,
+   "exp_dir": "exp/q3/sd0_fql_cube-single-play-singletask-task1-v0_a30.0",
+   "exp_files": [
+    "agent.pt",
+    "checkpoint.pt",
+    "eval.csv",
+    "flags.json",
+    "log.pkl",
+    "train.csv",
+    "wandb_run.json"
+   ],
+   "checkpoint": "completed 1000001",
+   "eval_last": {
+    "eval/success_rate": "0.6",
+    "step": "1000000"
+   }
+  }
+ ],
+ "sys_mem_used_peak_mb": 11392,
+ "elapsed_s": 26169.6,
+ "done": true
+}

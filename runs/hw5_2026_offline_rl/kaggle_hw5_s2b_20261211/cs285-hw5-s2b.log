@@ -1,0 +1,348 @@
+[{"stream_name":"stdout","time":4967.770329378,"data":"{\n"}
+,{"stream_name":"stdout","time":4967.77038426,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":4967.770389348,"data":"  \"slug\": \"cs285-hw5-s2b\",\n"}
+,{"stream_name":"stdout","time":4967.770393466,"data":"  \"device\": \"gpu\",\n"}
+,{"stream_name":"stdout","time":4967.770397175,"data":"  \"hours\": 3.0,\n"}
+,{"stream_name":"stdout","time":4967.770400737,"data":"  \"deadline_s\": 10512,\n"}
+,{"stream_name":"stdout","time":4967.770404456,"data":"  \"torch\": \"2.9.1\",\n"}
+,{"stream_name":"stdout","time":4967.770407935,"data":"  \"compile\": true,\n"}
+,{"stream_name":"stdout","time":4967.770411682,"data":"  \"tqdm_interval\": 60.0,\n"}
+,{"stream_name":"stdout","time":4967.770415481,"data":"  \"datasets\": [\n"}
+,{"stream_name":"stdout","time":4967.770419012,"data":"   \"cube-single-play-v0\",\n"}
+,{"stream_name":"stdout","time":4967.770422613,"data":"   \"antsoccer-arena-navigate-v0\",\n"}
+,{"stream_name":"stdout","time":4967.770426135,"data":"   \"antmaze-medium-navigate-v0\"\n"}
+,{"stream_name":"stdout","time":4967.770429715,"data":"  ],\n"}
+,{"stream_name":"stdout","time":4967.770433158,"data":"  \"check_envs\": [\n"}
+,{"stream_name":"stdout","time":4967.770436952,"data":"   \"cube-single-play-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":4967.770440548,"data":"   \"antsoccer-arena-navigate-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":4967.770444242,"data":"   \"antmaze-medium-navigate-singletask-task1-v0\"\n"}
+,{"stream_name":"stdout","time":4967.7704479,"data":"  ],\n"}
+,{"stream_name":"stdout","time":4967.770451264,"data":"  \"resume\": \"<kaggle-user>/cs285-hw5-exp-s2resume\",\n"}
+,{"stream_name":"stdout","time":4967.770455007,"data":"  \"built_at_kst\": \"2026-12-11 16:20\"\n"}
+,{"stream_name":"stdout","time":4967.770458694,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.770462327,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":4967.770465898,"data":"  \"gpus\": \"Tesla T4, 15360 MiB, 580.178.04\\nTesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":4967.770469718,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":4967.770473348,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098        1086       26515           1        4953       31012\",\n"}
+,{"stream_name":"stdout","time":4967.770477373,"data":"  \"disk\": \"/dev/loop2       20G  416K   20G   1% /kaggle/working\\noverlay         8.0T  5.6T  2.5T  70% /\",\n"}
+,{"stream_name":"stdout","time":4967.770481288,"data":"  \"python_default\": \"Python 3.13.16\"\n"}
+,{"stream_name":"stdout","time":4967.770484762,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.770488073,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":4967.770491694,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":4967.770495105,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770498595,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":4967.770502438,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770505753,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":4967.770509111,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770512791,"data":"   \"s\": 4.3\n"}
+,{"stream_name":"stdout","time":4967.77051622,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770519598,"data":"  \"libgl\": {\n"}
+,{"stream_name":"stdout","time":4967.770523075,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770526673,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":4967.770530075,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770537779,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":4967.77054148,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770545003,"data":"   \"s\": 74.7\n"}
+,{"stream_name":"stdout","time":4967.770548591,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770551949,"data":"  \"torch_cuda\": {\n"}
+,{"stream_name":"stdout","time":4967.770555513,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770558952,"data":"   \"s\": 85.5\n"}
+,{"stream_name":"stdout","time":4967.77056245,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770565837,"data":"  \"total_s\": 164.7\n"}
+,{"stream_name":"stdout","time":4967.770569358,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.770572522,"data":" \"data\": {\n"}
+,{"stream_name":"stdout","time":4967.770575973,"data":"  \"s\": 22.0,\n"}
+,{"stream_name":"stdout","time":4967.770583008,"data":"  \"tail\": \"0, 59.7MB/s]\\nantmaze-medium-navigate-v0.npz:  88%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258a | 203M/232M [00:04\u003c00:00, 52.5MB/s]\\nantmaze-medium-navigate-v0.npz:  91%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588 | 210M/232M [00:04\u003c00:00, 58.9MB/s]\\nantmaze-medium-navigate-v0.npz:  92%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258f| 214M/232M [00:04\u003c00:00, 52.2MB/s]\\nantmaze-medium-navigate-v0.npz:  95%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258c| 221M/232M [00:04\u003c00:00, 58.5MB/s]\\nantmaze-medium-navigate-v0.npz:  97%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258b| 226M/232M [00:04\u003c00:00, 52.0MB/s]\\nantmaze-medium-navigate-v0.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 232M/232M [00:04\u003c00:00, 50.2MB/s]\\nDownloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0-val.npz\\n\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 0/24347849 [00:00\u003c?, ?it/s]\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 54.7k/23.2M [00:00\u003c00:52, 460kB/s]\\nantmaze-medium-navigate-v0-val.npz:   1%|          | 285k/23.2M [00:00\u003c00:19, 1.26MB/s]\\nantmaze-medium-navigate-v0-val.npz:   4%|\\u258d         | 1.01M/23.2M [00:00\u003c00:06, 3.36MB/s]\\nantmaze-medium-navigate-v0-val.npz:  14%|\\u2588\\u258d        | 3.22M/23.2M [00:00\u003c00:02, 8.99MB/s]\\nantmaze-medium-navigate-v0-val.npz:  27%|\\u2588\\u2588\\u258b       | 6.16M/23.2M [00:00\u003c00:01, 14.1MB/s]\\nantmaze-medium-navigate-v0-val.npz:  53%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u258e    | 12.2M/23.2M [00:00\u003c00:00, 25.6MB/s]\\nantmaze-medium-navigate-v0-val.npz:  79%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2589  | 18.4M/23.2M [00:00\u003c00:00, 33.0MB/s]\\nantmaze-medium-navigate-v0-val.npz:  97%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258b| 22.6M/23.2M [00:01\u003c00:00, 32.5MB/s]\\nantmaze-medium-navigate-v0-val.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 23.2M/23.2M [00:01\u003c00:00, 22.8MB/s]\",\n"}
+,{"stream_name":"stdout","time":4967.770605073,"data":"  \"files\": \"total 878836\\ndrwxr-xr-x 2 root root      4096 Dec 11 07:47 .\\ndrwxr-xr-x 3 root root      4096 Dec 11 07:47 ..\\n-rw-r--r-- 1 root root 243203590 Dec 11 07:47 antmaze-medium-navigate-v0.npz\\n-rw-r--r-- 1 root root  24347849 Dec 11 07:47 antmaze-medium-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 318056829 Dec 11 07:47 antsoccer-arena-navigate-v0.npz\\n-rw-r--r-- 1 root root  31884010 Dec 11 07:47 antsoccer-arena-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 256728298 Dec 11 07:47 cube-single-play-v0.npz\\n-rw-r--r-- 1 root root  25687020 Dec 11 07:47 cube-single-play-v0-val.npz\",\n"}
+,{"stream_name":"stdout","time":4967.770610582,"data":"  \"du\": \"859M\\t/root/.ogbench/data\"\n"}
+,{"stream_name":"stdout","time":4967.770614422,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.770620745,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":4967.770624769,"data":"  \"env\": \"python 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\\nnumpy 1.26.4 | ogbench ? | gymnasium 1.4.0 | mujoco 3.4.0 | wandb 0.23.1 | modal 1.6.3\\ndevices ['Tesla T4', 'Tesla T4']\\nmlp ok cuda:0 (256, 8)\\nmlp ok cuda:1 (256, 8)\\nhw5 imports ok: ['fql', 'iql', 'sacbc'] ['fql', 'iql', 'sacbc']\\ncube-single-play-singletask-task1-v0: obs (1000000, 28) float32 act (1000000, 5) reward_set [-1.0, 0.0] max_episode_steps 200 load 4.9s maxrss 2176MB\\nantsoccer-arena-navigate-singletask-task1-v0: obs (1000000, 42) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.7s maxrss 2236MB\\nantmaze-medium-navigate-singletask-task1-v0: obs (1000000, 29) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 1.9s maxrss 2236MB\",\n"}
+,{"stream_name":"stdout","time":4967.770630713,"data":"  \"env_s\": 26.5\n"}
+,{"stream_name":"stdout","time":4967.77063428,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.77063795,"data":" \"resume\": {\n"}
+,{"stream_name":"stdout","time":4967.770641501,"data":"  \"dataset\": \"<kaggle-user>/cs285-hw5-exp-s2resume\",\n"}
+,{"stream_name":"stdout","time":4967.770645122,"data":"  \"tar\": [],\n"}
+,{"stream_name":"stdout","time":4967.770648544,"data":"  \"dirs\": [\n"}
+,{"stream_name":"stdout","time":4967.770652037,"data":"   \"/kaggle/input/datasets/<kaggle-user>/cs285-hw5-exp-s2resume/exp\"\n"}
+,{"stream_name":"stdout","time":4967.770655661,"data":"  ],\n"}
+,{"stream_name":"stdout","time":4967.770659056,"data":"  \"restored\": [\n"}
+,{"stream_name":"stdout","time":4967.77066251,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a1.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770666563,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a1.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770670393,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a1.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770674215,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a10.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770677927,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a10.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770681852,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a10.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770685708,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a3.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770689423,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a3.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770693157,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a3.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770697069,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a30.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770700785,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a30.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770704379,"data":"   \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a30.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.77070803,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a100.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770711722,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a100.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.77071529,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a100.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770722018,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a1000.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770725766,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a1000.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770729418,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a1000.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770733028,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a30.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.7707366,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a30.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.77074046,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a30.0/train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770744075,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a300.0/checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770747692,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a300.0/eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770751495,"data":"   \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a300.0/train.csv\"\n"}
+,{"stream_name":"stdout","time":4967.770755135,"data":"  ]\n"}
+,{"stream_name":"stdout","time":4967.770758411,"data":" },\n"}
+,{"stream_name":"stdout","time":4967.770761672,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":4967.770765032,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.770768383,"data":"   \"name\": \"cube-a1000\",\n"}
+,{"stream_name":"stdout","time":4967.770772064,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=1000 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.770776023,"data":"   \"slot\": 3,\n"}
+,{"stream_name":"stdout","time":4967.770779427,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.77078302,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":4967.770786657,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.7707904,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.770793892,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770797454,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.770801233,"data":"   \"wall_s\": 4650.9,\n"}
+,{"stream_name":"stdout","time":4967.770805048,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.770808818,"data":"   \"last_it_s\": 21.76,\n"}
+,{"stream_name":"stdout","time":4967.770812048,"data":"   \"peak_rss_mb\": 1951,\n"}
+,{"stream_name":"stdout","time":4967.770815298,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a1000.0\",\n"}
+,{"stream_name":"stdout","time":4967.770818848,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.77082203,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770825313,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770829983,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.77083876,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.770841585,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.770843843,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770846083,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.770848386,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.770850634,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.770855627,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.770858053,"data":"    \"eval/success_rate\": \"0.88\",\n"}
+,{"stream_name":"stdout","time":4967.770860445,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.770862727,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.770864862,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770867006,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.770869223,"data":"   \"name\": \"cube-a300\",\n"}
+,{"stream_name":"stdout","time":4967.770871642,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=300 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.77087415,"data":"   \"slot\": 2,\n"}
+,{"stream_name":"stdout","time":4967.770876383,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.770878611,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":4967.770880885,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.770883222,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.770885442,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770887618,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.770889822,"data":"   \"wall_s\": 4689.4,\n"}
+,{"stream_name":"stdout","time":4967.770892042,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.770894297,"data":"   \"last_it_s\": 21.5,\n"}
+,{"stream_name":"stdout","time":4967.770896548,"data":"   \"peak_rss_mb\": 1957,\n"}
+,{"stream_name":"stdout","time":4967.770898796,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a300.0\",\n"}
+,{"stream_name":"stdout","time":4967.770901133,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.770903353,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.77090555,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770907799,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770910037,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.770912568,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.770914832,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770917039,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.770919272,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.770921457,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.77092373,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.770925995,"data":"    \"eval/success_rate\": \"0.84\",\n"}
+,{"stream_name":"stdout","time":4967.770928262,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.77093051,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.770932679,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.770934815,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.770936934,"data":"   \"name\": \"cube-a100\",\n"}
+,{"stream_name":"stdout","time":4967.770939239,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=100 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.770941718,"data":"   \"slot\": 1,\n"}
+,{"stream_name":"stdout","time":4967.770943949,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.770946166,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":4967.770950117,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.770952469,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.770954802,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.770957049,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.770959261,"data":"   \"wall_s\": 4706.9,\n"}
+,{"stream_name":"stdout","time":4967.770961468,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.770963704,"data":"   \"last_it_s\": 21.36,\n"}
+,{"stream_name":"stdout","time":4967.770965941,"data":"   \"peak_rss_mb\": 1960,\n"}
+,{"stream_name":"stdout","time":4967.77096816,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a100.0\",\n"}
+,{"stream_name":"stdout","time":4967.770970511,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.770972716,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770974907,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.770977125,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770979322,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.770981534,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.770983743,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.770985951,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.770988165,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.77099033,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.770992609,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.770994808,"data":"    \"eval/success_rate\": \"1.0\",\n"}
+,{"stream_name":"stdout","time":4967.770997079,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.770999298,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.771001433,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.771003601,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.771005732,"data":"   \"name\": \"cube-a30\",\n"}
+,{"stream_name":"stdout","time":4967.771008012,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=30 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.771012518,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771014857,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.771017084,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":4967.771019328,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.771021578,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.771023893,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771026075,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.771028295,"data":"   \"wall_s\": 4718.0,\n"}
+,{"stream_name":"stdout","time":4967.771030507,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.771032797,"data":"   \"last_it_s\": 21.31,\n"}
+,{"stream_name":"stdout","time":4967.771035023,"data":"   \"peak_rss_mb\": 1967,\n"}
+,{"stream_name":"stdout","time":4967.771037271,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a30.0\",\n"}
+,{"stream_name":"stdout","time":4967.771039617,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.771041917,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771044118,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771048193,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771050477,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.771052696,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.771054923,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771057121,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.771059343,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.771061523,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.771063773,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.771070783,"data":"    \"eval/success_rate\": \"0.48\",\n"}
+,{"stream_name":"stdout","time":4967.771073182,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.77107539,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.771077518,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.771079635,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.771081753,"data":"   \"name\": \"soc-a3\",\n"}
+,{"stream_name":"stdout","time":4967.771084048,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=3 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.771086511,"data":"   \"slot\": 5,\n"}
+,{"stream_name":"stdout","time":4967.771088698,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.771090905,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":4967.771093136,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.77109537,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.771097602,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771100005,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.77110223,"data":"   \"wall_s\": 4700.3,\n"}
+,{"stream_name":"stdout","time":4967.77110444,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.771106668,"data":"   \"last_it_s\": 21.46,\n"}
+,{"stream_name":"stdout","time":4967.771108876,"data":"   \"peak_rss_mb\": 1645,\n"}
+,{"stream_name":"stdout","time":4967.771111103,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a3.0\",\n"}
+,{"stream_name":"stdout","time":4967.771113459,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.771115728,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771117905,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771120188,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771122373,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.771124578,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.771126774,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771129029,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.771131227,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.771133382,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.771135628,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.77113793,"data":"    \"eval/success_rate\": \"0.16\",\n"}
+,{"stream_name":"stdout","time":4967.771140208,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.771142588,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.771144718,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.77114692,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.771151488,"data":"   \"name\": \"soc-a30\",\n"}
+,{"stream_name":"stdout","time":4967.771153956,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=30 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.771156531,"data":"   \"slot\": 7,\n"}
+,{"stream_name":"stdout","time":4967.77115872,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.771160927,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":4967.771163165,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.7711654,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.771167605,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771169784,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.771171984,"data":"   \"wall_s\": 4699.1,\n"}
+,{"stream_name":"stdout","time":4967.771174173,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.771176373,"data":"   \"last_it_s\": 21.48,\n"}
+,{"stream_name":"stdout","time":4967.771178579,"data":"   \"peak_rss_mb\": 1644,\n"}
+,{"stream_name":"stdout","time":4967.77118079,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a30.0\",\n"}
+,{"stream_name":"stdout","time":4967.771183157,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.771185345,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771187517,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771189718,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771191892,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.771194082,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.771232631,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771243545,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.771249967,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.771252206,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.771254462,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.771256675,"data":"    \"eval/success_rate\": \"0.04\",\n"}
+,{"stream_name":"stdout","time":4967.771258902,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.771261128,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.77126325,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.771265366,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.771267473,"data":"   \"name\": \"soc-a10\",\n"}
+,{"stream_name":"stdout","time":4967.771269718,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=10 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.771272188,"data":"   \"slot\": 6,\n"}
+,{"stream_name":"stdout","time":4967.77127437,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.771276578,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":4967.771278805,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.771281024,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.771283203,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771285368,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.77128756,"data":"   \"wall_s\": 4708.1,\n"}
+,{"stream_name":"stdout","time":4967.771289753,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.771294923,"data":"   \"last_it_s\": 21.42,\n"}
+,{"stream_name":"stdout","time":4967.77129731,"data":"   \"peak_rss_mb\": 1647,\n"}
+,{"stream_name":"stdout","time":4967.771299607,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a10.0\",\n"}
+,{"stream_name":"stdout","time":4967.771301937,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.771304113,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771306342,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771308608,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771310903,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.771313077,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.771315327,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771317519,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.771319733,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.771321864,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.771324177,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.771326348,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":4967.7713286,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.771330856,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.771333127,"data":"  },\n"}
+,{"stream_name":"stdout","time":4967.771335262,"data":"  {\n"}
+,{"stream_name":"stdout","time":4967.771338558,"data":"   \"name\": \"soc-a1\",\n"}
+,{"stream_name":"stdout","time":4967.771340881,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=1 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":4967.771343408,"data":"   \"slot\": 4,\n"}
+,{"stream_name":"stdout","time":4967.771345593,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":4967.771347792,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":4967.771350054,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":4967.7713523,"data":"   \"resumed\": true,\n"}
+,{"stream_name":"stdout","time":4967.771354505,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":4967.771356677,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":4967.771358863,"data":"   \"wall_s\": 4728.1,\n"}
+,{"stream_name":"stdout","time":4967.771361059,"data":"   \"last_step\": 1000001,\n"}
+,{"stream_name":"stdout","time":4967.771363275,"data":"   \"last_it_s\": 21.31,\n"}
+,{"stream_name":"stdout","time":4967.771365468,"data":"   \"peak_rss_mb\": 1684,\n"}
+,{"stream_name":"stdout","time":4967.771367672,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a1.0\",\n"}
+,{"stream_name":"stdout","time":4967.771370003,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":4967.771372191,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771374352,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":4967.771376545,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771378712,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":4967.771380901,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":4967.771383076,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":4967.771385249,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":4967.771387437,"data":"   ],\n"}
+,{"stream_name":"stdout","time":4967.771392041,"data":"   \"checkpoint\": \"completed 1000001\",\n"}
+,{"stream_name":"stdout","time":4967.77139448,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":4967.77139667,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":4967.771398942,"data":"    \"step\": \"1000000\"\n"}
+,{"stream_name":"stdout","time":4967.771401153,"data":"   }\n"}
+,{"stream_name":"stdout","time":4967.771403266,"data":"  }\n"}
+,{"stream_name":"stdout","time":4967.771405383,"data":" ],\n"}
+,{"stream_name":"stdout","time":4967.77140749,"data":" \"sys_mem_used_peak_mb\": 16535,\n"}
+,{"stream_name":"stdout","time":4967.77140974,"data":" \"elapsed_s\": 4967.0,\n"}
+,{"stream_name":"stdout","time":4967.771411986,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":4967.771414228,"data":"}\n"}
+,{"stream_name":"stderr","time":4970.008958804,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4970.008993163,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4970.262145589,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4970.262170862,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4971.201322099,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4972.214274907,"data":"[NbConvertApp] Writing 489224 bytes to __results__.html\n"}
+]

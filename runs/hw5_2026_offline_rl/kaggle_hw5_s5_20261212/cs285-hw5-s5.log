@@ -1,0 +1,256 @@
+[{"stream_name":"stdout","time":5910.573784469,"data":"{\n"}
+,{"stream_name":"stdout","time":5910.573841216,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":5910.573845475,"data":"  \"slug\": \"cs285-hw5-s5\",\n"}
+,{"stream_name":"stdout","time":5910.573848181,"data":"  \"device\": \"gpu\",\n"}
+,{"stream_name":"stdout","time":5910.573850625,"data":"  \"hours\": 3.5,\n"}
+,{"stream_name":"stdout","time":5910.573853077,"data":"  \"deadline_s\": 12294,\n"}
+,{"stream_name":"stdout","time":5910.57385546,"data":"  \"torch\": \"2.9.1\",\n"}
+,{"stream_name":"stdout","time":5910.573857851,"data":"  \"compile\": true,\n"}
+,{"stream_name":"stdout","time":5910.573860164,"data":"  \"tqdm_interval\": 60.0,\n"}
+,{"stream_name":"stdout","time":5910.573862495,"data":"  \"datasets\": [\n"}
+,{"stream_name":"stdout","time":5910.573864866,"data":"   \"cube-single-play-v0\",\n"}
+,{"stream_name":"stdout","time":5910.573867493,"data":"   \"antsoccer-arena-navigate-v0\",\n"}
+,{"stream_name":"stdout","time":5910.57387024,"data":"   \"antmaze-medium-navigate-v0\"\n"}
+,{"stream_name":"stdout","time":5910.573872567,"data":"  ],\n"}
+,{"stream_name":"stdout","time":5910.573875008,"data":"  \"check_envs\": [\n"}
+,{"stream_name":"stdout","time":5910.573877368,"data":"   \"cube-single-play-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":5910.57387992,"data":"   \"antsoccer-arena-navigate-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":5910.573882299,"data":"   \"antmaze-medium-navigate-singletask-task1-v0\"\n"}
+,{"stream_name":"stdout","time":5910.573884657,"data":"  ],\n"}
+,{"stream_name":"stdout","time":5910.573886939,"data":"  \"resume\": null,\n"}
+,{"stream_name":"stdout","time":5910.573889333,"data":"  \"built_at_kst\": \"2026-12-12 01:58\"\n"}
+,{"stream_name":"stdout","time":5910.573891807,"data":" },\n"}
+,{"stream_name":"stdout","time":5910.573894026,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":5910.573896402,"data":"  \"gpus\": \"Tesla T4, 15360 MiB, 580.178.04\\nTesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":5910.573898916,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":5910.573901356,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098        1144       26482           1        4929       30954\",\n"}
+,{"stream_name":"stdout","time":5910.573904073,"data":"  \"disk\": \"/dev/loop2       20G  404K   20G   1% /kaggle/working\\noverlay         8.0T  5.6T  2.5T  70% /\",\n"}
+,{"stream_name":"stdout","time":5910.573906669,"data":"  \"python_default\": \"Python 3.13.16\"\n"}
+,{"stream_name":"stdout","time":5910.573909094,"data":" },\n"}
+,{"stream_name":"stdout","time":5910.573911309,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":5910.573913701,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":5910.573915977,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.573918251,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":5910.57392054,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.573922757,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":5910.573925035,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.573927285,"data":"   \"s\": 7.3\n"}
+,{"stream_name":"stdout","time":5910.573929551,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.573931748,"data":"  \"libgl\": {\n"}
+,{"stream_name":"stdout","time":5910.573934031,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.573936267,"data":"   \"s\": 0.1\n"}
+,{"stream_name":"stdout","time":5910.573938528,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.573940709,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":5910.573947197,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.573949729,"data":"   \"s\": 70.3\n"}
+,{"stream_name":"stdout","time":5910.573952039,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.573954245,"data":"  \"torch_cuda\": {\n"}
+,{"stream_name":"stdout","time":5910.573956511,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.573958769,"data":"   \"s\": 120.6\n"}
+,{"stream_name":"stdout","time":5910.573961041,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.573963238,"data":"  \"total_s\": 198.5\n"}
+,{"stream_name":"stdout","time":5910.573965557,"data":" },\n"}
+,{"stream_name":"stdout","time":5910.573967774,"data":" \"data\": {\n"}
+,{"stream_name":"stdout","time":5910.573970086,"data":"  \"s\": 23.8,\n"}
+,{"stream_name":"stdout","time":5910.57399127,"data":"  \"tail\": \" [00:03\u003c00:00, 62.3MB/s]\\nantmaze-medium-navigate-v0.npz:  83%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258e | 192M/232M [00:03\u003c00:00, 63.2MB/s]\\nantmaze-medium-navigate-v0.npz:  86%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258c | 199M/232M [00:03\u003c00:00, 63.4MB/s]\\nantmaze-medium-navigate-v0.npz:  88%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258a | 205M/232M [00:03\u003c00:00, 63.7MB/s]\\nantmaze-medium-navigate-v0.npz:  91%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588 | 211M/232M [00:04\u003c00:00, 63.8MB/s]\\nantmaze-medium-navigate-v0.npz:  94%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258e| 217M/232M [00:04\u003c00:00, 64.6MB/s]\\nantmaze-medium-navigate-v0.npz:  96%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258b| 223M/232M [00:04\u003c00:00, 64.9MB/s]\\nantmaze-medium-navigate-v0.npz:  99%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2589| 230M/232M [00:04\u003c00:00, 66.6MB/s]\\nantmaze-medium-navigate-v0.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 232M/232M [00:04\u003c00:00, 55.8MB/s]\\nDownloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0-val.npz\\n\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 0/24347849 [00:00\u003c?, ?it/s]\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 86.9k/23.2M [00:00\u003c00:36, 673kB/s]\\nantmaze-medium-navigate-v0-val.npz:   2%|\\u258f         | 485k/23.2M [00:00\u003c00:09, 2.41MB/s]\\nantmaze-medium-navigate-v0-val.npz:   5%|\\u258c         | 1.27M/23.2M [00:00\u003c00:05, 4.31MB/s]\\nantmaze-medium-navigate-v0-val.npz:  21%|\\u2588\\u2588        | 4.91M/23.2M [00:00\u003c00:01, 16.1MB/s]\\nantmaze-medium-navigate-v0-val.npz:  54%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u258d    | 12.6M/23.2M [00:00\u003c00:00, 37.4MB/s]\\nantmaze-medium-navigate-v0-val.npz:  86%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258b | 20.1M/23.2M [00:00\u003c00:00, 50.5MB/s]\\nantmaze-medium-navigate-v0-val.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 23.2M/23.2M [00:00\u003c00:00, 35.1MB/s]\",\n"}
+,{"stream_name":"stdout","time":5910.574007835,"data":"  \"files\": \"total 878836\\ndrwxr-xr-x 2 root root      4096 Dec 11 17:02 .\\ndrwxr-xr-x 3 root root      4096 Dec 11 17:02 ..\\n-rw-r--r-- 1 root root 243203590 Dec 11 17:02 antmaze-medium-navigate-v0.npz\\n-rw-r--r-- 1 root root  24347849 Dec 11 17:02 antmaze-medium-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 318056829 Dec 11 17:02 antsoccer-arena-navigate-v0.npz\\n-rw-r--r-- 1 root root  31884010 Dec 11 17:02 antsoccer-arena-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 256728298 Dec 11 17:02 cube-single-play-v0.npz\\n-rw-r--r-- 1 root root  25687020 Dec 11 17:02 cube-single-play-v0-val.npz\",\n"}
+,{"stream_name":"stdout","time":5910.574011341,"data":"  \"du\": \"859M\\t/root/.ogbench/data\"\n"}
+,{"stream_name":"stdout","time":5910.574015718,"data":" },\n"}
+,{"stream_name":"stdout","time":5910.574017923,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":5910.574020493,"data":"  \"env\": \"python 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\\nnumpy 1.26.4 | ogbench ? | gymnasium 1.4.0 | mujoco 3.4.0 | wandb 0.23.1 | modal 1.6.3\\ndevices ['Tesla T4', 'Tesla T4']\\nmlp ok cuda:0 (256, 8)\\nmlp ok cuda:1 (256, 8)\\nhw5 imports ok: ['fql', 'iql', 'sacbc'] ['fql', 'iql', 'sacbc']\\ncube-single-play-singletask-task1-v0: obs (1000000, 28) float32 act (1000000, 5) reward_set [-1.0, 0.0] max_episode_steps 200 load 4.9s maxrss 2175MB\\nantsoccer-arena-navigate-singletask-task1-v0: obs (1000000, 42) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.7s maxrss 2236MB\\nantmaze-medium-navigate-singletask-task1-v0: obs (1000000, 29) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 1.9s maxrss 2236MB\",\n"}
+,{"stream_name":"stdout","time":5910.574024249,"data":"  \"env_s\": 26.8\n"}
+,{"stream_name":"stdout","time":5910.574043459,"data":" },\n"}
+,{"stream_name":"stdout","time":5910.574045666,"data":" \"resume\": {},\n"}
+,{"stream_name":"stdout","time":5910.574047967,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":5910.574050189,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.574052386,"data":"   \"name\": \"smoke-g1\",\n"}
+,{"stream_name":"stdout","time":5910.574054757,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=smoke --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=2000 --eval_interval=1000 --log_interval=500 --num_eval_trajectories=2 --alpha=3 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574057471,"data":"   \"slot\": 1,\n"}
+,{"stream_name":"stdout","time":5910.574059715,"data":"   \"threads\": 2,\n"}
+,{"stream_name":"stdout","time":5910.574062009,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":5910.574064353,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574066729,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574069029,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574071283,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574073564,"data":"   \"wall_s\": 79.1,\n"}
+,{"stream_name":"stdout","time":5910.57407585,"data":"   \"last_step\": 2001,\n"}
+,{"stream_name":"stdout","time":5910.574078116,"data":"   \"last_it_s\": 31.38,\n"}
+,{"stream_name":"stdout","time":5910.574080537,"data":"   \"peak_rss_mb\": 1500,\n"}
+,{"stream_name":"stdout","time":5910.574082987,"data":"   \"exp_dir\": \"exp/smoke/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a3.0\",\n"}
+,{"stream_name":"stdout","time":5910.57408551,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.574087757,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574092205,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574094522,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574096783,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574099939,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574102333,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574104733,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.574107155,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.574109545,"data":"   \"checkpoint\": \"completed 2001\",\n"}
+,{"stream_name":"stdout","time":5910.574111999,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574114332,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":5910.574119079,"data":"    \"step\": \"2000\"\n"}
+,{"stream_name":"stdout","time":5910.574121564,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574124371,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.574126677,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.574128956,"data":"   \"name\": \"smoke-g0\",\n"}
+,{"stream_name":"stdout","time":5910.574131454,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=smoke --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=2000 --eval_interval=1000 --log_interval=500 --num_eval_trajectories=2 --alpha=10 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574134385,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574136734,"data":"   \"threads\": 2,\n"}
+,{"stream_name":"stdout","time":5910.574138997,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":5910.574141321,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574143734,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574146105,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574149137,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574151567,"data":"   \"wall_s\": 88.1,\n"}
+,{"stream_name":"stdout","time":5910.574153856,"data":"   \"last_step\": 2001,\n"}
+,{"stream_name":"stdout","time":5910.574156241,"data":"   \"last_it_s\": 28.26,\n"}
+,{"stream_name":"stdout","time":5910.574158569,"data":"   \"peak_rss_mb\": 1508,\n"}
+,{"stream_name":"stdout","time":5910.574161327,"data":"   \"exp_dir\": \"exp/smoke/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a10.0\",\n"}
+,{"stream_name":"stdout","time":5910.574163759,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.57416609,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574168346,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574170709,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574172943,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574175208,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574177465,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.57417974,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.574181987,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.574184237,"data":"   \"checkpoint\": \"completed 2001\",\n"}
+,{"stream_name":"stdout","time":5910.57418656,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574188853,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":5910.574191241,"data":"    \"step\": \"2000\"\n"}
+,{"stream_name":"stdout","time":5910.574193515,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574195703,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.574197891,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.574200096,"data":"   \"name\": \"fql-a10\",\n"}
+,{"stream_name":"stdout","time":5910.574202479,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=d3 --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=200000 --eval_interval=50000 --alpha=10 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574205176,"data":"   \"slot\": 2,\n"}
+,{"stream_name":"stdout","time":5910.574207456,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":5910.574209797,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":5910.57421843,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574223199,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574225611,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574227848,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574230115,"data":"   \"wall_s\": 5438.6,\n"}
+,{"stream_name":"stdout","time":5910.574232478,"data":"   \"last_step\": 200001,\n"}
+,{"stream_name":"stdout","time":5910.574234915,"data":"   \"last_it_s\": 36.95,\n"}
+,{"stream_name":"stdout","time":5910.574237276,"data":"   \"peak_rss_mb\": 1582,\n"}
+,{"stream_name":"stdout","time":5910.574239592,"data":"   \"exp_dir\": \"exp/d3/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a10.0\",\n"}
+,{"stream_name":"stdout","time":5910.574242112,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.574244362,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574246688,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574248953,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574251201,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574253465,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574255873,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574258199,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.57426052,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.574262727,"data":"   \"checkpoint\": \"completed 200001\",\n"}
+,{"stream_name":"stdout","time":5910.574265172,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574267439,"data":"    \"eval/success_rate\": \"0.76\",\n"}
+,{"stream_name":"stdout","time":5910.574269852,"data":"    \"step\": \"200000\"\n"}
+,{"stream_name":"stdout","time":5910.574272163,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574274433,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.574276613,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.574278791,"data":"   \"name\": \"fql-a3\",\n"}
+,{"stream_name":"stdout","time":5910.574281151,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=d3 --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=200000 --eval_interval=50000 --alpha=3 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574283799,"data":"   \"slot\": 1,\n"}
+,{"stream_name":"stdout","time":5910.574286073,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":5910.574288506,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":5910.574290825,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574293151,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574295421,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574297653,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574299961,"data":"   \"wall_s\": 5466.3,\n"}
+,{"stream_name":"stdout","time":5910.574302271,"data":"   \"last_step\": 200001,\n"}
+,{"stream_name":"stdout","time":5910.574304563,"data":"   \"last_it_s\": 36.71,\n"}
+,{"stream_name":"stdout","time":5910.574306837,"data":"   \"peak_rss_mb\": 1582,\n"}
+,{"stream_name":"stdout","time":5910.574309143,"data":"   \"exp_dir\": \"exp/d3/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a3.0\",\n"}
+,{"stream_name":"stdout","time":5910.57431158,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.57431385,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574316094,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574320177,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574322518,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574324777,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574327022,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574329276,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.574331543,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.57433378,"data":"   \"checkpoint\": \"completed 200001\",\n"}
+,{"stream_name":"stdout","time":5910.574336116,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574338431,"data":"    \"eval/success_rate\": \"0.36\",\n"}
+,{"stream_name":"stdout","time":5910.57434076,"data":"    \"step\": \"200000\"\n"}
+,{"stream_name":"stdout","time":5910.574343066,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574345259,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.574347446,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.574349627,"data":"   \"name\": \"fql-a30\",\n"}
+,{"stream_name":"stdout","time":5910.574352382,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=d3 --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=200000 --eval_interval=50000 --alpha=30 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574355057,"data":"   \"slot\": 3,\n"}
+,{"stream_name":"stdout","time":5910.574357338,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":5910.574359615,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":5910.574361925,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574364229,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574366495,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574368718,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574370984,"data":"   \"wall_s\": 5470.4,\n"}
+,{"stream_name":"stdout","time":5910.574373264,"data":"   \"last_step\": 200001,\n"}
+,{"stream_name":"stdout","time":5910.574375544,"data":"   \"last_it_s\": 36.71,\n"}
+,{"stream_name":"stdout","time":5910.5743778,"data":"   \"peak_rss_mb\": 1603,\n"}
+,{"stream_name":"stdout","time":5910.574380104,"data":"   \"exp_dir\": \"exp/d3/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a30.0\",\n"}
+,{"stream_name":"stdout","time":5910.574382526,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.574384931,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574387192,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.57439001,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574392327,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574394588,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574396828,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.57439916,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.574401409,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.574403694,"data":"   \"checkpoint\": \"completed 200001\",\n"}
+,{"stream_name":"stdout","time":5910.574406006,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574408266,"data":"    \"eval/success_rate\": \"0.6\",\n"}
+,{"stream_name":"stdout","time":5910.574410668,"data":"    \"step\": \"200000\"\n"}
+,{"stream_name":"stdout","time":5910.574412948,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574415123,"data":"  },\n"}
+,{"stream_name":"stdout","time":5910.57441738,"data":"  {\n"}
+,{"stream_name":"stdout","time":5910.57442181,"data":"   \"name\": \"fql-a1\",\n"}
+,{"stream_name":"stdout","time":5910.574424266,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=d3 --base_config=fql --env_name=antmaze-medium-navigate-singletask-task1-v0 --seed=0 --training_steps=200000 --eval_interval=50000 --alpha=1 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":5910.574426902,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574429164,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":5910.57443142,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":5910.57443373,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":5910.574436044,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":5910.574438292,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":5910.574440526,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":5910.574442798,"data":"   \"wall_s\": 5567.6,\n"}
+,{"stream_name":"stdout","time":5910.57444507,"data":"   \"last_step\": 200001,\n"}
+,{"stream_name":"stdout","time":5910.574447354,"data":"   \"last_it_s\": 36.02,\n"}
+,{"stream_name":"stdout","time":5910.574449616,"data":"   \"peak_rss_mb\": 1603,\n"}
+,{"stream_name":"stdout","time":5910.574451954,"data":"   \"exp_dir\": \"exp/d3/sd0_fql_antmaze-medium-navigate-singletask-task1-v0_a1.0\",\n"}
+,{"stream_name":"stdout","time":5910.57445437,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":5910.574456622,"data":"    \"agent.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574458854,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":5910.574461119,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574463368,"data":"    \"flags.json\",\n"}
+,{"stream_name":"stdout","time":5910.574465626,"data":"    \"log.pkl\",\n"}
+,{"stream_name":"stdout","time":5910.574467873,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":5910.574470136,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":5910.574472378,"data":"   ],\n"}
+,{"stream_name":"stdout","time":5910.574474594,"data":"   \"checkpoint\": \"completed 200001\",\n"}
+,{"stream_name":"stdout","time":5910.574476909,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":5910.574479341,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":5910.574481666,"data":"    \"step\": \"200000\"\n"}
+,{"stream_name":"stdout","time":5910.574483943,"data":"   }\n"}
+,{"stream_name":"stdout","time":5910.574486128,"data":"  }\n"}
+,{"stream_name":"stdout","time":5910.574488299,"data":" ],\n"}
+,{"stream_name":"stdout","time":5910.57449049,"data":" \"sys_mem_used_peak_mb\": 7459,\n"}
+,{"stream_name":"stdout","time":5910.574492819,"data":" \"elapsed_s\": 5908.7,\n"}
+,{"stream_name":"stdout","time":5910.57449516,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":5910.574497452,"data":"}\n"}
+,{"stream_name":"stderr","time":5913.59283547,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5913.592859106,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5914.109545774,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5914.109585096,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5915.921339248,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5917.451856251,"data":"[NbConvertApp] Writing 489416 bytes to __results__.html\n"}
+]

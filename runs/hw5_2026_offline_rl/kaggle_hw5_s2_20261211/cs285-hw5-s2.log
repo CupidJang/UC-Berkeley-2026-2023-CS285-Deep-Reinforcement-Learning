@@ -1,0 +1,292 @@
+[{"stream_name":"stdout","time":42652.684665864,"data":"{\n"}
+,{"stream_name":"stdout","time":42652.685692693,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":42652.685732937,"data":"  \"slug\": \"cs285-hw5-s2\",\n"}
+,{"stream_name":"stdout","time":42652.685741523,"data":"  \"device\": \"gpu\",\n"}
+,{"stream_name":"stdout","time":42652.685746051,"data":"  \"hours\": 12.0,\n"}
+,{"stream_name":"stdout","time":42652.685749501,"data":"  \"deadline_s\": 42588,\n"}
+,{"stream_name":"stdout","time":42652.685752824,"data":"  \"torch\": \"2.9.1\",\n"}
+,{"stream_name":"stdout","time":42652.685756151,"data":"  \"compile\": true,\n"}
+,{"stream_name":"stdout","time":42652.685759392,"data":"  \"tqdm_interval\": 60.0,\n"}
+,{"stream_name":"stdout","time":42652.685762631,"data":"  \"datasets\": [\n"}
+,{"stream_name":"stdout","time":42652.685765888,"data":"   \"cube-single-play-v0\",\n"}
+,{"stream_name":"stdout","time":42652.685769189,"data":"   \"antsoccer-arena-navigate-v0\",\n"}
+,{"stream_name":"stdout","time":42652.685772509,"data":"   \"antmaze-medium-navigate-v0\"\n"}
+,{"stream_name":"stdout","time":42652.685775778,"data":"  ],\n"}
+,{"stream_name":"stdout","time":42652.685778908,"data":"  \"check_envs\": [\n"}
+,{"stream_name":"stdout","time":42652.68578213,"data":"   \"cube-single-play-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":42652.685785661,"data":"   \"antsoccer-arena-navigate-singletask-task1-v0\",\n"}
+,{"stream_name":"stdout","time":42652.685788972,"data":"   \"antmaze-medium-navigate-singletask-task1-v0\"\n"}
+,{"stream_name":"stdout","time":42652.685792302,"data":"  ],\n"}
+,{"stream_name":"stdout","time":42652.685795786,"data":"  \"resume\": null,\n"}
+,{"stream_name":"stdout","time":42652.685799223,"data":"  \"built_at_kst\": \"2026-12-11 00:48\"\n"}
+,{"stream_name":"stdout","time":42652.685804191,"data":" },\n"}
+,{"stream_name":"stdout","time":42652.685810748,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":42652.685813966,"data":"  \"gpus\": \"Tesla T4, 15360 MiB, 580.178.04\\nTesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":42652.685829506,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":42652.685833415,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098        1102       26537           1        4916       30996\",\n"}
+,{"stream_name":"stdout","time":42652.685837861,"data":"  \"disk\": \"/dev/loop2       20G  404K   20G   1% /kaggle/working\\noverlay         8.0T  5.6T  2.5T  70% /\",\n"}
+,{"stream_name":"stdout","time":42652.685842325,"data":"  \"python_default\": \"Python 3.13.16\"\n"}
+,{"stream_name":"stdout","time":42652.685846096,"data":" },\n"}
+,{"stream_name":"stdout","time":42652.685849205,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":42652.685852435,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":42652.685855634,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":42652.685858906,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":42652.685862095,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.685865525,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":42652.685868701,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":42652.685871936,"data":"   \"s\": 4.0\n"}
+,{"stream_name":"stdout","time":42652.685875098,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.68587822,"data":"  \"libgl\": {\n"}
+,{"stream_name":"stdout","time":42652.685881386,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":42652.685884565,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":42652.68588771,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.685890751,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":42652.685916811,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":42652.685932308,"data":"   \"s\": 73.3\n"}
+,{"stream_name":"stdout","time":42652.685936345,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.68593994,"data":"  \"torch_cuda\": {\n"}
+,{"stream_name":"stdout","time":42652.685943851,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":42652.685947571,"data":"   \"s\": 86.0\n"}
+,{"stream_name":"stdout","time":42652.685950758,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.685953856,"data":"  \"total_s\": 163.5\n"}
+,{"stream_name":"stdout","time":42652.685957053,"data":" },\n"}
+,{"stream_name":"stdout","time":42652.685960132,"data":" \"data\": {\n"}
+,{"stream_name":"stdout","time":42652.685963275,"data":"  \"s\": 30.9,\n"}
+,{"stream_name":"stdout","time":42652.685973729,"data":"  \"tail\": \"6\u003c00:00, 21.9MB/s]\\nantmaze-medium-navigate-v0.npz:  94%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258e| 217M/232M [00:06\u003c00:00, 21.2MB/s]\\nantmaze-medium-navigate-v0.npz:  95%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258d| 220M/232M [00:06\u003c00:00, 20.7MB/s]\\nantmaze-medium-navigate-v0.npz:  96%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258c| 222M/232M [00:06\u003c00:00, 20.4MB/s]\\nantmaze-medium-navigate-v0.npz:  97%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258b| 225M/232M [00:06\u003c00:00, 20.2MB/s]\\nantmaze-medium-navigate-v0.npz:  98%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u258a| 227M/232M [00:06\u003c00:00, 20.2MB/s]\\nantmaze-medium-navigate-v0.npz:  99%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2589| 230M/232M [00:07\u003c00:00, 20.2MB/s]\\nantmaze-medium-navigate-v0.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 232M/232M [00:07\u003c00:00, 33.8MB/s]\\nDownloading dataset from: https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0-val.npz\\n\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 0/24347849 [00:00\u003c?, ?it/s]\\nantmaze-medium-navigate-v0-val.npz:   0%|          | 54.7k/23.2M [00:00\u003c00:52, 463kB/s]\\nantmaze-medium-navigate-v0-val.npz:   1%|          | 285k/23.2M [00:00\u003c00:18, 1.27MB/s]\\nantmaze-medium-navigate-v0-val.npz:   4%|\\u258d         | 1.02M/23.2M [00:00\u003c00:06, 3.45MB/s]\\nantmaze-medium-navigate-v0-val.npz:  14%|\\u2588\\u258e        | 3.17M/23.2M [00:00\u003c00:02, 8.91MB/s]\\nantmaze-medium-navigate-v0-val.npz:  41%|\\u2588\\u2588\\u2588\\u2588      | 9.48M/23.2M [00:00\u003c00:00, 26.2MB/s]\\nantmaze-medium-navigate-v0-val.npz:  60%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2589    | 13.9M/23.2M [00:00\u003c00:00, 31.7MB/s]\\nantmaze-medium-navigate-v0-val.npz:  89%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2589 | 20.8M/23.2M [00:00\u003c00:00, 43.6MB/s]\\nantmaze-medium-navigate-v0-val.npz: 100%|\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588| 23.2M/23.2M [00:00\u003c00:00, 27.7MB/s]\",\n"}
+,{"stream_name":"stdout","time":42652.685994098,"data":"  \"files\": \"total 878836\\ndrwxr-xr-x 2 root root      4096 Dec 10 15:52 .\\ndrwxr-xr-x 3 root root      4096 Dec 10 15:51 ..\\n-rw-r--r-- 1 root root 243203590 Dec 10 15:52 antmaze-medium-navigate-v0.npz\\n-rw-r--r-- 1 root root  24347849 Dec 10 15:52 antmaze-medium-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 318056829 Dec 10 15:52 antsoccer-arena-navigate-v0.npz\\n-rw-r--r-- 1 root root  31884010 Dec 10 15:52 antsoccer-arena-navigate-v0-val.npz\\n-rw-r--r-- 1 root root 256728298 Dec 10 15:51 cube-single-play-v0.npz\\n-rw-r--r-- 1 root root  25687020 Dec 10 15:51 cube-single-play-v0-val.npz\",\n"}
+,{"stream_name":"stdout","time":42652.68599962,"data":"  \"du\": \"859M\\t/root/.ogbench/data\"\n"}
+,{"stream_name":"stdout","time":42652.686004685,"data":" },\n"}
+,{"stream_name":"stdout","time":42652.686020446,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":42652.68602453,"data":"  \"env\": \"python 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\\nnumpy 1.26.4 | ogbench ? | gymnasium 1.4.0 | mujoco 3.4.0 | wandb 0.23.1 | modal 1.6.3\\ndevices ['Tesla T4', 'Tesla T4']\\nmlp ok cuda:0 (256, 8)\\nmlp ok cuda:1 (256, 8)\\nhw5 imports ok: ['fql', 'iql', 'sacbc'] ['fql', 'iql', 'sacbc']\\ncube-single-play-singletask-task1-v0: obs (1000000, 28) float32 act (1000000, 5) reward_set [-1.0, 0.0] max_episode_steps 200 load 5.0s maxrss 2176MB\\nantsoccer-arena-navigate-singletask-task1-v0: obs (1000000, 42) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.6s maxrss 2237MB\\nantmaze-medium-navigate-singletask-task1-v0: obs (1000000, 29) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.0s maxrss 2237MB\",\n"}
+,{"stream_name":"stdout","time":42652.686031564,"data":"  \"env_s\": 25.2\n"}
+,{"stream_name":"stdout","time":42652.686035395,"data":" },\n"}
+,{"stream_name":"stdout","time":42652.686039322,"data":" \"resume\": {},\n"}
+,{"stream_name":"stdout","time":42652.686042729,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":42652.686045897,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686048984,"data":"   \"name\": \"cube-a100\",\n"}
+,{"stream_name":"stdout","time":42652.686052358,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=100 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686056112,"data":"   \"slot\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686059328,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686062502,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":42652.686065872,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.68606916,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.68607247,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686075647,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686079004,"data":"   \"wall_s\": 42409.2,\n"}
+,{"stream_name":"stdout","time":42652.686082229,"data":"   \"last_step\": 951261,\n"}
+,{"stream_name":"stdout","time":42652.686085454,"data":"   \"last_it_s\": 22.46,\n"}
+,{"stream_name":"stdout","time":42652.686088632,"data":"   \"peak_rss_mb\": 2660,\n"}
+,{"stream_name":"stdout","time":42652.686091975,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a100.0\",\n"}
+,{"stream_name":"stdout","time":42652.686097059,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686103946,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686106682,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686121281,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686125767,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686129559,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686134069,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686138003,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686141214,"data":"    \"eval/success_rate\": \"0.96\",\n"}
+,{"stream_name":"stdout","time":42652.686144479,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686147797,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686150847,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686153919,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686156971,"data":"   \"name\": \"cube-a300\",\n"}
+,{"stream_name":"stdout","time":42652.686163948,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=300 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.68616775,"data":"   \"slot\": 2,\n"}
+,{"stream_name":"stdout","time":42652.686170895,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.68617407,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":42652.68617736,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.68618062,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686183607,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686186782,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.68619009,"data":"   \"wall_s\": 42406.2,\n"}
+,{"stream_name":"stdout","time":42652.686194824,"data":"   \"last_step\": 962409,\n"}
+,{"stream_name":"stdout","time":42652.686201236,"data":"   \"last_it_s\": 22.73,\n"}
+,{"stream_name":"stdout","time":42652.686204289,"data":"   \"peak_rss_mb\": 2667,\n"}
+,{"stream_name":"stdout","time":42652.686221088,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a300.0\",\n"}
+,{"stream_name":"stdout","time":42652.686225249,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686228876,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686232737,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686236269,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686239445,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686242649,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686245741,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686249035,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686252218,"data":"    \"eval/success_rate\": \"0.96\",\n"}
+,{"stream_name":"stdout","time":42652.686256394,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686259682,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686262767,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686265828,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686268942,"data":"   \"name\": \"cube-a1000\",\n"}
+,{"stream_name":"stdout","time":42652.686272206,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=1000 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686275893,"data":"   \"slot\": 3,\n"}
+,{"stream_name":"stdout","time":42652.68627909,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686282278,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":42652.686285561,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686288903,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686298159,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.68630098,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686315845,"data":"   \"wall_s\": 42403.3,\n"}
+,{"stream_name":"stdout","time":42652.686319997,"data":"   \"last_step\": 960349,\n"}
+,{"stream_name":"stdout","time":42652.686323864,"data":"   \"last_it_s\": 22.69,\n"}
+,{"stream_name":"stdout","time":42652.686327912,"data":"   \"peak_rss_mb\": 2660,\n"}
+,{"stream_name":"stdout","time":42652.686331701,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a1000.0\",\n"}
+,{"stream_name":"stdout","time":42652.686339045,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686342397,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686345581,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686348784,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686352003,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686355234,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686358312,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686361649,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686364847,"data":"    \"eval/success_rate\": \"0.72\",\n"}
+,{"stream_name":"stdout","time":42652.68636812,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686371409,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686377325,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686380402,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686383535,"data":"   \"name\": \"soc-a1\",\n"}
+,{"stream_name":"stdout","time":42652.686388555,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=1 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686394981,"data":"   \"slot\": 4,\n"}
+,{"stream_name":"stdout","time":42652.686397645,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686412082,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":42652.686416371,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686420179,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686424139,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686427865,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686431215,"data":"   \"wall_s\": 42400.3,\n"}
+,{"stream_name":"stdout","time":42652.686434447,"data":"   \"last_step\": 947171,\n"}
+,{"stream_name":"stdout","time":42652.686437675,"data":"   \"last_it_s\": 22.38,\n"}
+,{"stream_name":"stdout","time":42652.686440862,"data":"   \"peak_rss_mb\": 2358,\n"}
+,{"stream_name":"stdout","time":42652.686444077,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a1.0\",\n"}
+,{"stream_name":"stdout","time":42652.686447504,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.68645071,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686453945,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686457148,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686460322,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686463497,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686466617,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686469895,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686473065,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":42652.686476319,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686479552,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686484307,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.68649147,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.68649419,"data":"   \"name\": \"soc-a3\",\n"}
+,{"stream_name":"stdout","time":42652.686508717,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=3 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686516717,"data":"   \"slot\": 5,\n"}
+,{"stream_name":"stdout","time":42652.686520983,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.68652469,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":42652.686528032,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686531289,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686534487,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686537613,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686540885,"data":"   \"wall_s\": 42397.2,\n"}
+,{"stream_name":"stdout","time":42652.686544115,"data":"   \"last_step\": 954417,\n"}
+,{"stream_name":"stdout","time":42652.686547292,"data":"   \"last_it_s\": 22.56,\n"}
+,{"stream_name":"stdout","time":42652.686550499,"data":"   \"peak_rss_mb\": 2360,\n"}
+,{"stream_name":"stdout","time":42652.686553734,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a3.0\",\n"}
+,{"stream_name":"stdout","time":42652.686557195,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686560462,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686564173,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686567384,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686570532,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686573722,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686576809,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686581689,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686588041,"data":"    \"eval/success_rate\": \"0.24\",\n"}
+,{"stream_name":"stdout","time":42652.686591051,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686605583,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686609333,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686613137,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686616959,"data":"   \"name\": \"soc-a10\",\n"}
+,{"stream_name":"stdout","time":42652.686620845,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=10 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686624543,"data":"   \"slot\": 6,\n"}
+,{"stream_name":"stdout","time":42652.686627725,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686630894,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":42652.686634213,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686637533,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686640659,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686643783,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686647021,"data":"   \"wall_s\": 42394.2,\n"}
+,{"stream_name":"stdout","time":42652.686650249,"data":"   \"last_step\": 948212,\n"}
+,{"stream_name":"stdout","time":42652.68665345,"data":"   \"last_it_s\": 22.41,\n"}
+,{"stream_name":"stdout","time":42652.686656651,"data":"   \"peak_rss_mb\": 2354,\n"}
+,{"stream_name":"stdout","time":42652.686659859,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a10.0\",\n"}
+,{"stream_name":"stdout","time":42652.686663282,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686669521,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686672821,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686677646,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.6866836,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686686734,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686701094,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686704459,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686707762,"data":"    \"eval/success_rate\": \"0.04\",\n"}
+,{"stream_name":"stdout","time":42652.686711535,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686730321,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686733607,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686736659,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686739745,"data":"   \"name\": \"soc-a30\",\n"}
+,{"stream_name":"stdout","time":42652.686743067,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=antsoccer-arena-navigate-singletask-task1-v0 --seed=0 --alpha=30 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686746768,"data":"   \"slot\": 7,\n"}
+,{"stream_name":"stdout","time":42652.686749943,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686753132,"data":"   \"cuda_visible_devices\": \"1\",\n"}
+,{"stream_name":"stdout","time":42652.686756398,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686759625,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686762814,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686765977,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686769226,"data":"   \"wall_s\": 42391.2,\n"}
+,{"stream_name":"stdout","time":42652.686772424,"data":"   \"last_step\": 942441,\n"}
+,{"stream_name":"stdout","time":42652.68677571,"data":"   \"last_it_s\": 22.28,\n"}
+,{"stream_name":"stdout","time":42652.686778906,"data":"   \"peak_rss_mb\": 2349,\n"}
+,{"stream_name":"stdout","time":42652.686782217,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_antsoccer-arena-navigate-singletask-task1-v0_a30.0\",\n"}
+,{"stream_name":"stdout","time":42652.686787227,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686793387,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686796529,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686811142,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686815263,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686819056,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686822534,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686826639,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686829927,"data":"    \"eval/success_rate\": \"0.0\",\n"}
+,{"stream_name":"stdout","time":42652.686833173,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686836418,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686839479,"data":"  },\n"}
+,{"stream_name":"stdout","time":42652.686842568,"data":"  {\n"}
+,{"stream_name":"stdout","time":42652.686845644,"data":"   \"name\": \"cube-a30\",\n"}
+,{"stream_name":"stdout","time":42652.686849017,"data":"   \"cmd\": \"/tmp/hw5/src/scripts/run.py --run_group=q1 --base_config=sacbc --env_name=cube-single-play-singletask-task1-v0 --seed=0 --alpha=30 --which_gpu=0\",\n"}
+,{"stream_name":"stdout","time":42652.686856267,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":42652.68685953,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":42652.686862762,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":42652.686866443,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":42652.686869712,"data":"   \"resumed\": false,\n"}
+,{"stream_name":"stdout","time":42652.686872952,"data":"   \"rc\": -2,\n"}
+,{"stream_name":"stdout","time":42652.686876121,"data":"   \"interrupted\": \"deadline\",\n"}
+,{"stream_name":"stdout","time":42652.686879471,"data":"   \"wall_s\": 42430.2,\n"}
+,{"stream_name":"stdout","time":42652.686888217,"data":"   \"last_step\": 948447,\n"}
+,{"stream_name":"stdout","time":42652.686891057,"data":"   \"last_it_s\": 22.39,\n"}
+,{"stream_name":"stdout","time":42652.68689393,"data":"   \"peak_rss_mb\": 2669,\n"}
+,{"stream_name":"stdout","time":42652.686909205,"data":"   \"exp_dir\": \"exp/q1/sd0_sacbc_cube-single-play-singletask-task1-v0_a30.0\",\n"}
+,{"stream_name":"stdout","time":42652.686913359,"data":"   \"exp_files\": [\n"}
+,{"stream_name":"stdout","time":42652.686917316,"data":"    \"checkpoint.pt\",\n"}
+,{"stream_name":"stdout","time":42652.686921107,"data":"    \"eval.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686924789,"data":"    \"train.csv\",\n"}
+,{"stream_name":"stdout","time":42652.686928044,"data":"    \"wandb_run.json\"\n"}
+,{"stream_name":"stdout","time":42652.686931274,"data":"   ],\n"}
+,{"stream_name":"stdout","time":42652.686934472,"data":"   \"checkpoint\": \"running 900001\",\n"}
+,{"stream_name":"stdout","time":42652.686937824,"data":"   \"eval_last\": {\n"}
+,{"stream_name":"stdout","time":42652.686941027,"data":"    \"eval/success_rate\": \"0.4\",\n"}
+,{"stream_name":"stdout","time":42652.686944323,"data":"    \"step\": \"900000\"\n"}
+,{"stream_name":"stdout","time":42652.686947525,"data":"   }\n"}
+,{"stream_name":"stdout","time":42652.686950574,"data":"  }\n"}
+,{"stream_name":"stdout","time":42652.686953669,"data":" ],\n"}
+,{"stream_name":"stdout","time":42652.686956723,"data":" \"sys_mem_used_peak_mb\": 22256,\n"}
+,{"stream_name":"stdout","time":42652.686960022,"data":" \"elapsed_s\": 42651.9,\n"}
+,{"stream_name":"stdout","time":42652.686963327,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":42652.6869665,"data":"}\n"}
+,{"stream_name":"stderr","time":42654.957996741,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":42654.958031386,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":42655.219783093,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":42655.219802633,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":42656.494293203,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":42657.487052674,"data":"[NbConvertApp] Writing 488974 bytes to __results__.html\n"}
+]

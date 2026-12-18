@@ -1,0 +1,9 @@
+python 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True
+numpy 1.26.4 | ogbench ? | gymnasium 1.4.0 | mujoco 3.4.0 | wandb 0.23.1 | modal 1.6.3
+devices ['Tesla T4', 'Tesla T4']
+mlp ok cuda:0 (256, 8)
+mlp ok cuda:1 (256, 8)
+hw5 imports ok: ['fql', 'iql', 'sacbc'] ['fql', 'iql', 'sacbc']
+cube-single-play-singletask-task1-v0: obs (1000000, 28) float32 act (1000000, 5) reward_set [-1.0, 0.0] max_episode_steps 200 load 5.0s maxrss 2176MB
+antsoccer-arena-navigate-singletask-task1-v0: obs (1000000, 42) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 2.7s maxrss 2237MB
+antmaze-medium-navigate-singletask-task1-v0: obs (1000000, 29) float32 act (1000000, 8) reward_set [-1.0, 0.0] max_episode_steps 1000 load 1.9s maxrss 2237MB
