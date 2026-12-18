@@ -1,0 +1,15 @@
+{
+"cql_loss": 200000,
+"critic_loss@bin1000": 200,
+"eval/ep_len_max": 20,
+"eval/ep_len_min": 20,
+"eval/ep_len_std": 20,
+"eval/return_max": 20,
+"eval/return_min": 20,
+"eval/return_std": 20,
+"eval_ep_len": 20,
+"eval_return": 20,
+"grad_norm@bin1000": 200,
+"q_values": 200000,
+"target_values@bin1000": 200
+}

@@ -1,0 +1,10 @@
+base_config: "awac"
+env_name: "PointmassHard-v0"
+exp_name: "pointmass_hard_awac_temp0.1"
+training_steps: 200000
+dataset_name: "pointmass_hard_rnd"
+
+temperature: 0.1
+
+hidden_size: 64
+num_layers: 2

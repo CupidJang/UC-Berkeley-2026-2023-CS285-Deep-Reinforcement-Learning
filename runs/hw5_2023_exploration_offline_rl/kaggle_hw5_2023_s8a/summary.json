@@ -1,0 +1,105 @@
+{
+ "spec": {
+  "slug": "cs285-hw5-2023-s8a",
+  "hours": 2.5,
+  "deadline_s": 8730,
+  "tqdm_interval": 60.0,
+  "datasets": [
+   "pointmass_hard_rnd"
+  ],
+  "built_at_kst": "2026-12-15 05:24"
+ },
+ "machine": {
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098         911       27112           1        4531       31187",
+  "python_default": "Python 3.13.18"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 6.2
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 105.5
+  },
+  "total_s": 111.9
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\npython 3.10.22 | torch 2.9.1+cpu | numpy 1.26.4 | gym 0.25.2\nagents ['awac', 'cql', 'dqn', 'iql', 'random', 'rnd']\nPointmassEasy-v0 obs (2,) step ok\nPointmassMedium-v0 obs (2,) step ok\nPointmassHard-v0 obs (2,) step ok\npointmass_hard_rnd.pkl size 10000 reward0 2 dones 97"
+ },
+ "jobs": [
+  {
+   "name": "rlpd-dqn",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_finetune.py -cfg experiments/finetuning/pointmass_hard_rlpd_dqn.yaml -ei 5000 --dataset_dir /kaggle/working/datasets_ft/rlpd-dqn --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2021.1,
+   "last_step": 100000,
+   "last_it_s": 49.89,
+   "peak_rss_mb": 426,
+   "new_logdirs_since_start": [
+    "hw5_finetune_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-27-00",
+    "hw5_finetune_pointmass_hard_online_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-07",
+    "hw5_finetune_pointmass_hard_rlpd_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-04"
+   ]
+  },
+  {
+   "name": "online-dqn",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_finetune.py -cfg experiments/finetuning/pointmass_hard_online_dqn.yaml -ei 5000 --dataset_dir /kaggle/working/datasets_ft/online-dqn --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2020.0,
+   "last_step": 100000,
+   "last_it_s": 49.88,
+   "peak_rss_mb": 427,
+   "new_logdirs_since_start": [
+    "hw5_finetune_pointmass_hard_online_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-07",
+    "hw5_finetune_pointmass_hard_rlpd_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-04"
+   ]
+  },
+  {
+   "name": "ft-cql",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_finetune.py -cfg experiments/finetuning/pointmass_hard_cql_finetune.yaml -ei 5000 --dataset_dir /kaggle/working/datasets_ft/ft-cql --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3729.6,
+   "last_step": 200000,
+   "last_it_s": 53.93,
+   "peak_rss_mb": 429,
+   "new_logdirs_since_start": [
+    "hw5_finetune_PointmassHard-v0_cql1.0_14-12-2026_20-26-56",
+    "hw5_finetune_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-27-00",
+    "hw5_finetune_pointmass_hard_online_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-07",
+    "hw5_finetune_pointmass_hard_rlpd_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-04"
+   ]
+  },
+  {
+   "name": "ft-iql",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_finetune.py -cfg experiments/finetuning/pointmass_hard_iql_finetune.yaml -ei 5000 --dataset_dir /kaggle/working/datasets_ft/ft-iql --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 5481.1,
+   "last_step": 200000,
+   "last_it_s": 36.62,
+   "peak_rss_mb": 431,
+   "new_logdirs_since_start": [
+    "hw5_finetune_PointmassHard-v0_cql1.0_14-12-2026_20-26-56",
+    "hw5_finetune_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-27-00",
+    "hw5_finetune_pointmass_hard_online_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-07",
+    "hw5_finetune_pointmass_hard_rlpd_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_20-27-04"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 17536,
+ "elapsed_s": 5609.9,
+ "done": true
+}

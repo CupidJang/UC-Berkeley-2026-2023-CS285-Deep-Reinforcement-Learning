@@ -1,0 +1,18 @@
+{
+"critic_loss": 5000,
+"epsilon": 5000,
+"eval/ep_len_max": 1,
+"eval/ep_len_min": 1,
+"eval/ep_len_std": 1,
+"eval/return_max": 1,
+"eval/return_min": 1,
+"eval/return_std": 1,
+"eval_ep_len": 1,
+"eval_return": 1,
+"grad_norm": 5000,
+"q_values": 5000,
+"rnd_loss": 5000,
+"target_values": 5000,
+"train_ep_len": 34,
+"train_return": 34
+}

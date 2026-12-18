@@ -1,0 +1,7 @@
+base_config: "rnd"
+env_name: "PointmassEasy-v0"
+exp_name: "pointmass_easy_rnd_stdonly"
+rnd_weight: 1.0
+rnd_use_mean: false
+dataset_name: "pointmass_easy_rnd_stdonly"
+total_steps: 10000

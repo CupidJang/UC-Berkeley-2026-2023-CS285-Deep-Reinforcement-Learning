@@ -1,0 +1,104 @@
+{
+ "spec": {
+  "slug": "cs285-hw5-2023-s8b",
+  "hours": 2.5,
+  "deadline_s": 8730,
+  "tqdm_interval": 60.0,
+  "datasets": [
+   "pointmass_hard_rnd",
+   "pointmass_medium_rnd"
+  ],
+  "built_at_kst": "2026-12-15 05:24"
+ },
+ "machine": {
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098         943       27162           1        4449       31155",
+  "python_default": "Python 3.13.18"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.6
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 95.1
+  },
+  "total_s": 100.8
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\npython 3.10.22 | torch 2.9.1+cpu | numpy 1.26.4 | gym 0.25.2\nagents ['awac', 'cql', 'dqn', 'iql', 'random', 'rnd']\nPointmassEasy-v0 obs (2,) step ok\nPointmassMedium-v0 obs (2,) step ok\nPointmassHard-v0 obs (2,) step ok\npointmass_hard_rnd.pkl size 10000 reward0 2 dones 97\npointmass_medium_rnd.pkl size 10000 reward0 44 dones 87"
+ },
+ "jobs": [
+  {
+   "name": "hard-awac-t0.1",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_awac_temp0.1.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2272.2,
+   "last_step": 200000,
+   "last_it_s": 88.29,
+   "peak_rss_mb": 491,
+   "new_logdirs_since_start": [
+    "hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_20-26-49",
+    "hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-26-53",
+    "hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_20-26-56"
+   ]
+  },
+  {
+   "name": "hard-awac-t10",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_awac.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2325.3,
+   "last_step": 200000,
+   "last_it_s": 86.42,
+   "peak_rss_mb": 492,
+   "new_logdirs_since_start": [
+    "hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_20-26-49",
+    "hw5_offline_PointmassHard-v0_awac10.0_14-12-2026_20-26-46",
+    "hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-26-53",
+    "hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_20-26-56"
+   ]
+  },
+  {
+   "name": "medium-iql",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_medium_iql.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3046.5,
+   "last_step": 200000,
+   "last_it_s": 65.83,
+   "peak_rss_mb": 494,
+   "new_logdirs_since_start": [
+    "hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-26-53",
+    "hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_20-26-56"
+   ]
+  },
+  {
+   "name": "hard-iql",
+   "cmd": "/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_iql.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu",
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3089.5,
+   "last_step": 200000,
+   "last_it_s": 64.93,
+   "peak_rss_mb": 492,
+   "new_logdirs_since_start": [
+    "hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_20-26-53",
+    "hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_20-26-56"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 21934,
+ "elapsed_s": 3206.2,
+ "done": true
+}

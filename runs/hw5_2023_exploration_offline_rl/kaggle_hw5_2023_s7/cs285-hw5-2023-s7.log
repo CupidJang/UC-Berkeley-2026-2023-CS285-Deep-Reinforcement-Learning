@@ -1,0 +1,150 @@
+[{"stream_name":"stdout","time":3795.564078226,"data":"{\n"}
+,{"stream_name":"stdout","time":3795.564347524,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":3795.56435658,"data":"  \"slug\": \"cs285-hw5-2023-s7\",\n"}
+,{"stream_name":"stdout","time":3795.564360591,"data":"  \"hours\": 2.5,\n"}
+,{"stream_name":"stdout","time":3795.564364151,"data":"  \"deadline_s\": 8730,\n"}
+,{"stream_name":"stdout","time":3795.564368332,"data":"  \"tqdm_interval\": 60.0,\n"}
+,{"stream_name":"stdout","time":3795.564371568,"data":"  \"datasets\": [\n"}
+,{"stream_name":"stdout","time":3795.564375395,"data":"   \"pointmass_hard_rnd\",\n"}
+,{"stream_name":"stdout","time":3795.564381366,"data":"   \"pointmass_medium_rnd\"\n"}
+,{"stream_name":"stdout","time":3795.564385415,"data":"  ],\n"}
+,{"stream_name":"stdout","time":3795.56438927,"data":"  \"built_at_kst\": \"2026-12-15 01:41\"\n"}
+,{"stream_name":"stdout","time":3795.564393162,"data":" },\n"}
+,{"stream_name":"stdout","time":3795.564396791,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":3795.564400757,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":3795.564404434,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098         903       27130           1        4521       31195\",\n"}
+,{"stream_name":"stdout","time":3795.56440894,"data":"  \"python_default\": \"Python 3.13.18\"\n"}
+,{"stream_name":"stdout","time":3795.564412825,"data":" },\n"}
+,{"stream_name":"stdout","time":3795.564416538,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":3795.564420454,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":3795.564424077,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564427572,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":3795.564431429,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564435042,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":3795.564440416,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564444416,"data":"   \"s\": 7.7\n"}
+,{"stream_name":"stdout","time":3795.564448422,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564451674,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":3795.564455704,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564459601,"data":"   \"s\": 89.6\n"}
+,{"stream_name":"stdout","time":3795.564463033,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564466818,"data":"  \"total_s\": 97.5\n"}
+,{"stream_name":"stdout","time":3795.564470522,"data":" },\n"}
+,{"stream_name":"stdout","time":3795.564473726,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":3795.564491598,"data":"  \"env\": \"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\\n  deprecation(\\n  deprecation(\\n  logger.deprecation(\\n  if not isinstance(done, (bool, np.bool8)):\\npython 3.10.22 | torch 2.9.1+cpu | numpy 1.26.4 | gym 0.25.2\\nagents ['awac', 'cql', 'dqn', 'iql', 'random', 'rnd']\\nPointmassEasy-v0 obs (2,) step ok\\nPointmassMedium-v0 obs (2,) step ok\\nPointmassHard-v0 obs (2,) step ok\\npointmass_hard_rnd.pkl size 10000 reward0 2 dones 97\\npointmass_medium_rnd.pkl size 10000 reward0 44 dones 87\"\n"}
+,{"stream_name":"stdout","time":3795.564573318,"data":" },\n"}
+,{"stream_name":"stdout","time":3795.564577472,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":3795.564582085,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564596588,"data":"   \"name\": \"hard-dqn\",\n"}
+,{"stream_name":"stdout","time":3795.564600805,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_dqn.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564605525,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.564609584,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564613342,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.564616932,"data":"   \"wall_s\": 1867.7,\n"}
+,{"stream_name":"stdout","time":3795.564620894,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.564624578,"data":"   \"last_it_s\": 107.67,\n"}
+,{"stream_name":"stdout","time":3795.564627752,"data":"   \"peak_rss_mb\": 490,\n"}
+,{"stream_name":"stdout","time":3795.564631194,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.564635149,"data":"    \"hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_16-43-52\",\n"}
+,{"stream_name":"stdout","time":3795.56463939,"data":"    \"hw5_offline_PointmassHard-v0_awac10.0_14-12-2026_16-43-48\",\n"}
+,{"stream_name":"stdout","time":3795.564645075,"data":"    \"hw5_offline_PointmassHard-v0_cql0.1_14-12-2026_16-43-44\",\n"}
+,{"stream_name":"stdout","time":3795.56466324,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.564668553,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\",\n"}
+,{"stream_name":"stdout","time":3795.564678732,"data":"    \"hw5_offline_pointmass_hard_dqn_PointmassHard-v0_s64_l2_d0.95_doubleq_14-12-2026_16-43-41\"\n"}
+,{"stream_name":"stdout","time":3795.564682514,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.564686406,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564691933,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564695758,"data":"   \"name\": \"hard-cql\",\n"}
+,{"stream_name":"stdout","time":3795.564699715,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_cql.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564704389,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.564708006,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564712032,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.564715596,"data":"   \"wall_s\": 2004.8,\n"}
+,{"stream_name":"stdout","time":3795.564719786,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.564723752,"data":"   \"last_it_s\": 100.16,\n"}
+,{"stream_name":"stdout","time":3795.564728034,"data":"   \"peak_rss_mb\": 490,\n"}
+,{"stream_name":"stdout","time":3795.564731398,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.564735419,"data":"    \"hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_16-43-52\",\n"}
+,{"stream_name":"stdout","time":3795.564739521,"data":"    \"hw5_offline_PointmassHard-v0_awac10.0_14-12-2026_16-43-48\",\n"}
+,{"stream_name":"stdout","time":3795.564743226,"data":"    \"hw5_offline_PointmassHard-v0_cql0.1_14-12-2026_16-43-44\",\n"}
+,{"stream_name":"stdout","time":3795.564747434,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.564751846,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\"\n"}
+,{"stream_name":"stdout","time":3795.56476673,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.564770637,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564779846,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564783326,"data":"   \"name\": \"hard-awac-t0.1\",\n"}
+,{"stream_name":"stdout","time":3795.564787775,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_awac_temp0.1.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564792639,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.564796906,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564800474,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.564804272,"data":"   \"wall_s\": 2907.3,\n"}
+,{"stream_name":"stdout","time":3795.564808127,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.5648121,"data":"   \"last_it_s\": 69.05,\n"}
+,{"stream_name":"stdout","time":3795.564815762,"data":"   \"peak_rss_mb\": 497,\n"}
+,{"stream_name":"stdout","time":3795.564819686,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.564823813,"data":"    \"hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_16-43-52\",\n"}
+,{"stream_name":"stdout","time":3795.564827511,"data":"    \"hw5_offline_PointmassHard-v0_awac10.0_14-12-2026_16-43-48\",\n"}
+,{"stream_name":"stdout","time":3795.564831139,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.564835091,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\"\n"}
+,{"stream_name":"stdout","time":3795.564838812,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.564842762,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564846275,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564849896,"data":"   \"name\": \"hard-awac-t10\",\n"}
+,{"stream_name":"stdout","time":3795.564854153,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_awac.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564859177,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.564863202,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564867202,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.56487089,"data":"   \"wall_s\": 2928.3,\n"}
+,{"stream_name":"stdout","time":3795.564874771,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.564878595,"data":"   \"last_it_s\": 68.5,\n"}
+,{"stream_name":"stdout","time":3795.564882697,"data":"   \"peak_rss_mb\": 497,\n"}
+,{"stream_name":"stdout","time":3795.56488645,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.564896507,"data":"    \"hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_16-43-52\",\n"}
+,{"stream_name":"stdout","time":3795.564901805,"data":"    \"hw5_offline_PointmassHard-v0_awac10.0_14-12-2026_16-43-48\",\n"}
+,{"stream_name":"stdout","time":3795.564906378,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.564910097,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\"\n"}
+,{"stream_name":"stdout","time":3795.564914036,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.564917791,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564921678,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564925362,"data":"   \"name\": \"medium-iql\",\n"}
+,{"stream_name":"stdout","time":3795.564929302,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_medium_iql.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564937839,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.564941862,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.564945777,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.564949273,"data":"   \"wall_s\": 3623.5,\n"}
+,{"stream_name":"stdout","time":3795.56495298,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.564956917,"data":"   \"last_it_s\": 55.38,\n"}
+,{"stream_name":"stdout","time":3795.564961283,"data":"   \"peak_rss_mb\": 492,\n"}
+,{"stream_name":"stdout","time":3795.564965487,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.564969089,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.56497319,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\"\n"}
+,{"stream_name":"stdout","time":3795.564977346,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.564981204,"data":"  },\n"}
+,{"stream_name":"stdout","time":3795.564985149,"data":"  {\n"}
+,{"stream_name":"stdout","time":3795.564988441,"data":"   \"name\": \"hard-iql\",\n"}
+,{"stream_name":"stdout","time":3795.564992623,"data":"   \"cmd\": \"/tmp/hw5_2023/cs285/scripts/run_hw5_offline.py -cfg experiments/offline/pointmass_hard_iql.yaml --dataset_dir /tmp/hw5_2023/datasets --no_gpu\",\n"}
+,{"stream_name":"stdout","time":3795.564997158,"data":"   \"threads\": 1,\n"}
+,{"stream_name":"stdout","time":3795.565000688,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":3795.5650045,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":3795.565008566,"data":"   \"wall_s\": 3674.5,\n"}
+,{"stream_name":"stdout","time":3795.565012429,"data":"   \"last_step\": 200000,\n"}
+,{"stream_name":"stdout","time":3795.565015869,"data":"   \"last_it_s\": 54.61,\n"}
+,{"stream_name":"stdout","time":3795.565019657,"data":"   \"peak_rss_mb\": 497,\n"}
+,{"stream_name":"stdout","time":3795.565023916,"data":"   \"new_logdirs_since_start\": [\n"}
+,{"stream_name":"stdout","time":3795.565027918,"data":"    \"hw5_offline_PointmassHard-v0_awac0.1_14-12-2026_16-43-52\",\n"}
+,{"stream_name":"stdout","time":3795.565031496,"data":"    \"hw5_offline_PointmassHard-v0_iql0.99_temp10.0_14-12-2026_16-43-56\",\n"}
+,{"stream_name":"stdout","time":3795.565035704,"data":"    \"hw5_offline_PointmassMedium-v0_iql0.99_temp10.0_14-12-2026_16-44-00\"\n"}
+,{"stream_name":"stdout","time":3795.565039821,"data":"   ]\n"}
+,{"stream_name":"stdout","time":3795.56504339,"data":"  }\n"}
+,{"stream_name":"stdout","time":3795.56504673,"data":" ],\n"}
+,{"stream_name":"stdout","time":3795.565050294,"data":" \"sys_mem_used_peak_mb\": 20156,\n"}
+,{"stream_name":"stdout","time":3795.565053872,"data":" \"elapsed_s\": 3793.9,\n"}
+,{"stream_name":"stdout","time":3795.565057814,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":3795.565063188,"data":"}\n"}
+,{"stream_name":"stderr","time":3799.608913161,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3799.608952735,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3800.267674642,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3800.26771029,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3802.422265226,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3804.371071868,"data":"[NbConvertApp] Writing 1221025 bytes to __results__.html\n"}
+]

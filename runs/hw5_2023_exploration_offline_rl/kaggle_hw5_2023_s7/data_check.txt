@@ -1,0 +1,14 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+  deprecation(
+  deprecation(
+  logger.deprecation(
+  if not isinstance(done, (bool, np.bool8)):
+python 3.10.22 | torch 2.9.1+cpu | numpy 1.26.4 | gym 0.25.2
+agents ['awac', 'cql', 'dqn', 'iql', 'random', 'rnd']
+PointmassEasy-v0 obs (2,) step ok
+PointmassMedium-v0 obs (2,) step ok
+PointmassHard-v0 obs (2,) step ok
+pointmass_hard_rnd.pkl size 10000 reward0 2 dones 97
+pointmass_medium_rnd.pkl size 10000 reward0 44 dones 87

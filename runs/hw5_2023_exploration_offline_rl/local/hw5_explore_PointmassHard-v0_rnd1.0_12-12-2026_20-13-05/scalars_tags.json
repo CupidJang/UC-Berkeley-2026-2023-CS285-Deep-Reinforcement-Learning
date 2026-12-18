@@ -1,0 +1,18 @@
+{
+"critic_loss@bin1000": 10,
+"epsilon@bin1000": 10,
+"eval/ep_len_max": 1,
+"eval/ep_len_min": 1,
+"eval/ep_len_std": 1,
+"eval/return_max": 1,
+"eval/return_min": 1,
+"eval/return_std": 1,
+"eval_ep_len": 1,
+"eval_return": 1,
+"grad_norm@bin1000": 10,
+"q_values": 10000,
+"rnd_loss@bin1000": 10,
+"target_values@bin1000": 10,
+"train_ep_len": 97,
+"train_return": 97
+}

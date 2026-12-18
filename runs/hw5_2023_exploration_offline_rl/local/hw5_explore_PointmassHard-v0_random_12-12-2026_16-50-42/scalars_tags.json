@@ -1,0 +1,12 @@
+{
+"eval/ep_len_max": 1,
+"eval/ep_len_min": 1,
+"eval/ep_len_std": 1,
+"eval/return_max": 1,
+"eval/return_min": 1,
+"eval/return_std": 1,
+"eval_ep_len": 1,
+"eval_return": 1,
+"train_ep_len": 100,
+"train_return": 100
+}

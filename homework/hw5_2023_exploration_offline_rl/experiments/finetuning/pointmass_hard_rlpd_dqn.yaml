@@ -1,0 +1,12 @@
+base_config: "dqn"
+env_name: "PointmassHard-v0"
+exp_name: "pointmass_hard_rlpd_dqn"
+total_steps: 100000
+offline_steps: 0
+buffer_capacity: 110000
+symmetric_sampling: true
+dataset_name: "pointmass_hard_rnd"
+use_reward: true
+
+hidden_size: 64
+num_layers: 2
