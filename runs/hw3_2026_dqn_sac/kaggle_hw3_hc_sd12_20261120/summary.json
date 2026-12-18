@@ -1,0 +1,100 @@
+{
+ "spec": {
+  "slug": "cs285-hw3-dqn-hc-sd12",
+  "device": "gpu",
+  "hours": 6.0,
+  "deadline_s": 21234,
+  "torch": "2.10.0",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-20 23:08"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1097       26281           1        5176       31001",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.0
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 64.8
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 308.9
+  },
+  "total_s": 378.8
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\nSee here for more information: https://www.gymlibrary.ml/content/api/\u001b[0m\n  deprecation(\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\n[Powered by Stella]\npython 3.10.22 | torch 2.10.0+cu128 cuda 12.8 True\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\ndevices ['Tesla T4', 'Tesla T4'] (7, 5)\nconv ok (32, 32, 20, 20)\nLunarLander-v2 Discrete(4) (400, 600, 3)\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)"
+ },
+ "jobs": [
+  {
+   "name": "hc_sd1",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1",
+   "slot": 0,
+   "threads": 2,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 13877.8,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 155.1,
+    "median_5s": 93.0
+   },
+   "steps_per_s_train": {
+    "overall": 71.7,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 1642,
+   "exp_dirs": [
+    "jobs/hc_sd1/exp/HalfCheetah-v4_sac_sd1_20261120_141459"
+   ],
+   "wandb_offline": [
+    "jobs/hc_sd1/wandb/offline-run-20261120_141459-bsvbvosy"
+   ]
+  },
+  {
+   "name": "hc_sd2",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 2",
+   "slot": 1,
+   "threads": 2,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 13883.8,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 162.0,
+    "median_5s": 97.2
+   },
+   "steps_per_s_train": {
+    "overall": 71.7,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 1640,
+   "exp_dirs": [
+    "jobs/hc_sd2/exp/HalfCheetah-v4_sac_sd2_20261120_141459"
+   ],
+   "wandb_offline": [
+    "jobs/hc_sd2/wandb/offline-run-20261120_141459-g2nzqvvj"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 3627,
+ "elapsed_s": 14272.8,
+ "done": true
+}

@@ -1,0 +1,96 @@
+{
+ "spec": {
+  "slug": "cs285-hw3-dqn-hopper-q",
+  "device": "cpu",
+  "hours": 9.0,
+  "deadline_s": 31926,
+  "torch": "2.10.0",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-22 15:54"
+ },
+ "machine": {
+  "gpus": "/bin/sh: 1: nvidia-smi: not found",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098         903       26878           1        4773       31195",
+  "python_default": "Python 3.13.18"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.2
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 87.4
+  },
+  "total_s": 92.7
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\nSee here for more information: https://www.gymlibrary.ml/content/api/\u001b[0m\n  deprecation(\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\n[Powered by Stella]\npython 3.10.22 | torch 2.10.0+cpu cuda None False\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\nLunarLander-v2 Discrete(4) (400, 600, 3)\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)"
+ },
+ "jobs": [
+  {
+   "name": "hop_single",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1 --no_gpu",
+   "slot": 0,
+   "threads": 2,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 14545.8,
+   "last_step": 500000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": null,
+    "median_5s": null
+   },
+   "steps_per_s_train": {
+    "overall": 33.8,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 536,
+   "exp_dirs": [
+    "jobs/hop_single/exp/Hopper-v4_sac_singleq_sd1_20261122_065608"
+   ],
+   "wandb_offline": [
+    "jobs/hop_single/wandb/offline-run-20261122_065608-q87oqofd"
+   ]
+  },
+  {
+   "name": "hop_clip",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1 --no_gpu",
+   "slot": 1,
+   "threads": 2,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 19029.0,
+   "last_step": 500000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": null,
+    "median_5s": null
+   },
+   "steps_per_s_train": {
+    "overall": 25.8,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 540,
+   "exp_dirs": [
+    "jobs/hop_clip/exp/Hopper-v4_sac_clipq_sd1_20261122_065608"
+   ],
+   "wandb_offline": [
+    "jobs/hop_clip/wandb/offline-run-20261122_065608-v5b7dvlk"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 19704,
+ "elapsed_s": 19131.1,
+ "done": true
+}

@@ -1,0 +1,152 @@
+{
+ "spec": {
+  "slug": "cs285-hw3-dqn-hc-temp-sweep",
+  "device": "gpu",
+  "hours": 9.0,
+  "deadline_s": 31926,
+  "torch": "2.10.0",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-22 15:54"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1164       26216           1        5174       30934",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.4
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 63.1
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 232.9
+  },
+  "total_s": 301.6
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\nSee here for more information: https://www.gymlibrary.ml/content/api/\u001b[0m\n  deprecation(\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\n[Powered by Stella]\npython 3.10.22 | torch 2.10.0+cu128 cuda 12.8 True\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\ndevices ['Tesla T4', 'Tesla T4'] (7, 5)\nconv ok (32, 32, 20, 20)\nLunarLander-v2 Discrete(4) (400, 600, 3)\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)"
+ },
+ "jobs": [
+  {
+   "name": "hc_t0.01",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1",
+   "slot": 0,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25129.6,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 57.1,
+    "median_5s": 35.7
+   },
+   "steps_per_s_train": {
+    "overall": 39.6,
+    "median_5s": 10.8
+   },
+   "peak_rss_mb": 1642,
+   "exp_dirs": [
+    "jobs/hc_t0.01/exp/HalfCheetah-v4_sac_temp0.01_sd1_20261122_075712"
+   ],
+   "wandb_offline": [
+    "jobs/hc_t0.01/wandb/offline-run-20261122_075713-2q3ly6zz"
+   ]
+  },
+  {
+   "name": "hc_t1.0",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1",
+   "slot": 3,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25157.6,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 57.0,
+    "median_5s": 35.7
+   },
+   "steps_per_s_train": {
+    "overall": 39.5,
+    "median_5s": 11.0
+   },
+   "peak_rss_mb": 1642,
+   "exp_dirs": [
+    "jobs/hc_t1.0/exp/HalfCheetah-v4_sac_temp1.0_sd1_20261122_075712"
+   ],
+   "wandb_offline": [
+    "jobs/hc_t1.0/wandb/offline-run-20261122_075713-whu8ajng"
+   ]
+  },
+  {
+   "name": "hc_t0.5",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1",
+   "slot": 2,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25175.6,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 57.1,
+    "median_5s": 35.7
+   },
+   "steps_per_s_train": {
+    "overall": 39.5,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 1642,
+   "exp_dirs": [
+    "jobs/hc_t0.5/exp/HalfCheetah-v4_sac_temp0.5_sd1_20261122_075712"
+   ],
+   "wandb_offline": [
+    "jobs/hc_t0.5/wandb/offline-run-20261122_075713-nzt02mtb"
+   ]
+  },
+  {
+   "name": "hc_t0.05",
+   "cmd": "/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1",
+   "slot": 1,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 25253.6,
+   "last_step": 1000000,
+   "learning_starts": 10000,
+   "steps_per_s_prelearn": {
+    "overall": 57.0,
+    "median_5s": 35.7
+   },
+   "steps_per_s_train": {
+    "overall": 39.4,
+    "median_5s": 11.7
+   },
+   "peak_rss_mb": 1638,
+   "exp_dirs": [
+    "jobs/hc_t0.05/exp/HalfCheetah-v4_sac_temp0.05_sd1_20261122_075712"
+   ],
+   "wandb_offline": [
+    "jobs/hc_t0.05/wandb/offline-run-20261122_075713-hs9q50qk"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 6064,
+ "elapsed_s": 25565.1,
+ "done": true
+}

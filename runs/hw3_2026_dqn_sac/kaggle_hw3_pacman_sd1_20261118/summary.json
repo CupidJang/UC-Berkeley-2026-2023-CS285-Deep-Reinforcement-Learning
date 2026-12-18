@@ -1,0 +1,74 @@
+{
+ "spec": {
+  "slug": "cs285-hw3-dqn-pacman-sd1",
+  "device": "gpu",
+  "hours": 4.5,
+  "deadline_s": 15888,
+  "torch": "2.10.0",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-18 15:58"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1121       26798           1        4635       30977",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.1
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 62.0
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 97.3
+  },
+  "total_s": 164.7
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\nSee here for more information: https://www.gymlibrary.ml/content/api/\u001b[0m\n  deprecation(\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\n[Powered by Stella]\npython 3.10.22 | torch 2.10.0+cu128 cuda 12.8 True\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\ndevices ['Tesla T4', 'Tesla T4'] (7, 5)\nconv ok (32, 32, 20, 20)\nLunarLander-v2 Discrete(4) (400, 600, 3)\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)"
+ },
+ "jobs": [
+  {
+   "name": "pacman_sd1",
+   "cmd": "/tmp/hw3/src/scripts/run_dqn.py -cfg config.yaml --seed 1",
+   "slot": 0,
+   "threads": 4,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 8503.6,
+   "last_step": 1000000,
+   "learning_starts": 20000,
+   "steps_per_s_prelearn": {
+    "overall": 324.5,
+    "median_5s": 470.7
+   },
+   "steps_per_s_train": {
+    "overall": 116.5,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 11858,
+   "exp_dirs": [
+    "jobs/pacman_sd1/exp/MsPacman_dqn_sd1_20261118_070105"
+   ],
+   "wandb_offline": [
+    "jobs/pacman_sd1/wandb/offline-run-20261118_070105-aouqrftt"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 12169,
+ "elapsed_s": 8678.4,
+ "done": true
+}

@@ -1,0 +1,122 @@
+{
+ "spec": {
+  "slug": "cs285-hw3-dqn-ll-sweep-tup",
+  "device": "cpu",
+  "hours": 4.0,
+  "deadline_s": 14106,
+  "torch": "2.10.0",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-18 16:03"
+ },
+ "machine": {
+  "gpus": "/bin/sh: 1: nvidia-smi: not found",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098         925       27403           1        4226       31173",
+  "python_default": "Python 3.13.18"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 6.4
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 92.3
+  },
+  "total_s": 98.9
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\nSee here for more information: https://www.gymlibrary.ml/content/api/\u001b[0m\n  deprecation(\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\n[Powered by Stella]\npython 3.10.22 | torch 2.10.0+cpu cuda None False\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\nLunarLander-v2 Discrete(4) (400, 600, 3)\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)"
+ },
+ "jobs": [
+  {
+   "name": "tup2000",
+   "cmd": "/tmp/hw3/src/scripts/run_dqn.py -cfg config.yaml --seed 1 --no_gpu",
+   "slot": 0,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3917.7,
+   "last_step": 500000,
+   "learning_starts": 20000,
+   "steps_per_s_prelearn": {
+    "overall": null,
+    "median_5s": null
+   },
+   "steps_per_s_train": {
+    "overall": 124.0,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 504,
+   "exp_dirs": [
+    "jobs/tup2000/exp/LunarLander-v2_dqn_tup2000_sd1_20261118_070504"
+   ],
+   "wandb_offline": [
+    "jobs/tup2000/wandb/offline-run-20261118_070504-teu60uk6"
+   ]
+  },
+  {
+   "name": "tup3000",
+   "cmd": "/tmp/hw3/src/scripts/run_dqn.py -cfg config.yaml --seed 1 --no_gpu",
+   "slot": 1,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3973.8,
+   "last_step": 500000,
+   "learning_starts": 20000,
+   "steps_per_s_prelearn": {
+    "overall": null,
+    "median_5s": null
+   },
+   "steps_per_s_train": {
+    "overall": 122.4,
+    "median_5s": 4.6
+   },
+   "peak_rss_mb": 506,
+   "exp_dirs": [
+    "jobs/tup3000/exp/LunarLander-v2_dqn_tup3000_sd1_20261118_070503"
+   ],
+   "wandb_offline": [
+    "jobs/tup3000/wandb/offline-run-20261118_070503-x3f7c693"
+   ]
+  },
+  {
+   "name": "tup4000",
+   "cmd": "/tmp/hw3/src/scripts/run_dqn.py -cfg config.yaml --seed 1 --no_gpu",
+   "slot": 2,
+   "threads": 1,
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 4535.9,
+   "last_step": 500000,
+   "learning_starts": 20000,
+   "steps_per_s_prelearn": {
+    "overall": null,
+    "median_5s": null
+   },
+   "steps_per_s_train": {
+    "overall": 107.1,
+    "median_5s": 0.0
+   },
+   "peak_rss_mb": 511,
+   "exp_dirs": [
+    "jobs/tup4000/exp/LunarLander-v2_dqn_tup4000_sd1_20261118_070503"
+   ],
+   "wandb_offline": [
+    "jobs/tup4000/wandb/offline-run-20261118_070503-9bxnur31"
+   ]
+  }
+ ],
+ "sys_mem_used_peak_mb": 22739,
+ "elapsed_s": 4645.2,
+ "done": true
+}

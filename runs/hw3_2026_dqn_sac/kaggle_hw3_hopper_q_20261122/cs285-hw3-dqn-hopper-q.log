@@ -1,0 +1,103 @@
+[{"stream_name":"stdout","time":19132.072121988,"data":"{\n"}
+,{"stream_name":"stdout","time":19132.072495565,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":19132.072507577,"data":"  \"slug\": \"cs285-hw3-dqn-hopper-q\",\n"}
+,{"stream_name":"stdout","time":19132.072513223,"data":"  \"device\": \"cpu\",\n"}
+,{"stream_name":"stdout","time":19132.072517355,"data":"  \"hours\": 9.0,\n"}
+,{"stream_name":"stdout","time":19132.07252126,"data":"  \"deadline_s\": 31926,\n"}
+,{"stream_name":"stdout","time":19132.072525265,"data":"  \"torch\": \"2.10.0\",\n"}
+,{"stream_name":"stdout","time":19132.072531199,"data":"  \"tqdm_interval\": 30.0,\n"}
+,{"stream_name":"stdout","time":19132.072540148,"data":"  \"built_at_kst\": \"2026-11-22 15:54\"\n"}
+,{"stream_name":"stdout","time":19132.072543416,"data":" },\n"}
+,{"stream_name":"stdout","time":19132.072546044,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":19132.072548801,"data":"  \"gpus\": \"/bin/sh: 1: nvidia-smi: not found\",\n"}
+,{"stream_name":"stdout","time":19132.072551561,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":19132.072554462,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098         903       26878           1        4773       31195\",\n"}
+,{"stream_name":"stdout","time":19132.072557534,"data":"  \"python_default\": \"Python 3.13.18\"\n"}
+,{"stream_name":"stdout","time":19132.072560315,"data":" },\n"}
+,{"stream_name":"stdout","time":19132.072604475,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":19132.072610233,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":19132.072614727,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072619081,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":19132.072623712,"data":"  },\n"}
+,{"stream_name":"stdout","time":19132.072627961,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":19132.072666231,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.07267048,"data":"   \"s\": 5.2\n"}
+,{"stream_name":"stdout","time":19132.072674854,"data":"  },\n"}
+,{"stream_name":"stdout","time":19132.072679208,"data":"  \"libgl\": {\n"}
+,{"stream_name":"stdout","time":19132.07268348,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072687696,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":19132.072692242,"data":"  },\n"}
+,{"stream_name":"stdout","time":19132.072696099,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":19132.072699994,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072713125,"data":"   \"s\": 87.4\n"}
+,{"stream_name":"stdout","time":19132.072717827,"data":"  },\n"}
+,{"stream_name":"stdout","time":19132.072721981,"data":"  \"total_s\": 92.7\n"}
+,{"stream_name":"stdout","time":19132.072726367,"data":" },\n"}
+,{"stream_name":"stdout","time":19132.072730048,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":19132.072751657,"data":"  \"env\": \"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\\n  deprecation(\\n  deprecation(\\nSee here for more information: https://www.gymlibrary.ml/content/api/\\u001b[0m\\n  deprecation(\\nA.L.E: Arcade Learning Environment (version 0.7.5+db37282)\\n[Powered by Stella]\\npython 3.10.22 | torch 2.10.0+cpu cuda None False\\ngym 0.25.2 | cv2 4.11.0 | wandb 0.24.2\\nLunarLander-v2 Discrete(4) (400, 600, 3)\\nMsPacmanNoFrameskip-v4 Discrete(9) (210, 160, 3)\"\n"}
+,{"stream_name":"stdout","time":19132.072773792,"data":" },\n"}
+,{"stream_name":"stdout","time":19132.072778351,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":19132.072783093,"data":"  {\n"}
+,{"stream_name":"stdout","time":19132.072787314,"data":"   \"name\": \"hop_single\",\n"}
+,{"stream_name":"stdout","time":19132.072791782,"data":"   \"cmd\": \"/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1 --no_gpu\",\n"}
+,{"stream_name":"stdout","time":19132.072795817,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072800485,"data":"   \"threads\": 2,\n"}
+,{"stream_name":"stdout","time":19132.072804991,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072809575,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":19132.072814052,"data":"   \"wall_s\": 14545.8,\n"}
+,{"stream_name":"stdout","time":19132.072818274,"data":"   \"last_step\": 500000,\n"}
+,{"stream_name":"stdout","time":19132.072822221,"data":"   \"learning_starts\": 10000,\n"}
+,{"stream_name":"stdout","time":19132.072826199,"data":"   \"steps_per_s_prelearn\": {\n"}
+,{"stream_name":"stdout","time":19132.072830068,"data":"    \"overall\": null,\n"}
+,{"stream_name":"stdout","time":19132.072833954,"data":"    \"median_5s\": null\n"}
+,{"stream_name":"stdout","time":19132.072837928,"data":"   },\n"}
+,{"stream_name":"stdout","time":19132.072843864,"data":"   \"steps_per_s_train\": {\n"}
+,{"stream_name":"stdout","time":19132.072852769,"data":"    \"overall\": 33.8,\n"}
+,{"stream_name":"stdout","time":19132.072855572,"data":"    \"median_5s\": 0.0\n"}
+,{"stream_name":"stdout","time":19132.07285825,"data":"   },\n"}
+,{"stream_name":"stdout","time":19132.072860748,"data":"   \"peak_rss_mb\": 536,\n"}
+,{"stream_name":"stdout","time":19132.072863534,"data":"   \"exp_dirs\": [\n"}
+,{"stream_name":"stdout","time":19132.072866242,"data":"    \"jobs/hop_single/exp/Hopper-v4_sac_singleq_sd1_20261122_065608\"\n"}
+,{"stream_name":"stdout","time":19132.072868968,"data":"   ],\n"}
+,{"stream_name":"stdout","time":19132.072871456,"data":"   \"wandb_offline\": [\n"}
+,{"stream_name":"stdout","time":19132.07287817,"data":"    \"jobs/hop_single/wandb/offline-run-20261122_065608-q87oqofd\"\n"}
+,{"stream_name":"stdout","time":19132.072884414,"data":"   ]\n"}
+,{"stream_name":"stdout","time":19132.072887002,"data":"  },\n"}
+,{"stream_name":"stdout","time":19132.072889617,"data":"  {\n"}
+,{"stream_name":"stdout","time":19132.072892095,"data":"   \"name\": \"hop_clip\",\n"}
+,{"stream_name":"stdout","time":19132.072894922,"data":"   \"cmd\": \"/tmp/hw3/src/scripts/run_sac.py -cfg config.yaml --seed 1 --no_gpu\",\n"}
+,{"stream_name":"stdout","time":19132.072897786,"data":"   \"slot\": 1,\n"}
+,{"stream_name":"stdout","time":19132.072900331,"data":"   \"threads\": 2,\n"}
+,{"stream_name":"stdout","time":19132.072903021,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":19132.072905552,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":19132.072908228,"data":"   \"wall_s\": 19029.0,\n"}
+,{"stream_name":"stdout","time":19132.072910922,"data":"   \"last_step\": 500000,\n"}
+,{"stream_name":"stdout","time":19132.072913601,"data":"   \"learning_starts\": 10000,\n"}
+,{"stream_name":"stdout","time":19132.072916325,"data":"   \"steps_per_s_prelearn\": {\n"}
+,{"stream_name":"stdout","time":19132.072919022,"data":"    \"overall\": null,\n"}
+,{"stream_name":"stdout","time":19132.072921607,"data":"    \"median_5s\": null\n"}
+,{"stream_name":"stdout","time":19132.072924198,"data":"   },\n"}
+,{"stream_name":"stdout","time":19132.072927491,"data":"   \"steps_per_s_train\": {\n"}
+,{"stream_name":"stdout","time":19132.072930324,"data":"    \"overall\": 25.8,\n"}
+,{"stream_name":"stdout","time":19132.072936945,"data":"    \"median_5s\": 0.0\n"}
+,{"stream_name":"stdout","time":19132.072939705,"data":"   },\n"}
+,{"stream_name":"stdout","time":19132.072942291,"data":"   \"peak_rss_mb\": 540,\n"}
+,{"stream_name":"stdout","time":19132.07294495,"data":"   \"exp_dirs\": [\n"}
+,{"stream_name":"stdout","time":19132.072948022,"data":"    \"jobs/hop_clip/exp/Hopper-v4_sac_clipq_sd1_20261122_065608\"\n"}
+,{"stream_name":"stdout","time":19132.072950773,"data":"   ],\n"}
+,{"stream_name":"stdout","time":19132.072953399,"data":"   \"wandb_offline\": [\n"}
+,{"stream_name":"stdout","time":19132.072956,"data":"    \"jobs/hop_clip/wandb/offline-run-20261122_065608-v5b7dvlk\"\n"}
+,{"stream_name":"stdout","time":19132.072958665,"data":"   ]\n"}
+,{"stream_name":"stdout","time":19132.072961227,"data":"  }\n"}
+,{"stream_name":"stdout","time":19132.072963827,"data":" ],\n"}
+,{"stream_name":"stdout","time":19132.072973226,"data":" \"sys_mem_used_peak_mb\": 19704,\n"}
+,{"stream_name":"stdout","time":19132.07297601,"data":" \"elapsed_s\": 19131.1,\n"}
+,{"stream_name":"stdout","time":19132.072978704,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":19132.072981288,"data":"}\n"}
+,{"stream_name":"stderr","time":19134.998302073,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":19134.998369359,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19135.35834924,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19135.358384223,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19136.574886662,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19137.94338277,"data":"[NbConvertApp] Writing 452238 bytes to __results__.html\n"}
+]
