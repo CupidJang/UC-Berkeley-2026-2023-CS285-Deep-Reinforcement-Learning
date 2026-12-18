@@ -1,0 +1,4229 @@
+[run.sh] WANDB_MODE=online
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+wandb: WARNING `start_method` is deprecated and will be removed in a future version of wandb. This setting is currently non-functional and safely ignored.
+wandb: Currently logged in as: <wandb-user> (<wandb-entity>) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+.venv/lib/python3.10/site-packages/wandb/analytics/sentry.py:279: DeprecationWarning: The `Scope.user` setter is deprecated in favor of `Scope.set_user()`.
+  self.scope.user = {"email": email}
+wandb: setting up run al792x09
+wandb: Tracking run with wandb version 0.23.1
+wandb: Run data is saved locally in /tmp/tmpyrs6ju_g/wandb/run-20261111_221655-al792x09
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run LunarLander-v2_lunar_lander_lambda0.95_sd1_20261111_221655
+wandb: ⭐️ View project at https://wandb.ai/<wandb-entity>/cs285_hw2
+wandb: 🚀 View run at https://wandb.ai/<wandb-entity>/cs285_hw2/runs/al792x09
+wandb: Detected [agents] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:241: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(terminated, (bool, np.bool8)):
+Using CPU.
+
+********** Iteration 0 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -188.70980834960938
+Eval_StdReturn : 133.24078369140625
+Eval_MaxReturn : 2.1066513061523438
+Eval_MinReturn : -506.5611572265625
+Eval_AverageEpLen : 88.82608695652173
+Train_AverageReturn : -177.2247314453125
+Train_StdReturn : 99.87996673583984
+Train_MaxReturn : -69.66735076904297
+Train_MinReturn : -435.93853759765625
+Train_AverageEpLen : 84.70833333333333
+Actor Loss : -45.305885314941406
+Baseline Loss : 11783.3193359375
+Train_EnvstepsSoFar : 2033
+TimeSinceStart : 1.604846477508545
+Initial_DataCollection_AverageReturn : -177.2247314453125
+Done logging...
+
+
+
+********** Iteration 1 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -158.86012268066406
+Eval_StdReturn : 79.50254821777344
+Eval_MaxReturn : 9.420066833496094
+Eval_MinReturn : -350.5754699707031
+Eval_AverageEpLen : 92.95454545454545
+Train_AverageReturn : -182.0808563232422
+Train_StdReturn : 115.57465362548828
+Train_MaxReturn : -55.05295181274414
+Train_MinReturn : -504.7908935546875
+Train_AverageEpLen : 93.31818181818181
+Actor Loss : -39.17403030395508
+Baseline Loss : 12016.7890625
+Train_EnvstepsSoFar : 4086
+TimeSinceStart : 3.8050010204315186
+Done logging...
+
+
+
+********** Iteration 2 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -157.65135192871094
+Eval_StdReturn : 87.79331970214844
+Eval_MaxReturn : -37.23704528808594
+Eval_MinReturn : -411.578369140625
+Eval_AverageEpLen : 96.14285714285714
+Train_AverageReturn : -118.15459442138672
+Train_StdReturn : 51.49116897583008
+Train_MaxReturn : -24.423171997070312
+Train_MinReturn : -297.6208801269531
+Train_AverageEpLen : 89.26086956521739
+Actor Loss : -23.570343017578125
+Baseline Loss : 3860.94287109375
+Train_EnvstepsSoFar : 6139
+TimeSinceStart : 5.414474248886108
+Done logging...
+
+
+
+********** Iteration 3 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -141.5128936767578
+Eval_StdReturn : 72.82096099853516
+Eval_MaxReturn : -44.48500442504883
+Eval_MinReturn : -314.08123779296875
+Eval_AverageEpLen : 84.08333333333333
+Train_AverageReturn : -150.46498107910156
+Train_StdReturn : 85.91724395751953
+Train_MaxReturn : -7.348667144775391
+Train_MinReturn : -352.9112243652344
+Train_AverageEpLen : 97.28571428571429
+Actor Loss : -27.449556350708008
+Baseline Loss : 7028.6220703125
+Train_EnvstepsSoFar : 8182
+TimeSinceStart : 7.012637376785278
+Done logging...
+
+
+
+********** Iteration 4 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -140.87591552734375
+Eval_StdReturn : 66.28890228271484
+Eval_MaxReturn : -5.483329772949219
+Eval_MinReturn : -320.819091796875
+Eval_AverageEpLen : 93.5909090909091
+Train_AverageReturn : -153.75054931640625
+Train_StdReturn : 91.6075210571289
+Train_MaxReturn : 29.781200408935547
+Train_MinReturn : -394.782470703125
+Train_AverageEpLen : 93.81818181818181
+Actor Loss : -27.346078872680664
+Baseline Loss : 6245.19140625
+Train_EnvstepsSoFar : 10246
+TimeSinceStart : 8.579423427581787
+Done logging...
+
+
+
+********** Iteration 5 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -144.26480102539062
+Eval_StdReturn : 54.26710891723633
+Eval_MaxReturn : -55.526832580566406
+Eval_MinReturn : -263.3297119140625
+Eval_AverageEpLen : 91.63636363636364
+Train_AverageReturn : -158.77862548828125
+Train_StdReturn : 95.64707946777344
+Train_MaxReturn : -68.29649353027344
+Train_MinReturn : -441.6842346191406
+Train_AverageEpLen : 96.47619047619048
+Actor Loss : -26.748493194580078
+Baseline Loss : 6333.20751953125
+Train_EnvstepsSoFar : 12272
+TimeSinceStart : 10.197720527648926
+Done logging...
+
+
+
+********** Iteration 6 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -139.6994171142578
+Eval_StdReturn : 81.70782470703125
+Eval_MaxReturn : 26.42938995361328
+Eval_MinReturn : -312.9125671386719
+Eval_AverageEpLen : 88.82608695652173
+Train_AverageReturn : -116.88062286376953
+Train_StdReturn : 57.40945816040039
+Train_MaxReturn : -9.922592163085938
+Train_MinReturn : -239.5126495361328
+Train_AverageEpLen : 81.52
+Actor Loss : -19.809329986572266
+Baseline Loss : 2979.976806640625
+Train_EnvstepsSoFar : 14310
+TimeSinceStart : 11.703836679458618
+Done logging...
+
+
+
+********** Iteration 7 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -118.28229522705078
+Eval_StdReturn : 58.110198974609375
+Eval_MaxReturn : -8.13079833984375
+Eval_MinReturn : -301.200927734375
+Eval_AverageEpLen : 92.5
+Train_AverageReturn : -136.837158203125
+Train_StdReturn : 54.146751403808594
+Train_MaxReturn : -54.959205627441406
+Train_MinReturn : -277.763427734375
+Train_AverageEpLen : 98.76190476190476
+Actor Loss : -19.187589645385742
+Baseline Loss : 3239.140869140625
+Train_EnvstepsSoFar : 16384
+TimeSinceStart : 13.609613180160522
+Done logging...
+
+
+
+********** Iteration 8 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -129.3192901611328
+Eval_StdReturn : 59.4779167175293
+Eval_MaxReturn : 5.799285888671875
+Eval_MinReturn : -264.51995849609375
+Eval_AverageEpLen : 98.28571428571429
+Train_AverageReturn : -106.76554870605469
+Train_StdReturn : 39.88392639160156
+Train_MaxReturn : -3.18096923828125
+Train_MinReturn : -220.452880859375
+Train_AverageEpLen : 87.82608695652173
+Actor Loss : -13.412534713745117
+Baseline Loss : 1592.467041015625
+Train_EnvstepsSoFar : 18404
+TimeSinceStart : 15.3539137840271
+Done logging...
+
+
+
+********** Iteration 9 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -131.80130004882812
+Eval_StdReturn : 53.990909576416016
+Eval_MaxReturn : -47.632598876953125
+Eval_MinReturn : -256.0987548828125
+Eval_AverageEpLen : 96.47619047619048
+Train_AverageReturn : -142.83258056640625
+Train_StdReturn : 81.37494659423828
+Train_MaxReturn : -43.97099685668945
+Train_MinReturn : -329.3427734375
+Train_AverageEpLen : 89.30434782608695
+Actor Loss : -20.466588973999023
+Baseline Loss : 4545.09130859375
+Train_EnvstepsSoFar : 20458
+TimeSinceStart : 16.937922954559326
+Done logging...
+
+
+
+********** Iteration 10 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -129.89918518066406
+Eval_StdReturn : 64.5343017578125
+Eval_MaxReturn : 1.8490562438964844
+Eval_MinReturn : -325.5843505859375
+Eval_AverageEpLen : 92.27272727272727
+Train_AverageReturn : -131.8594512939453
+Train_StdReturn : 53.66944885253906
+Train_MaxReturn : 35.08012390136719
+Train_MinReturn : -203.9446258544922
+Train_AverageEpLen : 101.05
+Actor Loss : -13.912275314331055
+Baseline Loss : 2080.439208984375
+Train_EnvstepsSoFar : 22479
+TimeSinceStart : 18.53869938850403
+Done logging...
+
+
+
+********** Iteration 11 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -127.81935119628906
+Eval_StdReturn : 59.99108123779297
+Eval_MaxReturn : -13.709518432617188
+Eval_MinReturn : -260.82073974609375
+Eval_AverageEpLen : 103.55
+Train_AverageReturn : -148.70391845703125
+Train_StdReturn : 60.986000061035156
+Train_MaxReturn : -50.65357971191406
+Train_MinReturn : -280.38507080078125
+Train_AverageEpLen : 107.10526315789474
+Actor Loss : -14.904292106628418
+Baseline Loss : 2621.710205078125
+Train_EnvstepsSoFar : 24514
+TimeSinceStart : 20.877763748168945
+Done logging...
+
+
+
+********** Iteration 12 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -128.40557861328125
+Eval_StdReturn : 80.12248992919922
+Eval_MaxReturn : 29.06566619873047
+Eval_MinReturn : -342.81939697265625
+Eval_AverageEpLen : 98.23809523809524
+Train_AverageReturn : -120.71424865722656
+Train_StdReturn : 50.70737075805664
+Train_MaxReturn : -49.34041976928711
+Train_MinReturn : -223.4792022705078
+Train_AverageEpLen : 116.16666666666667
+Actor Loss : -7.071822643280029
+Baseline Loss : 1444.6851806640625
+Train_EnvstepsSoFar : 26605
+TimeSinceStart : 22.539180040359497
+Done logging...
+
+
+
+********** Iteration 13 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -146.95578002929688
+Eval_StdReturn : 79.13887786865234
+Eval_MaxReturn : -53.345970153808594
+Eval_MinReturn : -317.5565185546875
+Eval_AverageEpLen : 97.85714285714286
+Train_AverageReturn : -139.354736328125
+Train_StdReturn : 87.1004867553711
+Train_MaxReturn : -21.342247009277344
+Train_MinReturn : -445.27313232421875
+Train_AverageEpLen : 101.7
+Actor Loss : -11.631361961364746
+Baseline Loss : 3314.552001953125
+Train_EnvstepsSoFar : 28639
+TimeSinceStart : 24.31623148918152
+Done logging...
+
+
+
+********** Iteration 14 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -112.22968292236328
+Eval_StdReturn : 49.12508773803711
+Eval_MaxReturn : -32.295249938964844
+Eval_MinReturn : -221.72628784179688
+Eval_AverageEpLen : 111.66666666666667
+Train_AverageReturn : -109.09044647216797
+Train_StdReturn : 58.19334411621094
+Train_MaxReturn : 1.241800308227539
+Train_MinReturn : -228.26727294921875
+Train_AverageEpLen : 107.36842105263158
+Actor Loss : -4.4210662841796875
+Baseline Loss : 1360.9737548828125
+Train_EnvstepsSoFar : 30679
+TimeSinceStart : 26.18373680114746
+Done logging...
+
+
+
+********** Iteration 15 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -106.10350036621094
+Eval_StdReturn : 55.32170867919922
+Eval_MaxReturn : 31.3939208984375
+Eval_MinReturn : -220.25888061523438
+Eval_AverageEpLen : 109.52631578947368
+Train_AverageReturn : -122.00686645507812
+Train_StdReturn : 65.90416717529297
+Train_MaxReturn : -24.717453002929688
+Train_MinReturn : -267.4200439453125
+Train_AverageEpLen : 111.38888888888889
+Actor Loss : -5.797889232635498
+Baseline Loss : 1926.267822265625
+Train_EnvstepsSoFar : 32684
+TimeSinceStart : 27.825865983963013
+Done logging...
+
+
+
+********** Iteration 16 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -95.5833511352539
+Eval_StdReturn : 63.1651496887207
+Eval_MaxReturn : 1.3981857299804688
+Eval_MinReturn : -220.30494689941406
+Eval_AverageEpLen : 122.05882352941177
+Train_AverageReturn : -106.49859619140625
+Train_StdReturn : 63.37810134887695
+Train_MaxReturn : -15.733131408691406
+Train_MinReturn : -269.9039611816406
+Train_AverageEpLen : 113.10526315789474
+Actor Loss : -1.8674116134643555
+Baseline Loss : 1848.3590087890625
+Train_EnvstepsSoFar : 34833
+TimeSinceStart : 29.781749725341797
+Done logging...
+
+
+
+********** Iteration 17 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -103.301513671875
+Eval_StdReturn : 65.97433471679688
+Eval_MaxReturn : 32.2734375
+Eval_MinReturn : -233.0392303466797
+Eval_AverageEpLen : 129.5625
+Train_AverageReturn : -110.0595474243164
+Train_StdReturn : 86.82775115966797
+Train_MaxReturn : 22.174118041992188
+Train_MinReturn : -282.16998291015625
+Train_AverageEpLen : 120.29411764705883
+Actor Loss : -1.6656094789505005
+Baseline Loss : 2498.40478515625
+Train_EnvstepsSoFar : 36878
+TimeSinceStart : 31.500694513320923
+Done logging...
+
+
+
+********** Iteration 18 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -131.03765869140625
+Eval_StdReturn : 57.98611068725586
+Eval_MaxReturn : -44.123863220214844
+Eval_MinReturn : -223.85560607910156
+Eval_AverageEpLen : 159.84615384615384
+Train_AverageReturn : -73.04286193847656
+Train_StdReturn : 63.278987884521484
+Train_MaxReturn : 51.29845428466797
+Train_MinReturn : -173.78106689453125
+Train_AverageEpLen : 209.5
+Actor Loss : 7.903429985046387
+Baseline Loss : 2672.56591796875
+Train_EnvstepsSoFar : 38973
+TimeSinceStart : 34.348593950271606
+Done logging...
+
+
+
+********** Iteration 19 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -122.21744537353516
+Eval_StdReturn : 67.91429901123047
+Eval_MaxReturn : -13.893266677856445
+Eval_MinReturn : -224.37220764160156
+Eval_AverageEpLen : 144.71428571428572
+Train_AverageReturn : -92.40277862548828
+Train_StdReturn : 57.31755828857422
+Train_MaxReturn : -18.674110412597656
+Train_MinReturn : -267.34527587890625
+Train_AverageEpLen : 138.46666666666667
+Actor Loss : 2.260826349258423
+Baseline Loss : 1266.2322998046875
+Train_EnvstepsSoFar : 41050
+TimeSinceStart : 36.12782692909241
+Done logging...
+
+
+
+********** Iteration 20 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -83.60289001464844
+Eval_StdReturn : 63.56432342529297
+Eval_MaxReturn : -16.957366943359375
+Eval_MinReturn : -213.57730102539062
+Eval_AverageEpLen : 126.0
+Train_AverageReturn : -133.14764404296875
+Train_StdReturn : 87.56865692138672
+Train_MaxReturn : -4.641521453857422
+Train_MinReturn : -268.4271545410156
+Train_AverageEpLen : 154.53846153846155
+Actor Loss : -2.1733522415161133
+Baseline Loss : 1452.8084716796875
+Train_EnvstepsSoFar : 43059
+TimeSinceStart : 38.14403533935547
+Done logging...
+
+
+
+********** Iteration 21 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -44.705101013183594
+Eval_StdReturn : 54.38218307495117
+Eval_MaxReturn : 57.295379638671875
+Eval_MinReturn : -121.5058822631836
+Eval_AverageEpLen : 363.0
+Train_AverageReturn : -75.86988067626953
+Train_StdReturn : 69.28422546386719
+Train_MaxReturn : 33.798580169677734
+Train_MinReturn : -230.7718505859375
+Train_AverageEpLen : 144.0
+Actor Loss : 4.763215065002441
+Baseline Loss : 2008.735595703125
+Train_EnvstepsSoFar : 45075
+TimeSinceStart : 42.4174530506134
+Done logging...
+
+
+
+********** Iteration 22 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -78.86333465576172
+Eval_StdReturn : 72.6830825805664
+Eval_MaxReturn : 46.30412292480469
+Eval_MinReturn : -230.99522399902344
+Eval_AverageEpLen : 189.0
+Train_AverageReturn : -111.59500122070312
+Train_StdReturn : 99.00862884521484
+Train_MaxReturn : 2.2793149948120117
+Train_MinReturn : -314.3008117675781
+Train_AverageEpLen : 169.58333333333334
+Actor Loss : 1.8273513317108154
+Baseline Loss : 2369.410888671875
+Train_EnvstepsSoFar : 47110
+TimeSinceStart : 44.590105056762695
+Done logging...
+
+
+
+********** Iteration 23 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -71.75706481933594
+Eval_StdReturn : 102.33096313476562
+Eval_MaxReturn : 25.251129150390625
+Eval_MinReturn : -292.39068603515625
+Eval_AverageEpLen : 182.45454545454547
+Train_AverageReturn : -96.92432403564453
+Train_StdReturn : 55.96931457519531
+Train_MaxReturn : 4.826164245605469
+Train_MinReturn : -196.29344177246094
+Train_AverageEpLen : 177.91666666666666
+Actor Loss : 3.2862186431884766
+Baseline Loss : 1188.64697265625
+Train_EnvstepsSoFar : 49245
+TimeSinceStart : 47.38520312309265
+Done logging...
+
+
+
+********** Iteration 24 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -47.20034408569336
+Eval_StdReturn : 60.98872756958008
+Eval_MaxReturn : 39.82319641113281
+Eval_MinReturn : -184.75762939453125
+Eval_AverageEpLen : 266.22222222222223
+Train_AverageReturn : -70.4713134765625
+Train_StdReturn : 91.48786163330078
+Train_MaxReturn : 40.20515441894531
+Train_MinReturn : -258.57989501953125
+Train_AverageEpLen : 204.7
+Actor Loss : 6.375998497009277
+Baseline Loss : 2624.9423828125
+Train_EnvstepsSoFar : 51292
+TimeSinceStart : 50.99629211425781
+Done logging...
+
+
+
+********** Iteration 25 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -78.91813659667969
+Eval_StdReturn : 46.95918273925781
+Eval_MaxReturn : -13.047491073608398
+Eval_MinReturn : -137.89369201660156
+Eval_AverageEpLen : 315.0
+Train_AverageReturn : -52.51599884033203
+Train_StdReturn : 35.18061828613281
+Train_MaxReturn : 21.265914916992188
+Train_MinReturn : -125.94554901123047
+Train_AverageEpLen : 204.2
+Actor Loss : 7.230804443359375
+Baseline Loss : 1894.9788818359375
+Train_EnvstepsSoFar : 53334
+TimeSinceStart : 55.05351662635803
+Done logging...
+
+
+
+********** Iteration 26 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -67.33696746826172
+Eval_StdReturn : 67.52262115478516
+Eval_MaxReturn : 11.199718475341797
+Eval_MinReturn : -211.75889587402344
+Eval_AverageEpLen : 168.92307692307693
+Train_AverageReturn : -78.41503143310547
+Train_StdReturn : 58.53818893432617
+Train_MaxReturn : -17.140167236328125
+Train_MinReturn : -183.61813354492188
+Train_AverageEpLen : 172.5
+Actor Loss : 3.890993356704712
+Baseline Loss : 1610.0396728515625
+Train_EnvstepsSoFar : 55404
+TimeSinceStart : 57.982561349868774
+Done logging...
+
+
+
+********** Iteration 27 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -92.57122039794922
+Eval_StdReturn : 72.83454132080078
+Eval_MaxReturn : -23.8315486907959
+Eval_MinReturn : -256.9413757324219
+Eval_AverageEpLen : 202.1
+Train_AverageReturn : -48.54431915283203
+Train_StdReturn : 42.7877197265625
+Train_MaxReturn : 11.93758773803711
+Train_MinReturn : -122.75666809082031
+Train_AverageEpLen : 219.4
+Actor Loss : 6.867722988128662
+Baseline Loss : 1921.459716796875
+Train_EnvstepsSoFar : 57598
+TimeSinceStart : 60.63209128379822
+Done logging...
+
+
+
+********** Iteration 28 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -80.48737335205078
+Eval_StdReturn : 99.3692398071289
+Eval_MaxReturn : 37.63534927368164
+Eval_MinReturn : -273.6554870605469
+Eval_AverageEpLen : 337.5
+Train_AverageReturn : -21.112125396728516
+Train_StdReturn : 56.31312561035156
+Train_MaxReturn : 24.458927154541016
+Train_MinReturn : -154.7096405029297
+Train_AverageEpLen : 294.7142857142857
+Actor Loss : 8.196304321289062
+Baseline Loss : 2507.769775390625
+Train_EnvstepsSoFar : 59661
+TimeSinceStart : 64.2461462020874
+Done logging...
+
+
+
+********** Iteration 29 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -71.41471862792969
+Eval_StdReturn : 68.6880874633789
+Eval_MaxReturn : 4.294380187988281
+Eval_MinReturn : -144.6631622314453
+Eval_AverageEpLen : 655.0
+Train_AverageReturn : -56.38860321044922
+Train_StdReturn : 20.661945343017578
+Train_MaxReturn : -30.959442138671875
+Train_MinReturn : -82.18336486816406
+Train_AverageEpLen : 412.8
+Actor Loss : 6.086244106292725
+Baseline Loss : 1572.9510498046875
+Train_EnvstepsSoFar : 61725
+TimeSinceStart : 69.7382435798645
+Done logging...
+
+
+
+********** Iteration 30 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -43.65092086791992
+Eval_StdReturn : 87.8154067993164
+Eval_MaxReturn : 51.910736083984375
+Eval_MinReturn : -264.9533996582031
+Eval_AverageEpLen : 234.9
+Train_AverageReturn : -45.948394775390625
+Train_StdReturn : 51.624534606933594
+Train_MaxReturn : 0.15427517890930176
+Train_MinReturn : -182.2571258544922
+Train_AverageEpLen : 200.9
+Actor Loss : 4.808803558349609
+Baseline Loss : 1535.5068359375
+Train_EnvstepsSoFar : 63734
+TimeSinceStart : 72.11759424209595
+Done logging...
+
+
+
+********** Iteration 31 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -59.502197265625
+Eval_StdReturn : 39.276424407958984
+Eval_MaxReturn : 2.028122901916504
+Eval_MinReturn : -111.3869857788086
+Eval_AverageEpLen : 425.6
+Train_AverageReturn : -39.41562271118164
+Train_StdReturn : 50.56707763671875
+Train_MaxReturn : 25.790191650390625
+Train_MinReturn : -107.67793273925781
+Train_AverageEpLen : 286.14285714285717
+Actor Loss : 4.7527852058410645
+Baseline Loss : 987.6277465820312
+Train_EnvstepsSoFar : 65737
+TimeSinceStart : 76.04762172698975
+Done logging...
+
+
+
+********** Iteration 32 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -53.6680908203125
+Eval_StdReturn : 56.77974319458008
+Eval_MaxReturn : 12.202423095703125
+Eval_MinReturn : -158.35008239746094
+Eval_AverageEpLen : 209.7
+Train_AverageReturn : -47.05058288574219
+Train_StdReturn : 51.13446044921875
+Train_MaxReturn : 33.415401458740234
+Train_MinReturn : -137.2925567626953
+Train_AverageEpLen : 222.22222222222223
+Actor Loss : 3.7869138717651367
+Baseline Loss : 1276.9454345703125
+Train_EnvstepsSoFar : 67737
+TimeSinceStart : 78.16045379638672
+Done logging...
+
+
+
+********** Iteration 33 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -18.329946517944336
+Eval_StdReturn : 18.205991744995117
+Eval_MaxReturn : 9.168834686279297
+Eval_MinReturn : -39.45436477661133
+Eval_AverageEpLen : 531.6
+Train_AverageReturn : -54.846378326416016
+Train_StdReturn : 37.37398147583008
+Train_MaxReturn : -4.996349334716797
+Train_MinReturn : -93.1383056640625
+Train_AverageEpLen : 358.6666666666667
+Actor Loss : 4.016194820404053
+Baseline Loss : 1461.0498046875
+Train_EnvstepsSoFar : 69889
+TimeSinceStart : 83.1568820476532
+Done logging...
+
+
+
+********** Iteration 34 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -58.23618698120117
+Eval_StdReturn : 56.81245422363281
+Eval_MaxReturn : 31.48925018310547
+Eval_MinReturn : -132.43350219726562
+Eval_AverageEpLen : 505.4
+Train_AverageReturn : -10.232958793640137
+Train_StdReturn : 39.68007278442383
+Train_MaxReturn : 63.551795959472656
+Train_MinReturn : -59.099647521972656
+Train_AverageEpLen : 349.0
+Actor Loss : 5.620524883270264
+Baseline Loss : 1394.782470703125
+Train_EnvstepsSoFar : 71983
+TimeSinceStart : 89.18812465667725
+Done logging...
+
+
+
+********** Iteration 35 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 12.765079498291016
+Eval_StdReturn : 6.775623321533203
+Eval_MaxReturn : 19.54070281982422
+Eval_MinReturn : 5.9894561767578125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -122.9584732055664
+Train_StdReturn : 43.73743438720703
+Train_MaxReturn : -79.09388732910156
+Train_MinReturn : -182.65805053710938
+Train_AverageEpLen : 718.0
+Actor Loss : 1.5204670429229736
+Baseline Loss : 1310.4090576171875
+Train_EnvstepsSoFar : 74137
+TimeSinceStart : 94.38243794441223
+Done logging...
+
+
+
+********** Iteration 36 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -57.9244270324707
+Eval_StdReturn : 142.30746459960938
+Eval_MaxReturn : 68.44536590576172
+Eval_MinReturn : -325.0910339355469
+Eval_AverageEpLen : 436.2
+Train_AverageReturn : -1.5337414741516113
+Train_StdReturn : 22.198772430419922
+Train_MaxReturn : 18.87057876586914
+Train_MinReturn : -36.81973648071289
+Train_AverageEpLen : 613.0
+Actor Loss : 5.043431758880615
+Baseline Loss : 1075.2960205078125
+Train_EnvstepsSoFar : 76589
+TimeSinceStart : 99.18248319625854
+Done logging...
+
+
+
+********** Iteration 37 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -41.99995803833008
+Eval_StdReturn : 51.232975006103516
+Eval_MaxReturn : 17.42654800415039
+Eval_MinReturn : -128.8511199951172
+Eval_AverageEpLen : 557.2
+Train_AverageReturn : -100.26724243164062
+Train_StdReturn : 122.45943450927734
+Train_MaxReturn : 29.71588134765625
+Train_MinReturn : -287.56072998046875
+Train_AverageEpLen : 561.4
+Actor Loss : 2.1877975463867188
+Baseline Loss : 1301.4664306640625
+Train_EnvstepsSoFar : 79396
+TimeSinceStart : 105.25321221351624
+Done logging...
+
+
+
+********** Iteration 38 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -31.124225616455078
+Eval_StdReturn : 87.73055267333984
+Eval_MaxReturn : 85.85188293457031
+Eval_MinReturn : -192.8557891845703
+Eval_AverageEpLen : 349.125
+Train_AverageReturn : 23.81007957458496
+Train_StdReturn : 23.068927764892578
+Train_MaxReturn : 56.3206672668457
+Train_MinReturn : 5.1969757080078125
+Train_AverageEpLen : 711.3333333333334
+Actor Loss : 4.534496784210205
+Baseline Loss : 1122.7889404296875
+Train_EnvstepsSoFar : 81530
+TimeSinceStart : 111.82331132888794
+Done logging...
+
+
+
+********** Iteration 39 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -18.482858657836914
+Eval_StdReturn : 55.867183685302734
+Eval_MaxReturn : 48.63593673706055
+Eval_MinReturn : -113.83084106445312
+Eval_AverageEpLen : 558.6
+Train_AverageReturn : -24.023975372314453
+Train_StdReturn : 72.35317993164062
+Train_MaxReturn : 53.406349182128906
+Train_MinReturn : -181.93699645996094
+Train_AverageEpLen : 214.0
+Actor Loss : 2.3074166774749756
+Baseline Loss : 2023.728759765625
+Train_EnvstepsSoFar : 83670
+TimeSinceStart : 115.52599596977234
+Done logging...
+
+
+
+********** Iteration 40 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 13.440511703491211
+Eval_StdReturn : 41.64207077026367
+Eval_MaxReturn : 77.49400329589844
+Eval_MinReturn : -53.09943389892578
+Eval_AverageEpLen : 547.6
+Train_AverageReturn : -15.077552795410156
+Train_StdReturn : 47.79511642456055
+Train_MaxReturn : 56.09765625
+Train_MinReturn : -78.11215209960938
+Train_AverageEpLen : 730.0
+Actor Loss : 3.272061586380005
+Baseline Loss : 889.3008422851562
+Train_EnvstepsSoFar : 86590
+TimeSinceStart : 122.70421528816223
+Done logging...
+
+
+
+********** Iteration 41 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 0.603069007396698
+Eval_StdReturn : 23.980649948120117
+Eval_MaxReturn : 29.242931365966797
+Eval_MinReturn : -28.575103759765625
+Eval_AverageEpLen : 496.6666666666667
+Train_AverageReturn : 7.266944885253906
+Train_StdReturn : 12.916036605834961
+Train_MaxReturn : 19.473079681396484
+Train_MinReturn : -19.927879333496094
+Train_AverageEpLen : 304.0
+Actor Loss : 3.747328758239746
+Baseline Loss : 973.6719970703125
+Train_EnvstepsSoFar : 88718
+TimeSinceStart : 128.11486101150513
+Done logging...
+
+
+
+********** Iteration 42 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -7.2661614418029785
+Eval_StdReturn : 27.844026565551758
+Eval_MaxReturn : 44.76044845581055
+Eval_MinReturn : -40.233577728271484
+Eval_AverageEpLen : 244.0
+Train_AverageReturn : 24.31342315673828
+Train_StdReturn : 30.7641658782959
+Train_MaxReturn : 87.77473449707031
+Train_MinReturn : -1.507284164428711
+Train_AverageEpLen : 465.8333333333333
+Actor Loss : 4.333836555480957
+Baseline Loss : 1060.43603515625
+Train_EnvstepsSoFar : 91513
+TimeSinceStart : 132.8561670780182
+Done logging...
+
+
+
+********** Iteration 43 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 8.531527519226074
+Eval_StdReturn : 37.351078033447266
+Eval_MaxReturn : 71.33332824707031
+Eval_MinReturn : -51.07756805419922
+Eval_AverageEpLen : 315.42857142857144
+Train_AverageReturn : 4.429440975189209
+Train_StdReturn : 54.7417106628418
+Train_MaxReturn : 56.97190856933594
+Train_MinReturn : -120.78518676757812
+Train_AverageEpLen : 201.7
+Actor Loss : 3.4831087589263916
+Baseline Loss : 1813.1793212890625
+Train_EnvstepsSoFar : 93530
+TimeSinceStart : 135.38467955589294
+Done logging...
+
+
+
+********** Iteration 44 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 58.58366775512695
+Eval_StdReturn : 58.140594482421875
+Eval_MaxReturn : 142.01959228515625
+Eval_MinReturn : -14.086599349975586
+Eval_AverageEpLen : 587.75
+Train_AverageReturn : 4.648910045623779
+Train_StdReturn : 22.871976852416992
+Train_MaxReturn : 46.760032653808594
+Train_MinReturn : -20.82362174987793
+Train_AverageEpLen : 350.8333333333333
+Actor Loss : 3.515167474746704
+Baseline Loss : 776.0379028320312
+Train_EnvstepsSoFar : 95635
+TimeSinceStart : 139.45251774787903
+Done logging...
+
+
+
+********** Iteration 45 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 5.89374303817749
+Eval_StdReturn : 45.75667953491211
+Eval_MaxReturn : 70.30015563964844
+Eval_MinReturn : -83.60604858398438
+Eval_AverageEpLen : 204.5
+Train_AverageReturn : 35.6549186706543
+Train_StdReturn : 45.57826614379883
+Train_MaxReturn : 70.33875274658203
+Train_MinReturn : -28.73847198486328
+Train_AverageEpLen : 903.0
+Actor Loss : 3.342062473297119
+Baseline Loss : 977.3523559570312
+Train_EnvstepsSoFar : 98344
+TimeSinceStart : 143.74205470085144
+Done logging...
+
+
+
+********** Iteration 46 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -43.04123306274414
+Eval_StdReturn : 63.26763153076172
+Eval_MaxReturn : 54.531803131103516
+Eval_MinReturn : -169.78402709960938
+Eval_AverageEpLen : 242.44444444444446
+Train_AverageReturn : -23.49900245666504
+Train_StdReturn : 88.0543441772461
+Train_MaxReturn : 102.97593688964844
+Train_MinReturn : -159.568115234375
+Train_AverageEpLen : 413.2
+Actor Loss : 1.2122645378112793
+Baseline Loss : 1291.1043701171875
+Train_EnvstepsSoFar : 100410
+TimeSinceStart : 146.6915762424469
+Done logging...
+
+
+
+********** Iteration 47 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 2.6626594066619873
+Eval_StdReturn : 46.56877136230469
+Eval_MaxReturn : 60.487060546875
+Eval_MinReturn : -56.8531608581543
+Eval_AverageEpLen : 554.0
+Train_AverageReturn : -49.368343353271484
+Train_StdReturn : 41.863731384277344
+Train_MaxReturn : 43.43153381347656
+Train_MinReturn : -93.3109359741211
+Train_AverageEpLen : 299.7142857142857
+Actor Loss : -1.497961163520813
+Baseline Loss : 1532.1741943359375
+Train_EnvstepsSoFar : 102508
+TimeSinceStart : 150.78471899032593
+Done logging...
+
+
+
+********** Iteration 48 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -34.95896530151367
+Eval_StdReturn : 76.20997619628906
+Eval_MaxReturn : 70.3690185546875
+Eval_MinReturn : -169.9107666015625
+Eval_AverageEpLen : 408.5
+Train_AverageReturn : -101.49778747558594
+Train_StdReturn : 37.600318908691406
+Train_MaxReturn : -49.30677032470703
+Train_MinReturn : -160.06045532226562
+Train_AverageEpLen : 470.4
+Actor Loss : -1.9947080612182617
+Baseline Loss : 1223.19482421875
+Train_EnvstepsSoFar : 104860
+TimeSinceStart : 156.29454278945923
+Done logging...
+
+
+
+********** Iteration 49 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -15.226197242736816
+Eval_StdReturn : 33.49654006958008
+Eval_MaxReturn : 17.470266342163086
+Eval_MinReturn : -82.5867919921875
+Eval_AverageEpLen : 364.6666666666667
+Train_AverageReturn : 110.0823974609375
+Train_StdReturn : 18.78311538696289
+Train_MaxReturn : 128.86550903320312
+Train_MinReturn : 91.29927825927734
+Train_AverageEpLen : 1000.0
+Actor Loss : 4.123305797576904
+Baseline Loss : 883.6337280273438
+Train_EnvstepsSoFar : 106860
+TimeSinceStart : 159.97721362113953
+Done logging...
+
+
+
+********** Iteration 50 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 23.101158142089844
+Eval_StdReturn : 73.40432739257812
+Eval_MaxReturn : 133.17575073242188
+Eval_MinReturn : -61.60234069824219
+Eval_AverageEpLen : 401.6
+Train_AverageReturn : -45.73538589477539
+Train_StdReturn : 22.721935272216797
+Train_MaxReturn : -16.148611068725586
+Train_MinReturn : -71.38678741455078
+Train_AverageEpLen : 895.6666666666666
+Actor Loss : 0.5422585606575012
+Baseline Loss : 617.17724609375
+Train_EnvstepsSoFar : 109547
+TimeSinceStart : 164.3320996761322
+Done logging...
+
+
+
+********** Iteration 51 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 9.329331398010254
+Eval_StdReturn : 40.32541275024414
+Eval_MaxReturn : 76.59149169921875
+Eval_MinReturn : -61.43817138671875
+Eval_AverageEpLen : 393.3333333333333
+Train_AverageReturn : -24.89400291442871
+Train_StdReturn : 47.854820251464844
+Train_MaxReturn : 20.793781280517578
+Train_MinReturn : -144.0806427001953
+Train_AverageEpLen : 246.44444444444446
+Actor Loss : 0.21842840313911438
+Baseline Loss : 1829.5863037109375
+Train_EnvstepsSoFar : 111765
+TimeSinceStart : 167.33118748664856
+Done logging...
+
+
+
+********** Iteration 52 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -20.459667205810547
+Eval_StdReturn : 35.543060302734375
+Eval_MaxReturn : 42.0
+Eval_MinReturn : -64.3924560546875
+Eval_AverageEpLen : 459.4
+Train_AverageReturn : 23.745697021484375
+Train_StdReturn : 35.63117980957031
+Train_MaxReturn : 92.39655303955078
+Train_MinReturn : -27.39034080505371
+Train_AverageEpLen : 489.5
+Actor Loss : 2.6105456352233887
+Baseline Loss : 561.9740600585938
+Train_EnvstepsSoFar : 114702
+TimeSinceStart : 171.49730515480042
+Done logging...
+
+
+
+********** Iteration 53 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 95.23712158203125
+Eval_StdReturn : 55.88434982299805
+Eval_MaxReturn : 135.59835815429688
+Eval_MinReturn : 16.210784912109375
+Eval_AverageEpLen : 751.0
+Train_AverageReturn : 5.553447723388672
+Train_StdReturn : 27.660423278808594
+Train_MaxReturn : 37.584251403808594
+Train_MinReturn : -35.31107711791992
+Train_AverageEpLen : 403.8
+Actor Loss : 1.8766791820526123
+Baseline Loss : 740.8327026367188
+Train_EnvstepsSoFar : 116721
+TimeSinceStart : 175.9315586090088
+Done logging...
+
+
+
+********** Iteration 54 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 31.977582931518555
+Eval_StdReturn : 47.155826568603516
+Eval_MaxReturn : 73.80896759033203
+Eval_MinReturn : -33.91709899902344
+Eval_AverageEpLen : 800.3333333333334
+Train_AverageReturn : 29.185598373413086
+Train_StdReturn : 50.0731201171875
+Train_MaxReturn : 94.47883605957031
+Train_MinReturn : -57.85997009277344
+Train_AverageEpLen : 492.3333333333333
+Actor Loss : 2.5079269409179688
+Baseline Loss : 750.849853515625
+Train_EnvstepsSoFar : 119675
+TimeSinceStart : 181.42041063308716
+Done logging...
+
+
+
+********** Iteration 55 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 3.9816620349884033
+Eval_StdReturn : 56.893253326416016
+Eval_MaxReturn : 96.88095092773438
+Eval_MinReturn : -56.886375427246094
+Eval_AverageEpLen : 474.4
+Train_AverageReturn : 73.90402221679688
+Train_StdReturn : 60.89499282836914
+Train_MaxReturn : 142.80796813964844
+Train_MinReturn : -5.285907745361328
+Train_AverageEpLen : 746.3333333333334
+Actor Loss : 2.981379508972168
+Baseline Loss : 639.8797607421875
+Train_EnvstepsSoFar : 121914
+TimeSinceStart : 186.56105852127075
+Done logging...
+
+
+
+********** Iteration 56 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -21.58845329284668
+Eval_StdReturn : 91.66985321044922
+Eval_MaxReturn : 134.1803741455078
+Eval_MinReturn : -90.16816711425781
+Eval_AverageEpLen : 561.0
+Train_AverageReturn : 5.744664669036865
+Train_StdReturn : 48.909278869628906
+Train_MaxReturn : 60.14789962768555
+Train_MinReturn : -85.19345092773438
+Train_AverageEpLen : 420.4
+Actor Loss : 1.4185057878494263
+Baseline Loss : 989.3881225585938
+Train_EnvstepsSoFar : 124016
+TimeSinceStart : 190.13447976112366
+Done logging...
+
+
+
+********** Iteration 57 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 34.330101013183594
+Eval_StdReturn : 105.30220031738281
+Eval_MaxReturn : 213.03506469726562
+Eval_MinReturn : -54.52385711669922
+Eval_AverageEpLen : 513.25
+Train_AverageReturn : 40.371944427490234
+Train_StdReturn : 78.81123352050781
+Train_MaxReturn : 115.49788665771484
+Train_MinReturn : -68.49238586425781
+Train_AverageEpLen : 811.3333333333334
+Actor Loss : 1.7520509958267212
+Baseline Loss : 505.7553405761719
+Train_EnvstepsSoFar : 126450
+TimeSinceStart : 194.38099598884583
+Done logging...
+
+
+
+********** Iteration 58 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 6.646244049072266
+Eval_StdReturn : 92.8464126586914
+Eval_MaxReturn : 80.84613800048828
+Eval_MinReturn : -152.53421020507812
+Eval_AverageEpLen : 714.5
+Train_AverageReturn : -3.6112213134765625
+Train_StdReturn : 62.96877670288086
+Train_MaxReturn : 74.15565490722656
+Train_MinReturn : -109.0977783203125
+Train_AverageEpLen : 546.8
+Actor Loss : 0.4940108358860016
+Baseline Loss : 757.5521240234375
+Train_EnvstepsSoFar : 129184
+TimeSinceStart : 200.30168914794922
+Done logging...
+
+
+
+********** Iteration 59 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -31.5380916595459
+Eval_StdReturn : 76.49569702148438
+Eval_MaxReturn : 71.81294250488281
+Eval_MinReturn : -110.8958969116211
+Eval_AverageEpLen : 780.0
+Train_AverageReturn : -22.541229248046875
+Train_StdReturn : 113.23896026611328
+Train_MaxReturn : 136.20616149902344
+Train_MinReturn : -120.19168853759766
+Train_AverageEpLen : 697.6666666666666
+Actor Loss : 0.19764767587184906
+Baseline Loss : 853.5656127929688
+Train_EnvstepsSoFar : 131277
+TimeSinceStart : 205.03539419174194
+Done logging...
+
+
+
+********** Iteration 60 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -503.1431884765625
+Eval_StdReturn : 82.42781066894531
+Eval_MaxReturn : -420.7153625488281
+Eval_MinReturn : -585.5709838867188
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -105.84514617919922
+Train_StdReturn : 93.81047821044922
+Train_MaxReturn : 19.930267333984375
+Train_MinReturn : -205.28443908691406
+Train_AverageEpLen : 962.3333333333334
+Actor Loss : -1.2775213718414307
+Baseline Loss : 498.3216857910156
+Train_EnvstepsSoFar : 134164
+TimeSinceStart : 211.5808265209198
+Done logging...
+
+
+
+********** Iteration 61 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -86.5894546508789
+Eval_StdReturn : 120.71552276611328
+Eval_MaxReturn : -3.9259033203125
+Eval_MinReturn : -293.7736511230469
+Eval_AverageEpLen : 711.75
+Train_AverageReturn : -194.02162170410156
+Train_StdReturn : 146.32620239257812
+Train_MaxReturn : 11.937213897705078
+Train_MinReturn : -314.4008483886719
+Train_AverageEpLen : 670.6666666666666
+Actor Loss : -4.156182765960693
+Baseline Loss : 1872.134033203125
+Train_EnvstepsSoFar : 136176
+TimeSinceStart : 217.79011178016663
+Done logging...
+
+
+
+********** Iteration 62 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 84.90032196044922
+Eval_StdReturn : 32.19872283935547
+Eval_MaxReturn : 117.09904479980469
+Eval_MinReturn : 52.70159912109375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -136.091796875
+Train_StdReturn : 236.93312072753906
+Train_MaxReturn : 100.84132385253906
+Train_MinReturn : -373.02490234375
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.4628193378448486
+Baseline Loss : 889.93115234375
+Train_EnvstepsSoFar : 138176
+TimeSinceStart : 224.82963752746582
+Done logging...
+
+
+
+********** Iteration 63 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 7.720544815063477
+Eval_StdReturn : 57.26020050048828
+Eval_MaxReturn : 52.57840347290039
+Eval_MinReturn : -88.62470245361328
+Eval_AverageEpLen : 704.75
+Train_AverageReturn : -63.14852523803711
+Train_StdReturn : 71.9669418334961
+Train_MaxReturn : -5.787483215332031
+Train_MinReturn : -164.63800048828125
+Train_AverageEpLen : 790.0
+Actor Loss : -0.6691657304763794
+Baseline Loss : 391.5704650878906
+Train_EnvstepsSoFar : 140546
+TimeSinceStart : 230.68625593185425
+Done logging...
+
+
+
+********** Iteration 64 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -69.1803207397461
+Eval_StdReturn : 51.117279052734375
+Eval_MaxReturn : -2.3111343383789062
+Eval_MinReturn : -145.429931640625
+Eval_AverageEpLen : 544.0
+Train_AverageReturn : -4.3433990478515625
+Train_StdReturn : 157.59535217285156
+Train_MaxReturn : 153.251953125
+Train_MinReturn : -161.93875122070312
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.9533641934394836
+Baseline Loss : 451.93243408203125
+Train_EnvstepsSoFar : 142546
+TimeSinceStart : 234.89268565177917
+Done logging...
+
+
+
+********** Iteration 65 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 14.785799980163574
+Eval_StdReturn : 55.26592254638672
+Eval_MaxReturn : 118.66110229492188
+Eval_MinReturn : -32.9564208984375
+Eval_AverageEpLen : 564.8
+Train_AverageReturn : 28.643280029296875
+Train_StdReturn : 102.19810485839844
+Train_MaxReturn : 165.77215576171875
+Train_MinReturn : -79.46143341064453
+Train_AverageEpLen : 672.6666666666666
+Actor Loss : 1.604630470275879
+Baseline Loss : 1186.78759765625
+Train_EnvstepsSoFar : 144564
+TimeSinceStart : 239.70861625671387
+Done logging...
+
+
+
+********** Iteration 66 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 105.90144348144531
+Eval_StdReturn : 7.552982330322266
+Eval_MaxReturn : 113.45442199707031
+Eval_MinReturn : 98.34845733642578
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 2.6626651287078857
+Train_StdReturn : 26.775663375854492
+Train_MaxReturn : 33.35802459716797
+Train_MinReturn : -47.90238952636719
+Train_AverageEpLen : 295.14285714285717
+Actor Loss : 0.9668325781822205
+Baseline Loss : 1376.662841796875
+Train_EnvstepsSoFar : 146630
+TimeSinceStart : 243.0050506591797
+Done logging...
+
+
+
+********** Iteration 67 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 117.45906066894531
+Eval_StdReturn : 4.7333221435546875
+Eval_MaxReturn : 122.1923828125
+Eval_MinReturn : 112.72573852539062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 11.956186294555664
+Train_StdReturn : 67.7125244140625
+Train_MaxReturn : 126.5372314453125
+Train_MinReturn : -48.935665130615234
+Train_AverageEpLen : 500.5
+Actor Loss : 1.7086814641952515
+Baseline Loss : 1155.46484375
+Train_EnvstepsSoFar : 148632
+TimeSinceStart : 246.81278204917908
+Done logging...
+
+
+
+********** Iteration 68 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 10.115551948547363
+Eval_StdReturn : 35.610103607177734
+Eval_MaxReturn : 76.59374237060547
+Eval_MinReturn : -20.120281219482422
+Eval_AverageEpLen : 407.0
+Train_AverageReturn : 25.34315299987793
+Train_StdReturn : 39.17172622680664
+Train_MaxReturn : 108.73236846923828
+Train_MinReturn : -9.149858474731445
+Train_AverageEpLen : 412.0
+Actor Loss : 1.3563894033432007
+Baseline Loss : 889.7903442382812
+Train_EnvstepsSoFar : 151104
+TimeSinceStart : 252.99107551574707
+Done logging...
+
+
+
+********** Iteration 69 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 69.96981811523438
+Eval_StdReturn : 70.0479736328125
+Eval_MaxReturn : 157.717041015625
+Eval_MinReturn : -1.6346893310546875
+Eval_AverageEpLen : 596.25
+Train_AverageReturn : 140.49147033691406
+Train_StdReturn : 19.884387969970703
+Train_MaxReturn : 160.3758544921875
+Train_MinReturn : 120.6070785522461
+Train_AverageEpLen : 1000.0
+Actor Loss : 3.2566912174224854
+Baseline Loss : 568.917724609375
+Train_EnvstepsSoFar : 153104
+TimeSinceStart : 260.02687978744507
+Done logging...
+
+
+
+********** Iteration 70 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 53.9916877746582
+Eval_StdReturn : 72.29188537597656
+Eval_MaxReturn : 150.03538513183594
+Eval_MinReturn : -19.129226684570312
+Eval_AverageEpLen : 568.0
+Train_AverageReturn : 132.1387481689453
+Train_StdReturn : 7.314579010009766
+Train_MaxReturn : 139.4533233642578
+Train_MinReturn : 124.82416534423828
+Train_AverageEpLen : 1000.0
+Actor Loss : 2.9590046405792236
+Baseline Loss : 480.8681335449219
+Train_EnvstepsSoFar : 155104
+TimeSinceStart : 267.03713965415955
+Done logging...
+
+
+
+********** Iteration 71 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 66.40921783447266
+Eval_StdReturn : 60.9940185546875
+Eval_MaxReturn : 119.81332397460938
+Eval_MinReturn : -18.956336975097656
+Eval_AverageEpLen : 758.6666666666666
+Train_AverageReturn : 37.17890167236328
+Train_StdReturn : 76.74011993408203
+Train_MaxReturn : 120.14152526855469
+Train_MinReturn : -84.77897644042969
+Train_AverageEpLen : 585.6
+Actor Loss : 1.6107664108276367
+Baseline Loss : 958.3193969726562
+Train_EnvstepsSoFar : 158032
+TimeSinceStart : 275.6047465801239
+Done logging...
+
+
+
+********** Iteration 72 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 128.78775024414062
+Eval_StdReturn : 10.540668487548828
+Eval_MaxReturn : 139.3284149169922
+Eval_MinReturn : 118.24707794189453
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 127.85195922851562
+Train_StdReturn : 15.311824798583984
+Train_MaxReturn : 143.16378784179688
+Train_MinReturn : 112.5401382446289
+Train_AverageEpLen : 1000.0
+Actor Loss : 2.3826937675476074
+Baseline Loss : 341.2969970703125
+Train_EnvstepsSoFar : 160032
+TimeSinceStart : 282.51337003707886
+Done logging...
+
+
+
+********** Iteration 73 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 68.86799621582031
+Eval_StdReturn : 62.37312316894531
+Eval_MaxReturn : 120.42296600341797
+Eval_MinReturn : -18.894760131835938
+Eval_AverageEpLen : 743.6666666666666
+Train_AverageReturn : 130.3897247314453
+Train_StdReturn : 22.898303985595703
+Train_MaxReturn : 153.28802490234375
+Train_MinReturn : 107.49141693115234
+Train_AverageEpLen : 1000.0
+Actor Loss : 2.1769015789031982
+Baseline Loss : 386.35552978515625
+Train_EnvstepsSoFar : 162032
+TimeSinceStart : 291.17440032958984
+Done logging...
+
+
+
+********** Iteration 74 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 50.98716354370117
+Eval_StdReturn : 76.96805572509766
+Eval_MaxReturn : 112.07902526855469
+Eval_MinReturn : -57.57775115966797
+Eval_AverageEpLen : 779.6666666666666
+Train_AverageReturn : 108.59490966796875
+Train_StdReturn : 31.938976287841797
+Train_MaxReturn : 140.5338897705078
+Train_MinReturn : 76.65593719482422
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.7917284965515137
+Baseline Loss : 328.837646484375
+Train_EnvstepsSoFar : 164032
+TimeSinceStart : 298.18093371391296
+Done logging...
+
+
+
+********** Iteration 75 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 29.64623260498047
+Eval_StdReturn : 67.66068267822266
+Eval_MaxReturn : 114.74596405029297
+Eval_MinReturn : -63.72886657714844
+Eval_AverageEpLen : 721.5
+Train_AverageReturn : -19.18932342529297
+Train_StdReturn : 87.69757843017578
+Train_MaxReturn : 109.96939086914062
+Train_MinReturn : -123.7391128540039
+Train_AverageEpLen : 535.0
+Actor Loss : -1.1618808507919312
+Baseline Loss : 1140.41015625
+Train_EnvstepsSoFar : 166172
+TimeSinceStart : 306.22810649871826
+Done logging...
+
+
+
+********** Iteration 76 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 81.54598999023438
+Eval_StdReturn : 16.927806854248047
+Eval_MaxReturn : 98.47380065917969
+Eval_MinReturn : 64.6181869506836
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -0.1220499649643898
+Train_StdReturn : 92.73536682128906
+Train_MaxReturn : 130.24513244628906
+Train_MinReturn : -77.67779541015625
+Train_AverageEpLen : 707.6666666666666
+Actor Loss : -0.5054609775543213
+Baseline Loss : 1068.162353515625
+Train_EnvstepsSoFar : 168295
+TimeSinceStart : 312.8064844608307
+Done logging...
+
+
+
+********** Iteration 77 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 74.54244995117188
+Eval_StdReturn : 31.429262161254883
+Eval_MaxReturn : 105.97171020507812
+Eval_MinReturn : 43.11318588256836
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -6.036216735839844
+Train_StdReturn : 9.252433776855469
+Train_MaxReturn : 3.216217041015625
+Train_MinReturn : -15.288650512695312
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.005096197128296
+Baseline Loss : 214.09765625
+Train_EnvstepsSoFar : 170295
+TimeSinceStart : 321.73492074012756
+Done logging...
+
+
+
+********** Iteration 78 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -20.121234893798828
+Eval_StdReturn : 0.09100818634033203
+Eval_MaxReturn : -20.03022575378418
+Eval_MinReturn : -20.212242126464844
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 74.48757934570312
+Train_StdReturn : 16.670578002929688
+Train_MaxReturn : 91.15815734863281
+Train_MinReturn : 57.81700134277344
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.3749622106552124
+Baseline Loss : 164.01821899414062
+Train_EnvstepsSoFar : 172295
+TimeSinceStart : 329.495379447937
+Done logging...
+
+
+
+********** Iteration 79 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -66.59669494628906
+Eval_StdReturn : 5.995326995849609
+Eval_MaxReturn : -60.60137176513672
+Eval_MinReturn : -72.59202575683594
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -4.15144157409668
+Train_StdReturn : 65.36100006103516
+Train_MaxReturn : 61.20956039428711
+Train_MinReturn : -69.51244354248047
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7663064002990723
+Baseline Loss : 117.47205352783203
+Train_EnvstepsSoFar : 174295
+TimeSinceStart : 336.01746106147766
+Done logging...
+
+
+
+********** Iteration 80 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -67.21319580078125
+Eval_StdReturn : 15.071720123291016
+Eval_MaxReturn : -52.1414794921875
+Eval_MinReturn : -82.28491973876953
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -24.8210506439209
+Train_StdReturn : 2.757577896118164
+Train_MaxReturn : -22.063472747802734
+Train_MinReturn : -27.578628540039062
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.2679853439331055
+Baseline Loss : 327.6758728027344
+Train_EnvstepsSoFar : 176295
+TimeSinceStart : 343.61883997917175
+Done logging...
+
+
+
+********** Iteration 81 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -45.00457000732422
+Eval_StdReturn : 8.01263427734375
+Eval_MaxReturn : -36.99193572998047
+Eval_MinReturn : -53.01720428466797
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -44.02558135986328
+Train_StdReturn : 16.20142364501953
+Train_MaxReturn : -27.82415771484375
+Train_MinReturn : -60.22700500488281
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.6483674049377441
+Baseline Loss : 254.71180725097656
+Train_EnvstepsSoFar : 178295
+TimeSinceStart : 350.43482208251953
+Done logging...
+
+
+
+********** Iteration 82 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -40.476627349853516
+Eval_StdReturn : 21.363117218017578
+Eval_MaxReturn : -19.113510131835938
+Eval_MinReturn : -61.839744567871094
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -25.594655990600586
+Train_StdReturn : 20.05049705505371
+Train_MaxReturn : -5.544158935546875
+Train_MinReturn : -45.6451530456543
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.0136030912399292
+Baseline Loss : 279.7065124511719
+Train_EnvstepsSoFar : 180295
+TimeSinceStart : 357.8070237636566
+Done logging...
+
+
+
+********** Iteration 83 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -54.497840881347656
+Eval_StdReturn : 29.699729919433594
+Eval_MaxReturn : -24.798110961914062
+Eval_MinReturn : -84.19757080078125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -65.37464904785156
+Train_StdReturn : 2.615692138671875
+Train_MaxReturn : -62.75895690917969
+Train_MinReturn : -67.99034118652344
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.6347463130950928
+Baseline Loss : 264.46124267578125
+Train_EnvstepsSoFar : 182295
+TimeSinceStart : 365.14849972724915
+Done logging...
+
+
+
+********** Iteration 84 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -34.81443786621094
+Eval_StdReturn : 1.4537734985351562
+Eval_MaxReturn : -33.36066436767578
+Eval_MinReturn : -36.268211364746094
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -36.40601348876953
+Train_StdReturn : 3.3233871459960938
+Train_MaxReturn : -33.08262634277344
+Train_MinReturn : -39.729400634765625
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.831236720085144
+Baseline Loss : 203.33712768554688
+Train_EnvstepsSoFar : 184295
+TimeSinceStart : 372.19698333740234
+Done logging...
+
+
+
+********** Iteration 85 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -62.16701126098633
+Eval_StdReturn : 6.565433502197266
+Eval_MaxReturn : -55.60157775878906
+Eval_MinReturn : -68.7324447631836
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -18.1212158203125
+Train_StdReturn : 6.9873046875
+Train_MaxReturn : -11.1339111328125
+Train_MinReturn : -25.1085205078125
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.4981640875339508
+Baseline Loss : 307.706298828125
+Train_EnvstepsSoFar : 186295
+TimeSinceStart : 379.13911294937134
+Done logging...
+
+
+
+********** Iteration 86 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -47.073883056640625
+Eval_StdReturn : 21.743650436401367
+Eval_MaxReturn : -25.33023452758789
+Eval_MinReturn : -68.81753540039062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -38.47994613647461
+Train_StdReturn : 19.73602294921875
+Train_MaxReturn : -18.74392318725586
+Train_MinReturn : -58.21596908569336
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.548090934753418
+Baseline Loss : 228.11705017089844
+Train_EnvstepsSoFar : 188295
+TimeSinceStart : 387.20469069480896
+Done logging...
+
+
+
+********** Iteration 87 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -20.801427841186523
+Eval_StdReturn : 12.65308952331543
+Eval_MaxReturn : -8.148338317871094
+Eval_MinReturn : -33.45451736450195
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -53.191890716552734
+Train_StdReturn : 94.00321197509766
+Train_MaxReturn : 60.65270233154297
+Train_MinReturn : -169.5655517578125
+Train_AverageEpLen : 973.0
+Actor Loss : -0.8619242906570435
+Baseline Loss : 470.8752136230469
+Train_EnvstepsSoFar : 191214
+TimeSinceStart : 395.78605103492737
+Done logging...
+
+
+
+********** Iteration 88 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -58.934661865234375
+Eval_StdReturn : 22.029552459716797
+Eval_MaxReturn : -42.8702392578125
+Eval_MinReturn : -90.08402252197266
+Eval_AverageEpLen : 892.6666666666666
+Train_AverageReturn : -37.78010177612305
+Train_StdReturn : 28.635181427001953
+Train_MaxReturn : -9.144920349121094
+Train_MinReturn : -66.415283203125
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3729637563228607
+Baseline Loss : 169.95765686035156
+Train_EnvstepsSoFar : 193214
+TimeSinceStart : 402.8917591571808
+Done logging...
+
+
+
+********** Iteration 89 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -0.9045066833496094
+Eval_StdReturn : 44.18033218383789
+Eval_MaxReturn : 43.27582550048828
+Eval_MinReturn : -45.0848388671875
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -72.62306213378906
+Train_StdReturn : 68.9925537109375
+Train_MaxReturn : -17.081085205078125
+Train_MinReturn : -169.86544799804688
+Train_AverageEpLen : 952.0
+Actor Loss : -0.5432370901107788
+Baseline Loss : 676.1293334960938
+Train_EnvstepsSoFar : 196070
+TimeSinceStart : 411.35038137435913
+Done logging...
+
+
+
+********** Iteration 90 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -65.77613830566406
+Eval_StdReturn : 0.024562835693359375
+Eval_MaxReturn : -65.75157165527344
+Eval_MinReturn : -65.80069732666016
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -30.59418487548828
+Train_StdReturn : 18.83187484741211
+Train_MaxReturn : -11.762310028076172
+Train_MinReturn : -49.42605972290039
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.23769262433052063
+Baseline Loss : 179.9424285888672
+Train_EnvstepsSoFar : 198070
+TimeSinceStart : 420.58959889411926
+Done logging...
+
+
+
+********** Iteration 91 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 51.00212097167969
+Eval_StdReturn : 81.96504211425781
+Eval_MaxReturn : 132.9671630859375
+Eval_MinReturn : -30.962921142578125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 3.997303009033203
+Train_StdReturn : 7.668270111083984
+Train_MaxReturn : 11.665573120117188
+Train_MinReturn : -3.6709671020507812
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.6926940679550171
+Baseline Loss : 207.0263214111328
+Train_EnvstepsSoFar : 200070
+TimeSinceStart : 427.2789452075958
+Done logging...
+
+
+
+********** Iteration 92 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 15.100564956665039
+Eval_StdReturn : 72.43450164794922
+Eval_MaxReturn : 87.53506469726562
+Eval_MinReturn : -57.33393478393555
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -35.242576599121094
+Train_StdReturn : 0.05830192565917969
+Train_MaxReturn : -35.18427658081055
+Train_MinReturn : -35.300880432128906
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.013298757374286652
+Baseline Loss : 245.69252014160156
+Train_EnvstepsSoFar : 202070
+TimeSinceStart : 434.35616421699524
+Done logging...
+
+
+
+********** Iteration 93 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 69.61845397949219
+Eval_StdReturn : 5.806509017944336
+Eval_MaxReturn : 75.42496490478516
+Eval_MinReturn : 63.811946868896484
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 28.613969802856445
+Train_StdReturn : 14.664739608764648
+Train_MaxReturn : 43.278709411621094
+Train_MinReturn : 13.949230194091797
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.8654770255088806
+Baseline Loss : 237.4731903076172
+Train_EnvstepsSoFar : 204070
+TimeSinceStart : 442.2160818576813
+Done logging...
+
+
+
+********** Iteration 94 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 62.36882400512695
+Eval_StdReturn : 90.21988677978516
+Eval_MaxReturn : 152.4930419921875
+Eval_MinReturn : -60.90876770019531
+Eval_AverageEpLen : 807.3333333333334
+Train_AverageReturn : -55.85591506958008
+Train_StdReturn : 70.60209655761719
+Train_MaxReturn : 35.867210388183594
+Train_MinReturn : -135.88082885742188
+Train_AverageEpLen : 899.6666666666666
+Actor Loss : -0.3954933285713196
+Baseline Loss : 940.6085815429688
+Train_EnvstepsSoFar : 206769
+TimeSinceStart : 449.0280032157898
+Done logging...
+
+
+
+********** Iteration 95 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 34.49795150756836
+Eval_StdReturn : 55.500221252441406
+Eval_MaxReturn : 106.20523834228516
+Eval_MinReturn : -28.995529174804688
+Eval_AverageEpLen : 832.6666666666666
+Train_AverageReturn : -26.39372444152832
+Train_StdReturn : 95.4017105102539
+Train_MaxReturn : 107.74396514892578
+Train_MinReturn : -106.01399993896484
+Train_AverageEpLen : 797.3333333333334
+Actor Loss : 0.33565953373908997
+Baseline Loss : 875.2489013671875
+Train_EnvstepsSoFar : 209161
+TimeSinceStart : 457.45948576927185
+Done logging...
+
+
+
+********** Iteration 96 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 23.380094528198242
+Eval_StdReturn : 106.56002807617188
+Eval_MaxReturn : 173.9916534423828
+Eval_MinReturn : -56.361595153808594
+Eval_AverageEpLen : 687.0
+Train_AverageReturn : 71.0691146850586
+Train_StdReturn : 26.483091354370117
+Train_MaxReturn : 97.55220794677734
+Train_MinReturn : 44.58602523803711
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.880354881286621
+Baseline Loss : 241.09230041503906
+Train_EnvstepsSoFar : 211161
+TimeSinceStart : 462.46016669273376
+Done logging...
+
+
+
+********** Iteration 97 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 23.693954467773438
+Eval_StdReturn : 97.23831176757812
+Eval_MaxReturn : 105.19728088378906
+Eval_MinReturn : -112.97870635986328
+Eval_AverageEpLen : 953.3333333333334
+Train_AverageReturn : 64.5390396118164
+Train_StdReturn : 31.063995361328125
+Train_MaxReturn : 95.60303497314453
+Train_MinReturn : 33.47504425048828
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.4563626050949097
+Baseline Loss : 181.40733337402344
+Train_EnvstepsSoFar : 213161
+TimeSinceStart : 470.0258107185364
+Done logging...
+
+
+
+********** Iteration 98 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -53.46026611328125
+Eval_StdReturn : 92.42786407470703
+Eval_MaxReturn : 59.680763244628906
+Eval_MinReturn : -166.72024536132812
+Eval_AverageEpLen : 785.0
+Train_AverageReturn : 129.37295532226562
+Train_StdReturn : 13.089866638183594
+Train_MaxReturn : 142.46282958984375
+Train_MinReturn : 116.28309631347656
+Train_AverageEpLen : 1000.0
+Actor Loss : 2.3245725631713867
+Baseline Loss : 446.276123046875
+Train_EnvstepsSoFar : 215161
+TimeSinceStart : 476.6092412471771
+Done logging...
+
+
+
+********** Iteration 99 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 86.60993957519531
+Eval_StdReturn : 2.300506591796875
+Eval_MaxReturn : 88.91044616699219
+Eval_MinReturn : 84.30943298339844
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 79.37157440185547
+Train_StdReturn : 18.703588485717773
+Train_MaxReturn : 98.07516479492188
+Train_MinReturn : 60.66798782348633
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.3112016916275024
+Baseline Loss : 220.18994140625
+Train_EnvstepsSoFar : 217161
+TimeSinceStart : 483.02153515815735
+Done logging...
+
+
+
+********** Iteration 100 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 34.61956024169922
+Eval_StdReturn : 43.099586486816406
+Eval_MaxReturn : 77.71914672851562
+Eval_MinReturn : -8.480026245117188
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -13.256118774414062
+Train_StdReturn : 60.37773895263672
+Train_MaxReturn : 90.04953002929688
+Train_MinReturn : -57.9750862121582
+Train_AverageEpLen : 615.0
+Actor Loss : -0.15535204112529755
+Baseline Loss : 1511.63037109375
+Train_EnvstepsSoFar : 219621
+TimeSinceStart : 489.89167952537537
+Done logging...
+
+
+
+********** Iteration 101 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -22.72226333618164
+Eval_StdReturn : 49.26689529418945
+Eval_MaxReturn : 26.544631958007812
+Eval_MinReturn : -71.9891586303711
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 41.50185775756836
+Train_StdReturn : 7.360553741455078
+Train_MaxReturn : 48.86241149902344
+Train_MinReturn : 34.14130401611328
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.3523515462875366
+Baseline Loss : 236.76068115234375
+Train_EnvstepsSoFar : 221621
+TimeSinceStart : 496.710569858551
+Done logging...
+
+
+
+********** Iteration 102 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -36.34942626953125
+Eval_StdReturn : 7.341821670532227
+Eval_MaxReturn : -29.00760269165039
+Eval_MinReturn : -43.691246032714844
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 50.44712829589844
+Train_StdReturn : 36.981956481933594
+Train_MaxReturn : 87.42908477783203
+Train_MinReturn : 13.465171813964844
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.34395089745521545
+Baseline Loss : 147.78475952148438
+Train_EnvstepsSoFar : 223621
+TimeSinceStart : 504.0649745464325
+Done logging...
+
+
+
+********** Iteration 103 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -47.61277389526367
+Eval_StdReturn : 12.054298400878906
+Eval_MaxReturn : -35.558475494384766
+Eval_MinReturn : -59.66707229614258
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -29.56471061706543
+Train_StdReturn : 15.680398941040039
+Train_MaxReturn : -13.88431167602539
+Train_MinReturn : -45.24510955810547
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.9801932573318481
+Baseline Loss : 112.61503601074219
+Train_EnvstepsSoFar : 225621
+TimeSinceStart : 510.13681054115295
+Done logging...
+
+
+
+********** Iteration 104 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -69.7626953125
+Eval_StdReturn : 16.839744567871094
+Eval_MaxReturn : -52.922950744628906
+Eval_MinReturn : -86.6024398803711
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -68.70205688476562
+Train_StdReturn : 3.6390724182128906
+Train_MaxReturn : -65.06298065185547
+Train_MinReturn : -72.34112548828125
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.5796611309051514
+Baseline Loss : 215.83480834960938
+Train_EnvstepsSoFar : 227621
+TimeSinceStart : 516.9377763271332
+Done logging...
+
+
+
+********** Iteration 105 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -77.64225006103516
+Eval_StdReturn : 10.630935668945312
+Eval_MaxReturn : -67.01131439208984
+Eval_MinReturn : -88.27318572998047
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -73.20199584960938
+Train_StdReturn : 39.41753005981445
+Train_MaxReturn : -33.784461975097656
+Train_MinReturn : -112.61952209472656
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.8260947465896606
+Baseline Loss : 196.7942352294922
+Train_EnvstepsSoFar : 229621
+TimeSinceStart : 525.292097568512
+Done logging...
+
+
+
+********** Iteration 106 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -52.6804313659668
+Eval_StdReturn : 27.793224334716797
+Eval_MaxReturn : -24.88720703125
+Eval_MinReturn : -80.4736557006836
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -125.61369323730469
+Train_StdReturn : 34.57867431640625
+Train_MaxReturn : -91.03501892089844
+Train_MinReturn : -160.19236755371094
+Train_AverageEpLen : 1000.0
+Actor Loss : -2.3238167762756348
+Baseline Loss : 236.07684326171875
+Train_EnvstepsSoFar : 231621
+TimeSinceStart : 532.4349703788757
+Done logging...
+
+
+
+********** Iteration 107 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -69.87095642089844
+Eval_StdReturn : 3.6091461181640625
+Eval_MaxReturn : -66.26181030273438
+Eval_MinReturn : -73.4801025390625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -57.352210998535156
+Train_StdReturn : 40.244598388671875
+Train_MaxReturn : -17.10761260986328
+Train_MinReturn : -97.59680938720703
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.1654185056686401
+Baseline Loss : 283.6126708984375
+Train_EnvstepsSoFar : 233621
+TimeSinceStart : 539.8824272155762
+Done logging...
+
+
+
+********** Iteration 108 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -43.54930114746094
+Eval_StdReturn : 26.774513244628906
+Eval_MaxReturn : -16.77478790283203
+Eval_MinReturn : -70.32381439208984
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -13.85978889465332
+Train_StdReturn : 4.743982315063477
+Train_MaxReturn : -9.115806579589844
+Train_MinReturn : -18.603771209716797
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.23832732439041138
+Baseline Loss : 176.50723266601562
+Train_EnvstepsSoFar : 235621
+TimeSinceStart : 547.4031784534454
+Done logging...
+
+
+
+********** Iteration 109 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -52.039344787597656
+Eval_StdReturn : 17.124753952026367
+Eval_MaxReturn : -34.91459274291992
+Eval_MinReturn : -69.16410064697266
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -36.14219665527344
+Train_StdReturn : 8.74519157409668
+Train_MaxReturn : -27.39700698852539
+Train_MinReturn : -44.88739013671875
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.2840028703212738
+Baseline Loss : 122.4564208984375
+Train_EnvstepsSoFar : 237621
+TimeSinceStart : 555.2391662597656
+Done logging...
+
+
+
+********** Iteration 110 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -28.486385345458984
+Eval_StdReturn : 12.623905181884766
+Eval_MaxReturn : -15.862480163574219
+Eval_MinReturn : -41.11029052734375
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -19.45089340209961
+Train_StdReturn : 11.460132598876953
+Train_MaxReturn : -7.990760803222656
+Train_MinReturn : -30.911026000976562
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.0823793038725853
+Baseline Loss : 143.2058563232422
+Train_EnvstepsSoFar : 239621
+TimeSinceStart : 563.0056076049805
+Done logging...
+
+
+
+********** Iteration 111 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -50.8736572265625
+Eval_StdReturn : 19.77693748474121
+Eval_MaxReturn : -31.096721649169922
+Eval_MinReturn : -70.65059661865234
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -61.70635223388672
+Train_StdReturn : 31.673311233520508
+Train_MaxReturn : -30.033039093017578
+Train_MinReturn : -93.3796615600586
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7788333296775818
+Baseline Loss : 97.64656066894531
+Train_EnvstepsSoFar : 241621
+TimeSinceStart : 569.2708232402802
+Done logging...
+
+
+
+********** Iteration 112 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -65.919677734375
+Eval_StdReturn : 1.7418174743652344
+Eval_MaxReturn : -64.1778564453125
+Eval_MinReturn : -67.66149139404297
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -62.46612548828125
+Train_StdReturn : 26.440338134765625
+Train_MaxReturn : -36.025787353515625
+Train_MinReturn : -88.90646362304688
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.45768073201179504
+Baseline Loss : 118.80538177490234
+Train_EnvstepsSoFar : 243621
+TimeSinceStart : 577.0610451698303
+Done logging...
+
+
+
+********** Iteration 113 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -73.777587890625
+Eval_StdReturn : 21.218204498291016
+Eval_MaxReturn : -52.55937957763672
+Eval_MinReturn : -94.99578857421875
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -49.61378860473633
+Train_StdReturn : 13.364933013916016
+Train_MaxReturn : -36.24885559082031
+Train_MinReturn : -62.978721618652344
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.5013248324394226
+Baseline Loss : 57.667999267578125
+Train_EnvstepsSoFar : 245621
+TimeSinceStart : 584.0980439186096
+Done logging...
+
+
+
+********** Iteration 114 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -53.64227294921875
+Eval_StdReturn : 22.802705764770508
+Eval_MaxReturn : -30.83956527709961
+Eval_MinReturn : -76.44497680664062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -62.80509948730469
+Train_StdReturn : 21.928123474121094
+Train_MaxReturn : -40.876976013183594
+Train_MinReturn : -84.73322296142578
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.369049608707428
+Baseline Loss : 102.73627471923828
+Train_EnvstepsSoFar : 247621
+TimeSinceStart : 591.6294026374817
+Done logging...
+
+
+
+********** Iteration 115 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -58.7918586730957
+Eval_StdReturn : 1.2613601684570312
+Eval_MaxReturn : -57.53049850463867
+Eval_MinReturn : -60.053218841552734
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -37.11456298828125
+Train_StdReturn : 0.007711410988122225
+Train_MaxReturn : -37.10685348510742
+Train_MinReturn : -37.122276306152344
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3980720639228821
+Baseline Loss : 122.73513793945312
+Train_EnvstepsSoFar : 249621
+TimeSinceStart : 598.5085349082947
+Done logging...
+
+
+
+********** Iteration 116 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -63.57389450073242
+Eval_StdReturn : 5.194644927978516
+Eval_MaxReturn : -58.379249572753906
+Eval_MinReturn : -68.76853942871094
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -25.678056716918945
+Train_StdReturn : 20.911447525024414
+Train_MaxReturn : -4.766609191894531
+Train_MinReturn : -46.58950424194336
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3593231439590454
+Baseline Loss : 177.80323791503906
+Train_EnvstepsSoFar : 251621
+TimeSinceStart : 606.9806685447693
+Done logging...
+
+
+
+********** Iteration 117 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -80.26638793945312
+Eval_StdReturn : 1.4941940307617188
+Eval_MaxReturn : -78.7721939086914
+Eval_MinReturn : -81.76058197021484
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -93.22799682617188
+Train_StdReturn : 21.732601165771484
+Train_MaxReturn : -71.49539947509766
+Train_MinReturn : -114.96060180664062
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7206299901008606
+Baseline Loss : 110.67066192626953
+Train_EnvstepsSoFar : 253621
+TimeSinceStart : 613.7518928050995
+Done logging...
+
+
+
+********** Iteration 118 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -74.20407104492188
+Eval_StdReturn : 3.645854949951172
+Eval_MaxReturn : -70.55821228027344
+Eval_MinReturn : -77.84992218017578
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -69.63130950927734
+Train_StdReturn : 16.48164176940918
+Train_MaxReturn : -53.1496696472168
+Train_MinReturn : -86.11295318603516
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.5489713549613953
+Baseline Loss : 118.35018157958984
+Train_EnvstepsSoFar : 255621
+TimeSinceStart : 620.5976204872131
+Done logging...
+
+
+
+********** Iteration 119 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -57.12251663208008
+Eval_StdReturn : 7.181835174560547
+Eval_MaxReturn : -49.94068145751953
+Eval_MinReturn : -64.30435180664062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -77.79681396484375
+Train_StdReturn : 16.496051788330078
+Train_MaxReturn : -61.30076599121094
+Train_MinReturn : -94.2928695678711
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.6324425935745239
+Baseline Loss : 69.14624786376953
+Train_EnvstepsSoFar : 257621
+TimeSinceStart : 627.8711144924164
+Done logging...
+
+
+
+********** Iteration 120 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -41.74363327026367
+Eval_StdReturn : 4.168781280517578
+Eval_MaxReturn : -37.574851989746094
+Eval_MinReturn : -45.91241455078125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -10.645635604858398
+Train_StdReturn : 9.312963485717773
+Train_MaxReturn : -1.332672119140625
+Train_MinReturn : -19.958599090576172
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.45990559458732605
+Baseline Loss : 189.8373260498047
+Train_EnvstepsSoFar : 259621
+TimeSinceStart : 635.7856492996216
+Done logging...
+
+
+
+********** Iteration 121 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 27.21100425720215
+Eval_StdReturn : 29.633771896362305
+Eval_MaxReturn : 56.84477615356445
+Eval_MinReturn : -2.4227676391601562
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -10.732547760009766
+Train_StdReturn : 20.793926239013672
+Train_MaxReturn : 10.061378479003906
+Train_MinReturn : -31.526473999023438
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.4433789849281311
+Baseline Loss : 234.15000915527344
+Train_EnvstepsSoFar : 261621
+TimeSinceStart : 642.4765222072601
+Done logging...
+
+
+
+********** Iteration 122 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -19.5714168548584
+Eval_StdReturn : 69.55244445800781
+Eval_MaxReturn : 41.00182342529297
+Eval_MinReturn : -116.97343444824219
+Eval_AverageEpLen : 951.6666666666666
+Train_AverageReturn : -23.776987075805664
+Train_StdReturn : 90.94004821777344
+Train_MaxReturn : 81.08607482910156
+Train_MinReturn : -140.6906280517578
+Train_AverageEpLen : 993.0
+Actor Loss : 0.494675874710083
+Baseline Loss : 411.2500915527344
+Train_EnvstepsSoFar : 264600
+TimeSinceStart : 654.6616685390472
+Done logging...
+
+
+
+********** Iteration 123 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 90.67245483398438
+Eval_StdReturn : 20.593204498291016
+Eval_MaxReturn : 111.26566314697266
+Eval_MinReturn : 70.07925415039062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 48.47476577758789
+Train_StdReturn : 9.029422760009766
+Train_MaxReturn : 57.504188537597656
+Train_MinReturn : 39.445343017578125
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.229978322982788
+Baseline Loss : 205.967529296875
+Train_EnvstepsSoFar : 266600
+TimeSinceStart : 660.8605937957764
+Done logging...
+
+
+
+********** Iteration 124 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -27.42865753173828
+Eval_StdReturn : 107.20065307617188
+Eval_MaxReturn : 123.85742950439453
+Eval_MinReturn : -111.57820129394531
+Eval_AverageEpLen : 751.3333333333334
+Train_AverageReturn : 108.34453582763672
+Train_StdReturn : 34.44841766357422
+Train_MaxReturn : 141.65774536132812
+Train_MinReturn : 60.902984619140625
+Train_AverageEpLen : 982.0
+Actor Loss : 1.910130500793457
+Baseline Loss : 507.26910400390625
+Train_EnvstepsSoFar : 269546
+TimeSinceStart : 669.0491869449615
+Done logging...
+
+
+
+********** Iteration 125 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 68.62110900878906
+Eval_StdReturn : 12.892940521240234
+Eval_MaxReturn : 81.51404571533203
+Eval_MinReturn : 55.72816467285156
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 43.07891845703125
+Train_StdReturn : 4.532403945922852
+Train_MaxReturn : 47.611324310302734
+Train_MinReturn : 38.54651641845703
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.0752369165420532
+Baseline Loss : 121.06961059570312
+Train_EnvstepsSoFar : 271546
+TimeSinceStart : 675.9552366733551
+Done logging...
+
+
+
+********** Iteration 126 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -24.092391967773438
+Eval_StdReturn : 63.93824768066406
+Eval_MaxReturn : 78.86297607421875
+Eval_MinReturn : -96.8577651977539
+Eval_AverageEpLen : 620.75
+Train_AverageReturn : 97.90806579589844
+Train_StdReturn : 0.18206787109375
+Train_MaxReturn : 98.09013366699219
+Train_MinReturn : 97.72599792480469
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.8643466234207153
+Baseline Loss : 206.48793029785156
+Train_EnvstepsSoFar : 273546
+TimeSinceStart : 681.6799762248993
+Done logging...
+
+
+
+********** Iteration 127 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 19.334758758544922
+Eval_StdReturn : 3.9820241928100586
+Eval_MaxReturn : 23.316781997680664
+Eval_MinReturn : 15.352733612060547
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 23.50645637512207
+Train_StdReturn : 27.43428611755371
+Train_MaxReturn : 50.94074249267578
+Train_MinReturn : -3.9278297424316406
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.22663114964962006
+Baseline Loss : 82.95381927490234
+Train_EnvstepsSoFar : 275546
+TimeSinceStart : 688.1935880184174
+Done logging...
+
+
+
+********** Iteration 128 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 35.566680908203125
+Eval_StdReturn : 14.537369728088379
+Eval_MaxReturn : 50.10404968261719
+Eval_MinReturn : 21.02931022644043
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 17.26080322265625
+Train_StdReturn : 97.14198303222656
+Train_MaxReturn : 122.18350219726562
+Train_MinReturn : -112.000732421875
+Train_AverageEpLen : 815.0
+Actor Loss : -0.2895849645137787
+Baseline Loss : 853.2719116210938
+Train_EnvstepsSoFar : 277991
+TimeSinceStart : 695.1992886066437
+Done logging...
+
+
+
+********** Iteration 129 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 23.545143127441406
+Eval_StdReturn : 5.352969169616699
+Eval_MaxReturn : 28.89811134338379
+Eval_MinReturn : 18.19217300415039
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 15.061518669128418
+Train_StdReturn : 1.4253625869750977
+Train_MaxReturn : 16.486881256103516
+Train_MinReturn : 13.63615608215332
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3886720836162567
+Baseline Loss : 67.44873809814453
+Train_EnvstepsSoFar : 279991
+TimeSinceStart : 703.2015402317047
+Done logging...
+
+
+
+********** Iteration 130 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -10.56136703491211
+Eval_StdReturn : 6.385845184326172
+Eval_MaxReturn : -4.1755218505859375
+Eval_MinReturn : -16.94721221923828
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 0.2945709228515625
+Train_StdReturn : 36.24491882324219
+Train_MaxReturn : 36.53948974609375
+Train_MinReturn : -35.950347900390625
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.8418456315994263
+Baseline Loss : 108.82476043701172
+Train_EnvstepsSoFar : 281991
+TimeSinceStart : 710.2712483406067
+Done logging...
+
+
+
+********** Iteration 131 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -12.73192024230957
+Eval_StdReturn : 15.609777450561523
+Eval_MaxReturn : 2.877857208251953
+Eval_MinReturn : -28.341697692871094
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 21.903118133544922
+Train_StdReturn : 15.024867057800293
+Train_MaxReturn : 36.92798614501953
+Train_MinReturn : 6.878252029418945
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7587629556655884
+Baseline Loss : 95.78762817382812
+Train_EnvstepsSoFar : 283991
+TimeSinceStart : 717.9245865345001
+Done logging...
+
+
+
+********** Iteration 132 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -71.43131256103516
+Eval_StdReturn : 7.511451721191406
+Eval_MaxReturn : -63.91986083984375
+Eval_MinReturn : -78.94276428222656
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -21.060810089111328
+Train_StdReturn : 1.9362516403198242
+Train_MaxReturn : -19.124557495117188
+Train_MinReturn : -22.997060775756836
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.0813586711883545
+Baseline Loss : 127.81621551513672
+Train_EnvstepsSoFar : 285991
+TimeSinceStart : 726.4276831150055
+Done logging...
+
+
+
+********** Iteration 133 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -77.31330871582031
+Eval_StdReturn : 17.915618896484375
+Eval_MaxReturn : -59.39768981933594
+Eval_MinReturn : -95.22892761230469
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -33.500221252441406
+Train_StdReturn : 18.71453094482422
+Train_MaxReturn : -14.785690307617188
+Train_MinReturn : -52.214752197265625
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.1297242641448975
+Baseline Loss : 103.52788543701172
+Train_EnvstepsSoFar : 287991
+TimeSinceStart : 734.6919455528259
+Done logging...
+
+
+
+********** Iteration 134 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -44.882286071777344
+Eval_StdReturn : 14.327713012695312
+Eval_MaxReturn : -30.55457305908203
+Eval_MinReturn : -59.209999084472656
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -84.56153869628906
+Train_StdReturn : 18.597789764404297
+Train_MaxReturn : -65.96375274658203
+Train_MinReturn : -103.15933227539062
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.7927926778793335
+Baseline Loss : 76.50586700439453
+Train_EnvstepsSoFar : 289991
+TimeSinceStart : 742.7401843070984
+Done logging...
+
+
+
+********** Iteration 135 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -26.253097534179688
+Eval_StdReturn : 7.312705993652344
+Eval_MaxReturn : -18.940391540527344
+Eval_MinReturn : -33.56580352783203
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -65.37273406982422
+Train_StdReturn : 20.90123748779297
+Train_MaxReturn : -44.47149658203125
+Train_MinReturn : -86.27397155761719
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.4320387840270996
+Baseline Loss : 147.47422790527344
+Train_EnvstepsSoFar : 291991
+TimeSinceStart : 748.3067147731781
+Done logging...
+
+
+
+********** Iteration 136 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -94.85348510742188
+Eval_StdReturn : 35.57925033569336
+Eval_MaxReturn : -59.27423858642578
+Eval_MinReturn : -130.4327392578125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -94.32968139648438
+Train_StdReturn : 18.947895050048828
+Train_MaxReturn : -75.38178253173828
+Train_MinReturn : -113.27757263183594
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.9354369640350342
+Baseline Loss : 106.6331787109375
+Train_EnvstepsSoFar : 293991
+TimeSinceStart : 754.6870138645172
+Done logging...
+
+
+
+********** Iteration 137 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -82.32786560058594
+Eval_StdReturn : 37.66184997558594
+Eval_MaxReturn : -44.666011810302734
+Eval_MinReturn : -119.98971557617188
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -86.02847290039062
+Train_StdReturn : 31.409387588500977
+Train_MaxReturn : -54.619083404541016
+Train_MinReturn : -117.43785858154297
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.5265603065490723
+Baseline Loss : 118.24928283691406
+Train_EnvstepsSoFar : 295991
+TimeSinceStart : 761.3672602176666
+Done logging...
+
+
+
+********** Iteration 138 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -123.66434478759766
+Eval_StdReturn : 13.332786560058594
+Eval_MaxReturn : -110.33155822753906
+Eval_MinReturn : -136.99713134765625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -97.54316711425781
+Train_StdReturn : 18.190536499023438
+Train_MaxReturn : -79.35263061523438
+Train_MinReturn : -115.73370361328125
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.286675214767456
+Baseline Loss : 128.618896484375
+Train_EnvstepsSoFar : 297991
+TimeSinceStart : 768.1709625720978
+Done logging...
+
+
+
+********** Iteration 139 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -66.95394897460938
+Eval_StdReturn : 17.97433853149414
+Eval_MaxReturn : -48.9796142578125
+Eval_MinReturn : -84.92829132080078
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -125.33906555175781
+Train_StdReturn : 19.334972381591797
+Train_MaxReturn : -106.00409698486328
+Train_MinReturn : -144.67404174804688
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.3004266023635864
+Baseline Loss : 82.84418487548828
+Train_EnvstepsSoFar : 299991
+TimeSinceStart : 775.1740651130676
+Done logging...
+
+
+
+********** Iteration 140 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -45.775691986083984
+Eval_StdReturn : 4.87713623046875
+Eval_MaxReturn : -40.898555755615234
+Eval_MinReturn : -50.652828216552734
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -58.03220748901367
+Train_StdReturn : 11.695514678955078
+Train_MaxReturn : -46.336692810058594
+Train_MinReturn : -69.72772216796875
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.30242642760276794
+Baseline Loss : 117.93108367919922
+Train_EnvstepsSoFar : 301991
+TimeSinceStart : 780.5048263072968
+Done logging...
+
+
+
+********** Iteration 141 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -62.321258544921875
+Eval_StdReturn : 13.416109085083008
+Eval_MaxReturn : -48.905147552490234
+Eval_MinReturn : -75.73736572265625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -55.625274658203125
+Train_StdReturn : 41.345558166503906
+Train_MaxReturn : -14.279718399047852
+Train_MinReturn : -96.97083282470703
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.0966358557343483
+Baseline Loss : 94.54988861083984
+Train_EnvstepsSoFar : 303991
+TimeSinceStart : 787.6742565631866
+Done logging...
+
+
+
+********** Iteration 142 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -33.87955856323242
+Eval_StdReturn : 12.143315315246582
+Eval_MaxReturn : -21.736242294311523
+Eval_MinReturn : -46.02287292480469
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -59.63446044921875
+Train_StdReturn : 5.33580207824707
+Train_MaxReturn : -54.29865646362305
+Train_MinReturn : -64.97026062011719
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3599841296672821
+Baseline Loss : 51.46068572998047
+Train_EnvstepsSoFar : 305991
+TimeSinceStart : 795.763346195221
+Done logging...
+
+
+
+********** Iteration 143 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -54.04246520996094
+Eval_StdReturn : 4.730852127075195
+Eval_MaxReturn : -49.311614990234375
+Eval_MinReturn : -58.773319244384766
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -77.12442016601562
+Train_StdReturn : 11.859600067138672
+Train_MaxReturn : -65.26481628417969
+Train_MinReturn : -88.98401641845703
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.33780303597450256
+Baseline Loss : 46.713008880615234
+Train_EnvstepsSoFar : 307991
+TimeSinceStart : 804.0466687679291
+Done logging...
+
+
+
+********** Iteration 144 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -36.375030517578125
+Eval_StdReturn : 6.387042999267578
+Eval_MaxReturn : -29.987987518310547
+Eval_MinReturn : -42.7620735168457
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -23.084564208984375
+Train_StdReturn : 6.772219657897949
+Train_MaxReturn : -16.312345504760742
+Train_MinReturn : -29.85678482055664
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.5100236535072327
+Baseline Loss : 97.14700317382812
+Train_EnvstepsSoFar : 309991
+TimeSinceStart : 810.9102621078491
+Done logging...
+
+
+
+********** Iteration 145 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -27.880592346191406
+Eval_StdReturn : 30.458616256713867
+Eval_MaxReturn : 2.578023910522461
+Eval_MinReturn : -58.339210510253906
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -28.695430755615234
+Train_StdReturn : 9.839019775390625
+Train_MaxReturn : -18.85641098022461
+Train_MinReturn : -38.53445053100586
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.3763018548488617
+Baseline Loss : 112.74305725097656
+Train_EnvstepsSoFar : 311991
+TimeSinceStart : 817.2144963741302
+Done logging...
+
+
+
+********** Iteration 146 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -63.57419967651367
+Eval_StdReturn : 39.223243713378906
+Eval_MaxReturn : -24.747577667236328
+Eval_MinReturn : -117.2958755493164
+Eval_AverageEpLen : 893.6666666666666
+Train_AverageReturn : -89.04147338867188
+Train_StdReturn : 87.76760864257812
+Train_MaxReturn : -17.765323638916016
+Train_MinReturn : -212.68246459960938
+Train_AverageEpLen : 983.0
+Actor Loss : -0.23280276358127594
+Baseline Loss : 626.2003784179688
+Train_EnvstepsSoFar : 314940
+TimeSinceStart : 824.9986393451691
+Done logging...
+
+
+
+********** Iteration 147 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -10.714570999145508
+Eval_StdReturn : 46.45494842529297
+Eval_MaxReturn : 35.74037551879883
+Eval_MinReturn : -57.169517517089844
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -53.89617156982422
+Train_StdReturn : 13.02653694152832
+Train_MaxReturn : -40.869632720947266
+Train_MinReturn : -66.9227066040039
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.10876638442277908
+Baseline Loss : 117.60275268554688
+Train_EnvstepsSoFar : 316940
+TimeSinceStart : 831.3708136081696
+Done logging...
+
+
+
+********** Iteration 148 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -20.02298355102539
+Eval_StdReturn : 52.20084762573242
+Eval_MaxReturn : 32.17786407470703
+Eval_MinReturn : -72.22383117675781
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -48.86064147949219
+Train_StdReturn : 97.6817626953125
+Train_MaxReturn : 67.40496826171875
+Train_MinReturn : -171.60243225097656
+Train_AverageEpLen : 934.6666666666666
+Actor Loss : -0.40207573771476746
+Baseline Loss : 629.6690673828125
+Train_EnvstepsSoFar : 319744
+TimeSinceStart : 840.9415864944458
+Done logging...
+
+
+
+********** Iteration 149 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -100.04302978515625
+Eval_StdReturn : 63.742431640625
+Eval_MaxReturn : -37.506126403808594
+Eval_MinReturn : -187.53868103027344
+Eval_AverageEpLen : 993.3333333333334
+Train_AverageReturn : -57.73556137084961
+Train_StdReturn : 52.97576141357422
+Train_MaxReturn : -4.192230224609375
+Train_MinReturn : -129.88873291015625
+Train_AverageEpLen : 960.3333333333334
+Actor Loss : -0.11556696146726608
+Baseline Loss : 367.15521240234375
+Train_EnvstepsSoFar : 322625
+TimeSinceStart : 851.617889881134
+Done logging...
+
+
+
+********** Iteration 150 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -76.06559753417969
+Eval_StdReturn : 1.1840667724609375
+Eval_MaxReturn : -74.88153076171875
+Eval_MinReturn : -77.24966430664062
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -24.902891159057617
+Train_StdReturn : 28.079504013061523
+Train_MaxReturn : 3.1766128540039062
+Train_MinReturn : -52.98239517211914
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.2525903582572937
+Baseline Loss : 176.03485107421875
+Train_EnvstepsSoFar : 324625
+TimeSinceStart : 858.0301582813263
+Done logging...
+
+
+
+********** Iteration 151 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -50.208526611328125
+Eval_StdReturn : 4.575860977172852
+Eval_MaxReturn : -45.632667541503906
+Eval_MinReturn : -54.78438949584961
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -30.480220794677734
+Train_StdReturn : 31.183320999145508
+Train_MaxReturn : 0.7031002044677734
+Train_MinReturn : -61.663543701171875
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.28806403279304504
+Baseline Loss : 115.29234313964844
+Train_EnvstepsSoFar : 326625
+TimeSinceStart : 864.2388300895691
+Done logging...
+
+
+
+********** Iteration 152 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -34.30525207519531
+Eval_StdReturn : 8.277822494506836
+Eval_MaxReturn : -26.02743148803711
+Eval_MinReturn : -42.58307647705078
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -71.37774658203125
+Train_StdReturn : 0.7473182678222656
+Train_MaxReturn : -70.63043212890625
+Train_MinReturn : -72.12506866455078
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.44061821699142456
+Baseline Loss : 102.30119323730469
+Train_EnvstepsSoFar : 328625
+TimeSinceStart : 871.3842628002167
+Done logging...
+
+
+
+********** Iteration 153 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -81.90798950195312
+Eval_StdReturn : 37.844932556152344
+Eval_MaxReturn : -40.22517395019531
+Eval_MinReturn : -131.82284545898438
+Eval_AverageEpLen : 923.6666666666666
+Train_AverageReturn : -52.49712371826172
+Train_StdReturn : 11.015068054199219
+Train_MaxReturn : -41.4820556640625
+Train_MinReturn : -63.51219177246094
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.13983051478862762
+Baseline Loss : 88.44662475585938
+Train_EnvstepsSoFar : 330625
+TimeSinceStart : 878.5482022762299
+Done logging...
+
+
+
+********** Iteration 154 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -48.145442962646484
+Eval_StdReturn : 16.413311004638672
+Eval_MaxReturn : -31.732131958007812
+Eval_MinReturn : -64.55875396728516
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -51.09526824951172
+Train_StdReturn : 10.986928939819336
+Train_MaxReturn : -40.108341217041016
+Train_MinReturn : -62.08219909667969
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.10942145437002182
+Baseline Loss : 108.8908920288086
+Train_EnvstepsSoFar : 332625
+TimeSinceStart : 885.2773575782776
+Done logging...
+
+
+
+********** Iteration 155 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -61.14302062988281
+Eval_StdReturn : 5.257987976074219
+Eval_MaxReturn : -55.885032653808594
+Eval_MinReturn : -66.40100860595703
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -41.19929122924805
+Train_StdReturn : 30.643268585205078
+Train_MaxReturn : -10.556022644042969
+Train_MinReturn : -71.84255981445312
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.060920920222997665
+Baseline Loss : 114.11219024658203
+Train_EnvstepsSoFar : 334625
+TimeSinceStart : 891.8674917221069
+Done logging...
+
+
+
+********** Iteration 156 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -66.32609558105469
+Eval_StdReturn : 8.02375602722168
+Eval_MaxReturn : -58.30234146118164
+Eval_MinReturn : -74.349853515625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -40.91845703125
+Train_StdReturn : 5.444906234741211
+Train_MaxReturn : -35.47355270385742
+Train_MinReturn : -46.363365173339844
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.11963126808404922
+Baseline Loss : 160.88706970214844
+Train_EnvstepsSoFar : 336625
+TimeSinceStart : 897.1181993484497
+Done logging...
+
+
+
+********** Iteration 157 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -53.669532775878906
+Eval_StdReturn : 11.488731384277344
+Eval_MaxReturn : -42.18080139160156
+Eval_MinReturn : -65.15826416015625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -65.09309387207031
+Train_StdReturn : 15.984336853027344
+Train_MaxReturn : -49.10875701904297
+Train_MinReturn : -81.07743072509766
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.5410895347595215
+Baseline Loss : 68.04186248779297
+Train_EnvstepsSoFar : 338625
+TimeSinceStart : 904.6569797992706
+Done logging...
+
+
+
+********** Iteration 158 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -17.186016082763672
+Eval_StdReturn : 2.5480690002441406
+Eval_MaxReturn : -14.637947082519531
+Eval_MinReturn : -19.734085083007812
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -41.772525787353516
+Train_StdReturn : 18.37533950805664
+Train_MaxReturn : -23.397186279296875
+Train_MinReturn : -60.147865295410156
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.14880187809467316
+Baseline Loss : 140.3332061767578
+Train_EnvstepsSoFar : 340625
+TimeSinceStart : 911.0711789131165
+Done logging...
+
+
+
+********** Iteration 159 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -73.43772888183594
+Eval_StdReturn : 45.51602554321289
+Eval_MaxReturn : -27.92169952392578
+Eval_MinReturn : -118.95375061035156
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -34.84980010986328
+Train_StdReturn : 1.5941410064697266
+Train_MaxReturn : -33.25566101074219
+Train_MinReturn : -36.44394302368164
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.0897541493177414
+Baseline Loss : 224.0724334716797
+Train_EnvstepsSoFar : 342625
+TimeSinceStart : 916.8736143112183
+Done logging...
+
+
+
+********** Iteration 160 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -141.50982666015625
+Eval_StdReturn : 17.104026794433594
+Eval_MaxReturn : -124.40580749511719
+Eval_MinReturn : -158.61386108398438
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -114.54841613769531
+Train_StdReturn : 3.947906494140625
+Train_MaxReturn : -110.60050964355469
+Train_MinReturn : -118.49632263183594
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.041106939315796
+Baseline Loss : 69.73445892333984
+Train_EnvstepsSoFar : 344625
+TimeSinceStart : 924.5709311962128
+Done logging...
+
+
+
+********** Iteration 161 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -78.37779235839844
+Eval_StdReturn : 29.990497589111328
+Eval_MaxReturn : -48.387290954589844
+Eval_MinReturn : -108.3682861328125
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -84.70570373535156
+Train_StdReturn : 4.275726318359375
+Train_MaxReturn : -80.42997741699219
+Train_MinReturn : -88.98143005371094
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.5580689311027527
+Baseline Loss : 138.62608337402344
+Train_EnvstepsSoFar : 346625
+TimeSinceStart : 931.1216769218445
+Done logging...
+
+
+
+********** Iteration 162 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -88.12986755371094
+Eval_StdReturn : 42.04803466796875
+Eval_MaxReturn : -46.08183288574219
+Eval_MinReturn : -130.1779022216797
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -127.91278839111328
+Train_StdReturn : 5.872810363769531
+Train_MaxReturn : -122.03997802734375
+Train_MinReturn : -133.7855987548828
+Train_AverageEpLen : 1000.0
+Actor Loss : -1.3156253099441528
+Baseline Loss : 124.13423156738281
+Train_EnvstepsSoFar : 348625
+TimeSinceStart : 939.4635071754456
+Done logging...
+
+
+
+********** Iteration 163 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -38.610252380371094
+Eval_StdReturn : 17.305084228515625
+Eval_MaxReturn : -21.30516815185547
+Eval_MinReturn : -55.91533660888672
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -65.5343017578125
+Train_StdReturn : 69.92852783203125
+Train_MaxReturn : 4.39422607421875
+Train_MinReturn : -135.46282958984375
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.06624990701675415
+Baseline Loss : 175.2386474609375
+Train_EnvstepsSoFar : 350625
+TimeSinceStart : 945.507392168045
+Done logging...
+
+
+
+********** Iteration 164 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -55.36832046508789
+Eval_StdReturn : 19.975231170654297
+Eval_MaxReturn : -35.393089294433594
+Eval_MinReturn : -75.34355163574219
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -106.4508056640625
+Train_StdReturn : 37.1400146484375
+Train_MaxReturn : -69.310791015625
+Train_MinReturn : -143.5908203125
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.5124449729919434
+Baseline Loss : 90.9328842163086
+Train_EnvstepsSoFar : 352625
+TimeSinceStart : 952.4354634284973
+Done logging...
+
+
+
+********** Iteration 165 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -37.55354309082031
+Eval_StdReturn : 19.4941349029541
+Eval_MaxReturn : -18.059406280517578
+Eval_MinReturn : -57.04767608642578
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -53.791725158691406
+Train_StdReturn : 21.519309997558594
+Train_MaxReturn : -32.27241516113281
+Train_MinReturn : -75.31103515625
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.025660423561930656
+Baseline Loss : 106.54722595214844
+Train_EnvstepsSoFar : 354625
+TimeSinceStart : 958.5269248485565
+Done logging...
+
+
+
+********** Iteration 166 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -2.8760604858398438
+Eval_StdReturn : 8.167633056640625
+Eval_MaxReturn : 5.291572570800781
+Eval_MinReturn : -11.043693542480469
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -46.513885498046875
+Train_StdReturn : 20.20427131652832
+Train_MaxReturn : -26.309612274169922
+Train_MinReturn : -66.71815490722656
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.24768440425395966
+Baseline Loss : 82.56088256835938
+Train_EnvstepsSoFar : 356625
+TimeSinceStart : 965.64790391922
+Done logging...
+
+
+
+********** Iteration 167 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -25.390037536621094
+Eval_StdReturn : 2.3463516235351562
+Eval_MaxReturn : -23.043685913085938
+Eval_MinReturn : -27.73638916015625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 12.810546875
+Train_StdReturn : 0.2118377685546875
+Train_MaxReturn : 13.022384643554688
+Train_MinReturn : 12.598709106445312
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.4736486673355103
+Baseline Loss : 225.55856323242188
+Train_EnvstepsSoFar : 358625
+TimeSinceStart : 973.1823084354401
+Done logging...
+
+
+
+********** Iteration 168 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -6.180170059204102
+Eval_StdReturn : 59.759185791015625
+Eval_MaxReturn : 53.57901382446289
+Eval_MinReturn : -65.9393539428711
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -109.5865478515625
+Train_StdReturn : 74.97614288330078
+Train_MaxReturn : -4.618556976318359
+Train_MinReturn : -175.0483856201172
+Train_AverageEpLen : 935.0
+Actor Loss : -0.2851623296737671
+Baseline Loss : 718.3745727539062
+Train_EnvstepsSoFar : 361430
+TimeSinceStart : 980.9381949901581
+Done logging...
+
+
+
+********** Iteration 169 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 78.69937896728516
+Eval_StdReturn : 66.81900024414062
+Eval_MaxReturn : 154.3690185546875
+Eval_MinReturn : -8.153270721435547
+Eval_AverageEpLen : 797.0
+Train_AverageReturn : -102.56148529052734
+Train_StdReturn : 56.568450927734375
+Train_MaxReturn : -31.329357147216797
+Train_MinReturn : -169.71279907226562
+Train_AverageEpLen : 861.0
+Actor Loss : -0.4704156816005707
+Baseline Loss : 771.9208984375
+Train_EnvstepsSoFar : 364013
+TimeSinceStart : 988.3619775772095
+Done logging...
+
+
+
+********** Iteration 170 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 72.6925048828125
+Eval_StdReturn : 80.20173645019531
+Eval_MaxReturn : 163.39300537109375
+Eval_MinReturn : -31.63690948486328
+Eval_AverageEpLen : 826.6666666666666
+Train_AverageReturn : -61.4282341003418
+Train_StdReturn : 9.48984146118164
+Train_MaxReturn : -51.938392639160156
+Train_MinReturn : -70.91807556152344
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.03129485994577408
+Baseline Loss : 158.18067932128906
+Train_EnvstepsSoFar : 366013
+TimeSinceStart : 996.9650666713715
+Done logging...
+
+
+
+********** Iteration 171 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 71.60638427734375
+Eval_StdReturn : 35.875484466552734
+Eval_MaxReturn : 98.29818725585938
+Eval_MinReturn : 20.894237518310547
+Eval_AverageEpLen : 893.3333333333334
+Train_AverageReturn : -53.58003616333008
+Train_StdReturn : 34.59416198730469
+Train_MaxReturn : -11.684349060058594
+Train_MinReturn : -96.40703582763672
+Train_AverageEpLen : 712.0
+Actor Loss : 0.5763011574745178
+Baseline Loss : 856.7680053710938
+Train_EnvstepsSoFar : 368149
+TimeSinceStart : 1004.9877905845642
+Done logging...
+
+
+
+********** Iteration 172 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -71.37960052490234
+Eval_StdReturn : 126.93751525878906
+Eval_MaxReturn : 104.83283996582031
+Eval_MinReturn : -189.17724609375
+Eval_AverageEpLen : 709.6666666666666
+Train_AverageReturn : 3.797231674194336
+Train_StdReturn : 96.42140197753906
+Train_MaxReturn : 114.64860534667969
+Train_MinReturn : -120.4006118774414
+Train_AverageEpLen : 905.3333333333334
+Actor Loss : 1.3033207654953003
+Baseline Loss : 584.2138671875
+Train_EnvstepsSoFar : 370865
+TimeSinceStart : 1012.5117259025574
+Done logging...
+
+
+
+********** Iteration 173 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 24.893783569335938
+Eval_StdReturn : 24.49582862854004
+Eval_MaxReturn : 45.32402801513672
+Eval_MinReturn : -9.549880981445312
+Eval_AverageEpLen : 950.3333333333334
+Train_AverageReturn : 93.72579193115234
+Train_StdReturn : 7.722963333129883
+Train_MaxReturn : 101.3051986694336
+Train_MinReturn : 83.12574768066406
+Train_AverageEpLen : 910.0
+Actor Loss : 0.5937951803207397
+Baseline Loss : 947.31640625
+Train_EnvstepsSoFar : 373595
+TimeSinceStart : 1019.6563358306885
+Done logging...
+
+
+
+********** Iteration 174 ************
+
+Collecting data for eval...
+Eval_AverageReturn : 37.68634796142578
+Eval_StdReturn : 51.42756652832031
+Eval_MaxReturn : 89.1139144897461
+Eval_MinReturn : -13.741218566894531
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 4.201547622680664
+Train_StdReturn : 29.06614112854004
+Train_MaxReturn : 33.2676887512207
+Train_MinReturn : -24.864593505859375
+Train_AverageEpLen : 1000.0
+Actor Loss : 1.0038981437683105
+Baseline Loss : 321.57537841796875
+Train_EnvstepsSoFar : 375595
+TimeSinceStart : 1026.1635417938232
+Done logging...
+
+
+
+********** Iteration 175 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -15.844609260559082
+Eval_StdReturn : 77.75727081298828
+Eval_MaxReturn : 86.94590759277344
+Eval_MinReturn : -101.07581329345703
+Eval_AverageEpLen : 928.3333333333334
+Train_AverageReturn : 28.143936157226562
+Train_StdReturn : 54.21968078613281
+Train_MaxReturn : 80.46231842041016
+Train_MinReturn : -46.5616340637207
+Train_AverageEpLen : 984.3333333333334
+Actor Loss : 0.7379140257835388
+Baseline Loss : 461.1975402832031
+Train_EnvstepsSoFar : 378548
+TimeSinceStart : 1037.1096844673157
+Done logging...
+
+
+
+********** Iteration 176 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -36.02891159057617
+Eval_StdReturn : 5.286724090576172
+Eval_MaxReturn : -30.7421875
+Eval_MinReturn : -41.315635681152344
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -59.16594314575195
+Train_StdReturn : 119.02890014648438
+Train_MaxReturn : 95.20768737792969
+Train_MinReturn : -194.47682189941406
+Train_AverageEpLen : 909.3333333333334
+Actor Loss : -0.230295330286026
+Baseline Loss : 812.0386962890625
+Train_EnvstepsSoFar : 381276
+TimeSinceStart : 1044.8460960388184
+Done logging...
+
+
+
+********** Iteration 177 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -19.834802627563477
+Eval_StdReturn : 14.275957107543945
+Eval_MaxReturn : -5.558845520019531
+Eval_MinReturn : -34.11075973510742
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : 37.50078582763672
+Train_StdReturn : 10.930627822875977
+Train_MaxReturn : 48.43141174316406
+Train_MinReturn : 26.57015609741211
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.734607458114624
+Baseline Loss : 167.19534301757812
+Train_EnvstepsSoFar : 383276
+TimeSinceStart : 1052.4491519927979
+Done logging...
+
+
+
+********** Iteration 178 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -22.72882652282715
+Eval_StdReturn : 11.482900619506836
+Eval_MaxReturn : -11.245925903320312
+Eval_MinReturn : -34.211727142333984
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -14.521665573120117
+Train_StdReturn : 17.4242000579834
+Train_MaxReturn : 2.9025344848632812
+Train_MinReturn : -31.945865631103516
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.40248462557792664
+Baseline Loss : 177.73793029785156
+Train_EnvstepsSoFar : 385276
+TimeSinceStart : 1059.1586730480194
+Done logging...
+
+
+
+********** Iteration 179 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -51.313419342041016
+Eval_StdReturn : 19.119144439697266
+Eval_MaxReturn : -32.19427490234375
+Eval_MinReturn : -70.43256378173828
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -3.4848709106445312
+Train_StdReturn : 6.039817810058594
+Train_MaxReturn : 2.5549468994140625
+Train_MinReturn : -9.524688720703125
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.037949733436107635
+Baseline Loss : 220.60183715820312
+Train_EnvstepsSoFar : 387276
+TimeSinceStart : 1065.343264579773
+Done logging...
+
+
+
+********** Iteration 180 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -37.53663635253906
+Eval_StdReturn : 8.556800842285156
+Eval_MaxReturn : -28.979835510253906
+Eval_MinReturn : -46.09343719482422
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -1.8520355224609375
+Train_StdReturn : 21.75506591796875
+Train_MaxReturn : 19.903030395507812
+Train_MinReturn : -23.607101440429688
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.037744730710983276
+Baseline Loss : 187.36016845703125
+Train_EnvstepsSoFar : 389276
+TimeSinceStart : 1072.6130785942078
+Done logging...
+
+
+
+********** Iteration 181 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -27.47847557067871
+Eval_StdReturn : 3.0967655181884766
+Eval_MaxReturn : -24.381710052490234
+Eval_MinReturn : -30.575241088867188
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -46.64569854736328
+Train_StdReturn : 30.954833984375
+Train_MaxReturn : -15.690864562988281
+Train_MinReturn : -77.60053253173828
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.545021653175354
+Baseline Loss : 131.7227020263672
+Train_EnvstepsSoFar : 391276
+TimeSinceStart : 1079.0709128379822
+Done logging...
+
+
+
+********** Iteration 182 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -10.834449768066406
+Eval_StdReturn : 26.40655517578125
+Eval_MaxReturn : 15.572105407714844
+Eval_MinReturn : -37.241004943847656
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -49.444580078125
+Train_StdReturn : 17.583635330200195
+Train_MaxReturn : -31.860942840576172
+Train_MinReturn : -67.02821350097656
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7529855966567993
+Baseline Loss : 140.8220672607422
+Train_EnvstepsSoFar : 393276
+TimeSinceStart : 1085.9733777046204
+Done logging...
+
+
+
+********** Iteration 183 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -17.74242401123047
+Eval_StdReturn : 0.268463134765625
+Eval_MaxReturn : -17.473960876464844
+Eval_MinReturn : -18.010887145996094
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -36.80427169799805
+Train_StdReturn : 7.216808319091797
+Train_MaxReturn : -29.58746337890625
+Train_MinReturn : -44.021080017089844
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7207844257354736
+Baseline Loss : 120.86872100830078
+Train_EnvstepsSoFar : 395276
+TimeSinceStart : 1092.701236486435
+Done logging...
+
+
+
+********** Iteration 184 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -16.628236770629883
+Eval_StdReturn : 3.5489635467529297
+Eval_MaxReturn : -13.079273223876953
+Eval_MinReturn : -20.177200317382812
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -22.3663272857666
+Train_StdReturn : 4.642541885375977
+Train_MaxReturn : -17.723785400390625
+Train_MinReturn : -27.008869171142578
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.3415243327617645
+Baseline Loss : 134.9784393310547
+Train_EnvstepsSoFar : 397276
+TimeSinceStart : 1098.49112200737
+Done logging...
+
+
+
+********** Iteration 185 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -7.13182258605957
+Eval_StdReturn : 5.203603744506836
+Eval_MaxReturn : -1.9282188415527344
+Eval_MinReturn : -12.335426330566406
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -13.617847442626953
+Train_StdReturn : 18.982158660888672
+Train_MaxReturn : 5.364311218261719
+Train_MinReturn : -32.600006103515625
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.05743488296866417
+Baseline Loss : 189.26513671875
+Train_EnvstepsSoFar : 399276
+TimeSinceStart : 1106.7000770568848
+Done logging...
+
+
+
+********** Iteration 186 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -25.777719497680664
+Eval_StdReturn : 26.788347244262695
+Eval_MaxReturn : 1.0106277465820312
+Eval_MinReturn : -52.56606674194336
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -20.27853775024414
+Train_StdReturn : 18.18198013305664
+Train_MaxReturn : -2.0965576171875
+Train_MinReturn : -38.46051788330078
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.11421875655651093
+Baseline Loss : 137.81187438964844
+Train_EnvstepsSoFar : 401276
+TimeSinceStart : 1115.4294397830963
+Done logging...
+
+
+
+********** Iteration 187 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -35.525245666503906
+Eval_StdReturn : 6.093954086303711
+Eval_MaxReturn : -29.431293487548828
+Eval_MinReturn : -41.61920166015625
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -37.2320556640625
+Train_StdReturn : 6.493330955505371
+Train_MaxReturn : -30.738725662231445
+Train_MinReturn : -43.72538757324219
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.19966819882392883
+Baseline Loss : 125.52285766601562
+Train_EnvstepsSoFar : 403276
+TimeSinceStart : 1121.887452840805
+Done logging...
+
+
+
+********** Iteration 188 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -36.53543472290039
+Eval_StdReturn : 4.80938720703125
+Eval_MaxReturn : -31.72604751586914
+Eval_MinReturn : -41.34482192993164
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -10.26347541809082
+Train_StdReturn : 23.473543167114258
+Train_MaxReturn : 13.210067749023438
+Train_MinReturn : -33.73701858520508
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.13587327301502228
+Baseline Loss : 228.53709411621094
+Train_EnvstepsSoFar : 405276
+TimeSinceStart : 1129.2593915462494
+Done logging...
+
+
+
+********** Iteration 189 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -8.834602355957031
+Eval_StdReturn : 21.61654281616211
+Eval_MaxReturn : 12.781940460205078
+Eval_MinReturn : -30.45114517211914
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -11.431138038635254
+Train_StdReturn : 8.511746406555176
+Train_MaxReturn : -2.919391632080078
+Train_MinReturn : -19.94288444519043
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.027743171900510788
+Baseline Loss : 90.63926696777344
+Train_EnvstepsSoFar : 407276
+TimeSinceStart : 1137.8134636878967
+Done logging...
+
+
+
+********** Iteration 190 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -18.51686668395996
+Eval_StdReturn : 4.58122444152832
+Eval_MaxReturn : -13.93564224243164
+Eval_MinReturn : -23.09809112548828
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -25.518659591674805
+Train_StdReturn : 30.00221824645996
+Train_MaxReturn : 13.382759094238281
+Train_MinReturn : -59.63938903808594
+Train_AverageEpLen : 856.0
+Actor Loss : 0.20023584365844727
+Baseline Loss : 513.5078125
+Train_EnvstepsSoFar : 409844
+TimeSinceStart : 1145.1907496452332
+Done logging...
+
+
+
+********** Iteration 191 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -47.36784362792969
+Eval_StdReturn : 7.483304977416992
+Eval_MaxReturn : -39.88454055786133
+Eval_MinReturn : -54.85115051269531
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -27.26006317138672
+Train_StdReturn : 7.7402801513671875
+Train_MaxReturn : -19.51978302001953
+Train_MinReturn : -35.000343322753906
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.4272575080394745
+Baseline Loss : 130.442138671875
+Train_EnvstepsSoFar : 411844
+TimeSinceStart : 1151.5643348693848
+Done logging...
+
+
+
+********** Iteration 192 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -58.029266357421875
+Eval_StdReturn : 21.2665958404541
+Eval_MaxReturn : -36.76266860961914
+Eval_MinReturn : -79.29586029052734
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -68.79705047607422
+Train_StdReturn : 4.8369293212890625
+Train_MaxReturn : -63.960121154785156
+Train_MinReturn : -73.63397979736328
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7589002251625061
+Baseline Loss : 51.226646423339844
+Train_EnvstepsSoFar : 413844
+TimeSinceStart : 1158.6322572231293
+Done logging...
+
+
+
+********** Iteration 193 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -69.13854217529297
+Eval_StdReturn : 13.273185729980469
+Eval_MaxReturn : -55.8653564453125
+Eval_MinReturn : -82.41172790527344
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -76.83222961425781
+Train_StdReturn : 0.050952911376953125
+Train_MaxReturn : -76.7812728881836
+Train_MinReturn : -76.8831787109375
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7734233140945435
+Baseline Loss : 65.98284912109375
+Train_EnvstepsSoFar : 415844
+TimeSinceStart : 1165.3085458278656
+Done logging...
+
+
+
+********** Iteration 194 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -56.86579513549805
+Eval_StdReturn : 21.820690155029297
+Eval_MaxReturn : -35.04510498046875
+Eval_MinReturn : -78.68648529052734
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -65.04412841796875
+Train_StdReturn : 3.3732872009277344
+Train_MaxReturn : -61.67084503173828
+Train_MinReturn : -68.41741943359375
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.44538840651512146
+Baseline Loss : 105.76490783691406
+Train_EnvstepsSoFar : 417844
+TimeSinceStart : 1172.3483726978302
+Done logging...
+
+
+
+********** Iteration 195 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -70.3990478515625
+Eval_StdReturn : 22.726634979248047
+Eval_MaxReturn : -47.67240905761719
+Eval_MinReturn : -93.12567901611328
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -60.3907470703125
+Train_StdReturn : 5.60621452331543
+Train_MaxReturn : -54.7845344543457
+Train_MinReturn : -65.99696350097656
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.4931127727031708
+Baseline Loss : 122.2047348022461
+Train_EnvstepsSoFar : 419844
+TimeSinceStart : 1178.6968779563904
+Done logging...
+
+
+
+********** Iteration 196 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -42.265357971191406
+Eval_StdReturn : 0.23402976989746094
+Eval_MaxReturn : -42.03132629394531
+Eval_MinReturn : -42.499385833740234
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -91.00929260253906
+Train_StdReturn : 7.884212493896484
+Train_MaxReturn : -83.12508392333984
+Train_MinReturn : -98.89350891113281
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7944884300231934
+Baseline Loss : 58.668739318847656
+Train_EnvstepsSoFar : 421844
+TimeSinceStart : 1185.9102470874786
+Done logging...
+
+
+
+********** Iteration 197 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -48.093685150146484
+Eval_StdReturn : 19.665691375732422
+Eval_MaxReturn : -28.427993774414062
+Eval_MinReturn : -67.7593765258789
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -35.78466033935547
+Train_StdReturn : 12.795270919799805
+Train_MaxReturn : -22.98938751220703
+Train_MinReturn : -48.57992935180664
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.22506099939346313
+Baseline Loss : 214.82003784179688
+Train_EnvstepsSoFar : 423844
+TimeSinceStart : 1191.6705989837646
+Done logging...
+
+
+
+********** Iteration 198 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -64.2460708618164
+Eval_StdReturn : 29.391380310058594
+Eval_MaxReturn : -34.85469055175781
+Eval_MinReturn : -93.637451171875
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -102.54969787597656
+Train_StdReturn : 4.629749298095703
+Train_MaxReturn : -97.9199447631836
+Train_MinReturn : -107.179443359375
+Train_AverageEpLen : 1000.0
+Actor Loss : -0.7592186331748962
+Baseline Loss : 56.300689697265625
+Train_EnvstepsSoFar : 425844
+TimeSinceStart : 1198.1929185390472
+Done logging...
+
+
+
+********** Iteration 199 ************
+
+Collecting data for eval...
+Eval_AverageReturn : -49.193782806396484
+Eval_StdReturn : 9.230762481689453
+Eval_MaxReturn : -39.96302032470703
+Eval_MinReturn : -58.42454528808594
+Eval_AverageEpLen : 1000.0
+Train_AverageReturn : -41.638675689697266
+Train_StdReturn : 20.92264175415039
+Train_MaxReturn : -20.716033935546875
+Train_MinReturn : -62.561317443847656
+Train_AverageEpLen : 1000.0
+Actor Loss : 0.17072802782058716
+Baseline Loss : 131.7560577392578
+Train_EnvstepsSoFar : 427844
+TimeSinceStart : 1206.5193784236908
+Done logging...
+
+
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mLunarLander-v2_lunar_lander_lambda0.95_sd1_20261111_221655[0m at: [34m[0m
+[1;34mwandb[0m: Find logs at: [1;35m../../../../../../tmp/tmpyrs6ju_g/wandb/run-20261111_221655-al792x09/logs[0m
