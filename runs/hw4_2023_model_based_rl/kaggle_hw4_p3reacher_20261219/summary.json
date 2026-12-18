@@ -1,0 +1,94 @@
+{
+ "spec": {
+  "slug": "cs285-hw4-p3reacher",
+  "device": "gpu",
+  "hours": 0.9,
+  "deadline_s": 3057,
+  "torch": "2.9.1",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-12-19 00:07"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1101       26469           1        4984       30997",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 8.7
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.1
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 83.9
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 129.7
+  },
+  "total_s": 222.6
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\npython 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\nnumpy 1.26.4 | gym 0.25.2 | mujoco 3.4.0 | matplotlib 3.10.8 | cv2 4.11.0 | tensorboardX 2.6.5 | tqdm 4.70.1\ndevices ['Tesla T4', 'Tesla T4']\nmlp ok cuda:0 (1000, 21)\nmlp ok cuda:1 (1000, 21)\ncheetah-cs285-v0 obs (21,) act (6,) reset (21,) step_len 4\nobstacles-cs285-v0 obs (4,) act (2,) reset (4,) step_len 4\nreacher-cs285-v0 obs (20,) act (7,) reset (20,) step_len 4\nrender cheetah-cs285-v0 MUJOCO_GL egl ndarray (480, 480, 3)\nrender reacher-cs285-v0 MUJOCO_GL egl list (1, 480, 3)",
+  "env_s": 12.9
+ },
+ "jobs": [
+  {
+   "name": "rea",
+   "cmd": "/kaggle/working/jobs/rea/code/cs285/scripts/run_hw4.py -cfg config.yaml",
+   "slot": 0,
+   "threads": 4,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2475.1,
+   "iters_started": 15,
+   "iter_start_times_s": [
+    7.2,
+    62.57,
+    236.69,
+    408.4,
+    580.72,
+    753.59,
+    924.86,
+    1096.68,
+    1268.07,
+    1440.48,
+    1612.01,
+    1783.81,
+    1955.5,
+    2128.26,
+    2300.58
+   ],
+   "peak_rss_mb": 1284,
+   "exp_dirs": [
+    "jobs/rea/exp/reacher-cs285-v0_reacher_multi_l2_h250_mpcrandom_horizon10_actionseq1000_18-12-2026_15-11-52"
+   ],
+   "last_scalars": {
+    "total_envsteps": 75375.0,
+    "dynamics_loss": 0.0092,
+    "eval_return": -264.8839,
+    "eval_ep_len": 201.0,
+    "eval/return_std": 12.3062,
+    "eval/return_max": -245.4503,
+    "eval/return_min": -284.2562,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 201.0,
+    "eval/ep_len_min": 201.0
+   }
+  }
+ ],
+ "sys_mem_used_peak_mb": 2017,
+ "elapsed_s": 2712.6,
+ "done": true
+}

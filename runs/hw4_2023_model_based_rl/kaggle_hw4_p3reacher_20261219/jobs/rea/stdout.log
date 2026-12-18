@@ -1,0 +1,137 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+########################
+logging outputs to  /kaggle/working/jobs/rea/code/cs285/scripts/../../data/reacher-cs285-v0_reacher_multi_l2_h250_mpcrandom_horizon10_actionseq1000_18-12-2026_15-11-52
+########################
+Using GPU id 0
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+
+
+********** Iteration 0 ************
+Collecting data...
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:227: DeprecationWarning: [33mWARN: Core environment is written in old step API which returns one bool instead of two. It is recommended to rewrite the environment with new step API. [0m
+  logger.deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:233: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(done, (bool, np.bool8)):
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:234: UserWarning: [33mWARN: Expects `done` signal to be a boolean, actual type: <class 'numpy.float64'>[0m
+  logger.warn(
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 155.36it/s]
+Evaluating 10 rollouts...
+Average eval return: -376.22387317109076
+
+
+********** Iteration 1 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 158.79it/s]
+Evaluating 10 rollouts...
+Average eval return: -267.28880722775915
+
+
+********** Iteration 2 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 159.63it/s]
+Evaluating 10 rollouts...
+Average eval return: -264.5034199530485
+
+
+********** Iteration 3 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 157.75it/s]
+Evaluating 10 rollouts...
+Average eval return: -274.91187849419424
+
+
+********** Iteration 4 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 157.65it/s]
+Evaluating 10 rollouts...
+Average eval return: -277.18071466669375
+
+
+********** Iteration 5 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 155.83it/s]
+Evaluating 10 rollouts...
+Average eval return: -267.9120013140167
+
+
+********** Iteration 6 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 159.41it/s]
+Evaluating 10 rollouts...
+Average eval return: -267.8112146994298
+
+
+********** Iteration 7 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 155.01it/s]
+Evaluating 10 rollouts...
+Average eval return: -269.36408023481164
+
+
+********** Iteration 8 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 151.50it/s]
+Evaluating 10 rollouts...
+Average eval return: -270.03375341024065
+
+
+********** Iteration 9 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 155.84it/s]
+Evaluating 10 rollouts...
+Average eval return: -262.9009362924586
+
+
+********** Iteration 10 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 158.60it/s]
+Evaluating 10 rollouts...
+Average eval return: -258.6749864778807
+
+
+********** Iteration 11 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 156.95it/s]
+Evaluating 10 rollouts...
+Average eval return: -272.7654784910652
+
+
+********** Iteration 12 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 157.37it/s]
+Evaluating 10 rollouts...
+Average eval return: -265.69911875275517
+
+
+********** Iteration 13 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 157.18it/s]
+Evaluating 10 rollouts...
+Average eval return: -276.22983955868756
+
+
+********** Iteration 14 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:06<00:00, 154.43it/s]
+Evaluating 10 rollouts...
+Average eval return: -264.8839190913022

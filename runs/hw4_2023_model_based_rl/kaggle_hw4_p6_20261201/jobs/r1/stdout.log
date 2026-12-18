@@ -1,0 +1,119 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+########################
+logging outputs to  /kaggle/working/jobs/r1/code/cs285/scripts/../../data/cheetah-cs285-v0_cheetah_mbpo_rollout1_l2_h250_mpcrandom_horizon10_actionseq1000_01-12-2026_08-14-21
+########################
+Using GPU id 0
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+
+
+********** Iteration 0 ************
+Collecting data...
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/seeding.py:53: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:227: DeprecationWarning: [33mWARN: Core environment is written in old step API which returns one bool instead of two. It is recommended to rewrite the environment with new step API. [0m
+  logger.deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:233: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(done, (bool, np.bool8)):
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:234: UserWarning: [33mWARN: Expects `done` signal to be a boolean, actual type: <class 'numpy.float64'>[0m
+  logger.warn(
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:14<00:00, 102.09it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 22%|██▏       | 1108/5000 [00:30<01:45, 36.93it/s] 22%|██▏       | 1108/5000 [00:45<01:45, 36.93it/s] 45%|████▍     | 2235/5000 [01:00<01:14, 37.29it/s] 45%|████▍     | 2235/5000 [01:15<01:14, 37.29it/s] 67%|██████▋   | 3365/5000 [01:30<00:43, 37.46it/s] 67%|██████▋   | 3365/5000 [01:45<00:43, 37.46it/s] 91%|█████████▏| 4574/5000 [02:00<00:11, 38.58it/s]100%|██████████| 5000/5000 [02:10<00:00, 38.38it/s]
+Evaluating 10 rollouts...
+Average eval return: 54.07005624918929
+
+
+********** Iteration 1 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 97.07it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 22%|██▏       | 1108/5000 [00:30<01:45, 36.90it/s] 22%|██▏       | 1108/5000 [00:47<01:45, 36.90it/s] 44%|████▍     | 2219/5000 [01:00<01:15, 36.97it/s] 44%|████▍     | 2219/5000 [01:17<01:15, 36.97it/s] 71%|███████   | 3528/5000 [01:30<00:36, 40.01it/s] 71%|███████   | 3528/5000 [01:47<00:36, 40.01it/s] 95%|█████████▍| 4731/5000 [02:00<00:06, 40.04it/s]100%|██████████| 5000/5000 [02:07<00:00, 39.29it/s]
+Evaluating 10 rollouts...
+Average eval return: -3.7350167284276603
+
+
+********** Iteration 2 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 96.09it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 22%|██▏       | 1124/5000 [00:30<01:43, 37.45it/s] 22%|██▏       | 1124/5000 [00:43<01:43, 37.45it/s] 48%|████▊     | 2394/5000 [01:00<01:04, 40.32it/s] 48%|████▊     | 2394/5000 [01:13<01:04, 40.32it/s] 71%|███████   | 3539/5000 [01:30<00:37, 39.33it/s] 71%|███████   | 3539/5000 [01:43<00:37, 39.33it/s] 93%|█████████▎| 4664/5000 [02:00<00:08, 38.60it/s]100%|██████████| 5000/5000 [02:09<00:00, 38.74it/s]
+Evaluating 10 rollouts...
+Average eval return: 46.270952947277884
+
+
+********** Iteration 3 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 97.56it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 27%|██▋       | 1326/5000 [00:30<01:23, 44.18it/s] 27%|██▋       | 1326/5000 [00:47<01:23, 44.18it/s] 50%|████▉     | 2489/5000 [01:00<01:01, 40.98it/s] 50%|████▉     | 2489/5000 [01:17<01:01, 40.98it/s] 72%|███████▏  | 3617/5000 [01:30<00:35, 39.43it/s] 72%|███████▏  | 3617/5000 [01:47<00:35, 39.43it/s] 95%|█████████▍| 4735/5000 [02:00<00:06, 38.56it/s]100%|██████████| 5000/5000 [02:07<00:00, 39.25it/s]
+Evaluating 10 rollouts...
+Average eval return: 162.3915801095743
+
+
+********** Iteration 4 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:14<00:00, 106.89it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 23%|██▎       | 1136/5000 [00:30<01:42, 37.87it/s] 23%|██▎       | 1136/5000 [00:44<01:42, 37.87it/s] 45%|████▌     | 2259/5000 [01:00<01:12, 37.61it/s] 45%|████▌     | 2259/5000 [01:14<01:12, 37.61it/s] 68%|██████▊   | 3400/5000 [01:30<00:42, 37.79it/s] 68%|██████▊   | 3400/5000 [01:44<00:42, 37.79it/s] 92%|█████████▏| 4595/5000 [02:00<00:10, 38.59it/s]100%|██████████| 5000/5000 [02:09<00:00, 38.66it/s]
+Evaluating 10 rollouts...
+Average eval return: 279.3587132574011
+
+
+********** Iteration 5 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 98.33it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 23%|██▎       | 1143/5000 [00:30<01:41, 38.07it/s] 23%|██▎       | 1143/5000 [00:40<01:41, 38.07it/s] 46%|████▌     | 2281/5000 [01:00<01:11, 37.98it/s] 46%|████▌     | 2281/5000 [01:10<01:11, 37.98it/s] 70%|██████▉   | 3475/5000 [01:30<00:39, 38.81it/s] 70%|██████▉   | 3475/5000 [01:40<00:39, 38.81it/s] 95%|█████████▌| 4762/5000 [02:00<00:05, 40.42it/s]100%|██████████| 5000/5000 [02:06<00:00, 39.63it/s]
+Evaluating 10 rollouts...
+Average eval return: 580.5941793660935
+
+
+********** Iteration 6 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 97.11it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 23%|██▎       | 1139/5000 [00:30<01:41, 37.95it/s] 23%|██▎       | 1139/5000 [00:46<01:41, 37.95it/s] 46%|████▌     | 2278/5000 [01:00<01:11, 37.95it/s] 46%|████▌     | 2278/5000 [01:16<01:11, 37.95it/s] 71%|███████   | 3541/5000 [01:30<00:36, 39.83it/s] 71%|███████   | 3541/5000 [01:46<00:36, 39.83it/s] 93%|█████████▎| 4673/5000 [02:00<00:08, 39.00it/s]100%|██████████| 5000/5000 [02:09<00:00, 38.68it/s]
+Evaluating 10 rollouts...
+Average eval return: 662.768810987116
+
+
+********** Iteration 7 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:15<00:00, 97.88it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 26%|██▌       | 1275/5000 [00:30<01:27, 42.49it/s] 26%|██▌       | 1275/5000 [00:41<01:27, 42.49it/s] 51%|█████     | 2555/5000 [01:00<00:57, 42.58it/s] 51%|█████     | 2555/5000 [01:11<00:57, 42.58it/s] 74%|███████▍  | 3698/5000 [01:30<00:32, 40.53it/s] 74%|███████▍  | 3698/5000 [01:41<00:32, 40.53it/s] 97%|█████████▋| 4844/5000 [02:00<00:03, 39.61it/s]100%|██████████| 5000/5000 [02:04<00:00, 40.30it/s]
+Evaluating 10 rollouts...
+Average eval return: 739.5356726555098
+
+
+********** Iteration 8 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:13<00:00, 111.43it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 37%|███▋      | 1854/5000 [00:30<00:50, 61.77it/s] 37%|███▋      | 1854/5000 [00:42<00:50, 61.77it/s] 76%|███████▌  | 3790/5000 [01:00<00:19, 63.39it/s] 76%|███████▌  | 3790/5000 [01:12<00:19, 63.39it/s]100%|██████████| 5000/5000 [01:18<00:00, 63.34it/s]
+Evaluating 10 rollouts...
+Average eval return: 688.814952512414
+
+
+********** Iteration 9 ************
+Collecting data...
+Training agent...
+  0%|          | 0/1500 [00:00<?, ?it/s]100%|██████████| 1500/1500 [00:09<00:00, 161.11it/s]
+Training SAC agent...
+  0%|          | 0/5000 [00:00<?, ?it/s] 38%|███▊      | 1921/5000 [00:30<00:48, 64.02it/s] 38%|███▊      | 1921/5000 [00:44<00:48, 64.02it/s] 78%|███████▊  | 3880/5000 [01:00<00:17, 64.76it/s] 78%|███████▊  | 3880/5000 [01:14<00:17, 64.76it/s]100%|██████████| 5000/5000 [01:17<00:00, 64.24it/s]
+Evaluating 10 rollouts...
+Average eval return: 623.1734504890507

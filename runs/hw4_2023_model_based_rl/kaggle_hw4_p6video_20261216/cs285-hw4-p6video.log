@@ -1,0 +1,96 @@
+[{"stream_name":"stdout","time":2273.355461428,"data":"{\n"}
+,{"stream_name":"stdout","time":2273.355526755,"data":" \"spec\": {\n"}
+,{"stream_name":"stdout","time":2273.355533027,"data":"  \"slug\": \"cs285-hw4-p6video\",\n"}
+,{"stream_name":"stdout","time":2273.355537179,"data":"  \"device\": \"gpu\",\n"}
+,{"stream_name":"stdout","time":2273.355541309,"data":"  \"hours\": 1.5,\n"}
+,{"stream_name":"stdout","time":2273.355545239,"data":"  \"deadline_s\": 5196,\n"}
+,{"stream_name":"stdout","time":2273.355548656,"data":"  \"torch\": \"2.9.1\",\n"}
+,{"stream_name":"stdout","time":2273.355552555,"data":"  \"tqdm_interval\": 30.0,\n"}
+,{"stream_name":"stdout","time":2273.355556305,"data":"  \"built_at_kst\": \"2026-12-16 01:18\"\n"}
+,{"stream_name":"stdout","time":2273.355559875,"data":" },\n"}
+,{"stream_name":"stdout","time":2273.355563185,"data":" \"machine\": {\n"}
+,{"stream_name":"stdout","time":2273.355566752,"data":"  \"gpus\": \"Tesla T4, 15360 MiB, 580.178.04\\nTesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":2273.355570506,"data":"  \"nproc\": 4,\n"}
+,{"stream_name":"stdout","time":2273.355574114,"data":"  \"mem\": \"total        used        free      shared  buff/cache   available\\nMem:           32098        1143       26484           1        4927       30955\",\n"}
+,{"stream_name":"stdout","time":2273.355578607,"data":"  \"python_default\": \"Python 3.13.16\"\n"}
+,{"stream_name":"stdout","time":2273.355583087,"data":" },\n"}
+,{"stream_name":"stdout","time":2273.355586718,"data":" \"install\": {\n"}
+,{"stream_name":"stdout","time":2273.355590193,"data":"  \"uv\": {\n"}
+,{"stream_name":"stdout","time":2273.355593535,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355597061,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":2273.355600598,"data":"  },\n"}
+,{"stream_name":"stdout","time":2273.355604239,"data":"  \"swig\": {\n"}
+,{"stream_name":"stdout","time":2273.355608179,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355612462,"data":"   \"s\": 4.9\n"}
+,{"stream_name":"stdout","time":2273.355616385,"data":"  },\n"}
+,{"stream_name":"stdout","time":2273.355619634,"data":"  \"libgl\": {\n"}
+,{"stream_name":"stdout","time":2273.355622917,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355626485,"data":"   \"s\": 0.0\n"}
+,{"stream_name":"stdout","time":2273.355629867,"data":"  },\n"}
+,{"stream_name":"stdout","time":2273.355633274,"data":"  \"uv_sync\": {\n"}
+,{"stream_name":"stdout","time":2273.355636737,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355640551,"data":"   \"s\": 74.7\n"}
+,{"stream_name":"stdout","time":2273.355643717,"data":"  },\n"}
+,{"stream_name":"stdout","time":2273.355646809,"data":"  \"torch_cuda\": {\n"}
+,{"stream_name":"stdout","time":2273.355650881,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355653961,"data":"   \"s\": 91.9\n"}
+,{"stream_name":"stdout","time":2273.355657477,"data":"  },\n"}
+,{"stream_name":"stdout","time":2273.355661213,"data":"  \"total_s\": 171.6\n"}
+,{"stream_name":"stdout","time":2273.35566444,"data":" },\n"}
+,{"stream_name":"stdout","time":2273.355667973,"data":" \"checks\": {\n"}
+,{"stream_name":"stdout","time":2273.355674142,"data":"  \"env\": \"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\\n  deprecation(\\n  deprecation(\\n  deprecation(\\n  logger.deprecation(\\n  if not isinstance(done, (bool, np.bool8)):\\n  deprecation(\\n  deprecation(\\n  logger.deprecation(\\n  if not isinstance(done, (bool, np.bool8)):\\n  deprecation(\\npython 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\\nnumpy 1.26.4 | gym 0.25.2 | mujoco 3.4.0 | matplotlib 3.10.8 | cv2 4.11.0 | tensorboardX 2.6.5 | tqdm 4.70.1\\ndevices ['Tesla T4', 'Tesla T4']\\nmlp ok cuda:0 (1000, 21)\\nmlp ok cuda:1 (1000, 21)\\ncheetah-cs285-v0 obs (21,) act (6,) reset (21,) step_len 4\\nobstacles-cs285-v0 obs (4,) act (2,) reset (4,) step_len 4\\nreacher-cs285-v0 obs (20,) act (7,) reset (20,) step_len 4\\nrender cheetah-cs285-v0 MUJOCO_GL egl ndarray (480, 480, 3)\\nrender reacher-cs285-v0 MUJOCO_GL egl list (1, 480, 3)\",\n"}
+,{"stream_name":"stdout","time":2273.355690926,"data":"  \"env_s\": 11.5\n"}
+,{"stream_name":"stdout","time":2273.355696765,"data":" },\n"}
+,{"stream_name":"stdout","time":2273.355700263,"data":" \"jobs\": [\n"}
+,{"stream_name":"stdout","time":2273.355703531,"data":"  {\n"}
+,{"stream_name":"stdout","time":2273.35570715,"data":"   \"name\": \"r10\",\n"}
+,{"stream_name":"stdout","time":2273.355717328,"data":"   \"cmd\": \"/kaggle/working/jobs/r10/code/cs285/scripts/run_hw4.py -cfg config.yaml --sac_config_file experiments/sac/halfcheetah_clipq_rollout10.yaml\",\n"}
+,{"stream_name":"stdout","time":2273.355721455,"data":"   \"slot\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355725221,"data":"   \"threads\": 4,\n"}
+,{"stream_name":"stdout","time":2273.355728678,"data":"   \"cuda_visible_devices\": \"0\",\n"}
+,{"stream_name":"stdout","time":2273.355732733,"data":"   \"device_line\": \"GPU id 0\",\n"}
+,{"stream_name":"stdout","time":2273.355736393,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":2273.355740199,"data":"   \"interrupted\": null,\n"}
+,{"stream_name":"stdout","time":2273.355743633,"data":"   \"wall_s\": 2087.0,\n"}
+,{"stream_name":"stdout","time":2273.355747275,"data":"   \"iters_started\": 10,\n"}
+,{"stream_name":"stdout","time":2273.355750724,"data":"   \"iter_start_times_s\": [\n"}
+,{"stream_name":"stdout","time":2273.355754601,"data":"    7.05,\n"}
+,{"stream_name":"stdout","time":2273.35575829,"data":"    211.2,\n"}
+,{"stream_name":"stdout","time":2273.355761668,"data":"    419.03,\n"}
+,{"stream_name":"stdout","time":2273.355765464,"data":"    625.4,\n"}
+,{"stream_name":"stdout","time":2273.355768676,"data":"    831.78,\n"}
+,{"stream_name":"stdout","time":2273.355772556,"data":"    1038.95,\n"}
+,{"stream_name":"stdout","time":2273.35577614,"data":"    1248.49,\n"}
+,{"stream_name":"stdout","time":2273.355779838,"data":"    1456.37,\n"}
+,{"stream_name":"stdout","time":2273.355783423,"data":"    1665.02,\n"}
+,{"stream_name":"stdout","time":2273.355787346,"data":"    1875.26\n"}
+,{"stream_name":"stdout","time":2273.355790942,"data":"   ],\n"}
+,{"stream_name":"stdout","time":2273.35579488,"data":"   \"peak_rss_mb\": 1473,\n"}
+,{"stream_name":"stdout","time":2273.355798679,"data":"   \"exp_dirs\": [\n"}
+,{"stream_name":"stdout","time":2273.355802411,"data":"    \"jobs/r10/exp/cheetah-cs285-v0_cheetah_mbpo_rollout10_l2_h250_mpcrandom_horizon10_actionseq1000_15-12-2026_16-32-26\"\n"}
+,{"stream_name":"stdout","time":2273.355806581,"data":"   ],\n"}
+,{"stream_name":"stdout","time":2273.355810268,"data":"   \"last_scalars\": {\n"}
+,{"stream_name":"stdout","time":2273.355814,"data":"    \"total_envsteps\": 50100.0,\n"}
+,{"stream_name":"stdout","time":2273.355817778,"data":"    \"dynamics_loss\": 0.0073,\n"}
+,{"stream_name":"stdout","time":2273.355821559,"data":"    \"eval_return\": 940.2481,\n"}
+,{"stream_name":"stdout","time":2273.355851717,"data":"    \"eval_ep_len\": 501.0,\n"}
+,{"stream_name":"stdout","time":2273.355882932,"data":"    \"eval/return_std\": 12.8293,\n"}
+,{"stream_name":"stdout","time":2273.355887053,"data":"    \"eval/return_max\": 965.4781,\n"}
+,{"stream_name":"stdout","time":2273.355890742,"data":"    \"eval/return_min\": 914.2234,\n"}
+,{"stream_name":"stdout","time":2273.355894444,"data":"    \"eval/ep_len_std\": 0.0,\n"}
+,{"stream_name":"stdout","time":2273.35589828,"data":"    \"eval/ep_len_max\": 501.0,\n"}
+,{"stream_name":"stdout","time":2273.355902322,"data":"    \"eval/ep_len_min\": 501.0\n"}
+,{"stream_name":"stdout","time":2273.35590623,"data":"   }\n"}
+,{"stream_name":"stdout","time":2273.35590982,"data":"  }\n"}
+,{"stream_name":"stdout","time":2273.355913372,"data":" ],\n"}
+,{"stream_name":"stdout","time":2273.355917319,"data":" \"sys_mem_used_peak_mb\": 2164,\n"}
+,{"stream_name":"stdout","time":2273.355921084,"data":" \"elapsed_s\": 2272.2,\n"}
+,{"stream_name":"stdout","time":2273.355925529,"data":" \"done\": true\n"}
+,{"stream_name":"stdout","time":2273.355929492,"data":"}\n"}
+,{"stream_name":"stderr","time":2275.961137305,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2275.961170814,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2276.317765501,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2276.317812044,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2277.658682287,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2278.86560826,"data":"[NbConvertApp] Writing 493374 bytes to __results__.html\n"}
+]

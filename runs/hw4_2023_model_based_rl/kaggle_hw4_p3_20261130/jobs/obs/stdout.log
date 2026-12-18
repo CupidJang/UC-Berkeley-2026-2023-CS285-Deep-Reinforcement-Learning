@@ -1,0 +1,129 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+########################
+logging outputs to  /kaggle/working/jobs/obs/code/cs285/scripts/../../data/obstacles-cs285-v0_obstacles_multi_l2_h250_mpcrandom_horizon10_actionseq1000_30-11-2026_09-47-52
+########################
+Using GPU id 0
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/spaces/box.py:128: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/core.py:317: DeprecationWarning: [33mWARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: [33mWARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.[0m
+  deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/envs/registration.py:653: UserWarning: [33mWARN: The environment is being initialised with mode (single_rgb_array) that is not in the possible render_modes ([]).[0m
+  logger.warn(
+
+
+********** Iteration 0 ************
+Collecting data...
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:190: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed `return_info` to return information from the environment resetting.[0m
+  logger.warn(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:195: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed `options` to allow the environment initialisation to be passed additional information.[0m
+  logger.warn(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:141: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting numpy array dtype to be float32, actual type: float64[0m
+  logger.warn(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:165: UserWarning: [33mWARN: The obs returned by the `reset()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:227: DeprecationWarning: [33mWARN: Core environment is written in old step API which returns one bool instead of two. It is recommended to rewrite the environment with new step API. [0m
+  logger.deprecation(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:233: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(done, (bool, np.bool8)):
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:234: UserWarning: [33mWARN: Expects `done` signal to be a boolean, actual type: <class 'numpy.float64'>[0m
+  logger.warn(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:141: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting numpy array dtype to be float32, actual type: float64[0m
+  logger.warn(
+/tmp/hw4/.venv/lib/python3.10/site-packages/gym/utils/passive_env_checker.py:165: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 64.16it/s]
+Evaluating 20 rollouts...
+Average eval return: -47.7505199764148
+
+
+********** Iteration 1 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 138.57it/s]
+Evaluating 20 rollouts...
+Average eval return: -34.52629921580974
+
+
+********** Iteration 2 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 130.62it/s]
+Evaluating 20 rollouts...
+Average eval return: -41.3504659642543
+
+
+********** Iteration 3 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 92.46it/s]
+Evaluating 20 rollouts...
+Average eval return: -26.654932022094727
+
+
+********** Iteration 4 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 117.79it/s]
+Evaluating 20 rollouts...
+Average eval return: -28.619548797607422
+
+
+********** Iteration 5 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 123.21it/s]
+Evaluating 20 rollouts...
+Average eval return: -32.32072802838892
+
+
+********** Iteration 6 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 90.54it/s]
+Evaluating 20 rollouts...
+Average eval return: -33.371795654296875
+
+
+********** Iteration 7 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 98.44it/s]
+Evaluating 20 rollouts...
+Average eval return: -31.365741729736328
+
+
+********** Iteration 8 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 92.46it/s]
+Evaluating 20 rollouts...
+Average eval return: -31.29361343383789
+
+
+********** Iteration 9 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 94.80it/s]
+Evaluating 20 rollouts...
+Average eval return: -54.21340097922283
+
+
+********** Iteration 10 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 93.24it/s]
+Evaluating 20 rollouts...
+Average eval return: -23.078495025634766
+
+
+********** Iteration 11 ************
+Collecting data...
+Training agent...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 91.87it/s]
+Evaluating 20 rollouts...
+Average eval return: -52.01264377889514

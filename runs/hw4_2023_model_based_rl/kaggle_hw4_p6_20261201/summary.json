@@ -1,0 +1,169 @@
+{
+ "spec": {
+  "slug": "cs285-hw4-p6",
+  "device": "gpu",
+  "hours": 8.0,
+  "deadline_s": 28362,
+  "torch": "2.9.1",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-12-01 17:11"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1067       26572           1        4915       31031",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 5.8
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 69.2
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 96.7
+  },
+  "total_s": 171.9
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\npython 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\nnumpy 1.26.4 | gym 0.25.2 | mujoco 3.4.0 | matplotlib 3.10.8 | cv2 4.11.0 | tensorboardX 2.6.5 | tqdm 4.70.1\ndevices ['Tesla T4', 'Tesla T4']\nmlp ok cuda:0 (1000, 21)\nmlp ok cuda:1 (1000, 21)\ncheetah-cs285-v0 obs (21,) act (6,) reset (21,) step_len 4\nobstacles-cs285-v0 obs (4,) act (2,) reset (4,) step_len 4\nreacher-cs285-v0 obs (20,) act (7,) reset (20,) step_len 4\nrender cheetah-cs285-v0 MUJOCO_GL egl ndarray (480, 480, 3)\nrender reacher-cs285-v0 MUJOCO_GL egl list (1, 480, 3)",
+  "env_s": 11.2
+ },
+ "jobs": [
+  {
+   "name": "r0",
+   "cmd": "/kaggle/working/jobs/r0/code/cs285/scripts/run_hw4.py -cfg config.yaml --sac_config_file experiments/sac/halfcheetah_clipq.yaml",
+   "slot": 0,
+   "threads": 1,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 1339.2,
+   "iters_started": 10,
+   "iter_start_times_s": [
+    8.06,
+    137.77,
+    271.05,
+    404.81,
+    539.12,
+    671.85,
+    808.61,
+    944.06,
+    1074.49,
+    1204.42
+   ],
+   "peak_rss_mb": 1376,
+   "exp_dirs": [
+    "jobs/r0/exp/cheetah-cs285-v0_cheetah_mbpo_l2_h250_mpcrandom_horizon10_actionseq1000_01-12-2026_08-14-20"
+   ],
+   "last_scalars": {
+    "total_envsteps": 50100.0,
+    "dynamics_loss": 0.0067,
+    "eval_return": 644.5413,
+    "eval_ep_len": 501.0,
+    "eval/return_std": 43.0049,
+    "eval/return_max": 715.4366,
+    "eval/return_min": 591.3932,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 501.0,
+    "eval/ep_len_min": 501.0
+   }
+  },
+  {
+   "name": "r1",
+   "cmd": "/kaggle/working/jobs/r1/code/cs285/scripts/run_hw4.py -cfg config.yaml --sac_config_file experiments/sac/halfcheetah_clipq_rollout1.yaml",
+   "slot": 2,
+   "threads": 1,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 1519.5,
+   "iters_started": 10,
+   "iter_start_times_s": [
+    8.05,
+    164.77,
+    329.01,
+    495.63,
+    659.68,
+    823.24,
+    985.57,
+    1151.98,
+    1312.44,
+    1420.42
+   ],
+   "peak_rss_mb": 1386,
+   "exp_dirs": [
+    "jobs/r1/exp/cheetah-cs285-v0_cheetah_mbpo_rollout1_l2_h250_mpcrandom_horizon10_actionseq1000_01-12-2026_08-14-21"
+   ],
+   "last_scalars": {
+    "total_envsteps": 50100.0,
+    "dynamics_loss": 0.0095,
+    "eval_return": 623.1735,
+    "eval_ep_len": 501.0,
+    "eval/return_std": 14.5035,
+    "eval/return_max": 643.9025,
+    "eval/return_min": 591.4402,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 501.0,
+    "eval/ep_len_min": 501.0
+   }
+  },
+  {
+   "name": "r10",
+   "cmd": "/kaggle/working/jobs/r10/code/cs285/scripts/run_hw4.py -cfg config.yaml --sac_config_file experiments/sac/halfcheetah_clipq_rollout10.yaml",
+   "slot": 1,
+   "threads": 1,
+   "cuda_visible_devices": "1",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 2352.1,
+   "iters_started": 10,
+   "iter_start_times_s": [
+    8.29,
+    288.37,
+    574.61,
+    854.64,
+    1134.49,
+    1392.95,
+    1590.06,
+    1778.51,
+    1967.42,
+    2158.17
+   ],
+   "peak_rss_mb": 1474,
+   "exp_dirs": [
+    "jobs/r10/exp/cheetah-cs285-v0_cheetah_mbpo_rollout10_l2_h250_mpcrandom_horizon10_actionseq1000_01-12-2026_08-14-19"
+   ],
+   "last_scalars": {
+    "total_envsteps": 50100.0,
+    "dynamics_loss": 0.007,
+    "eval_return": 864.0982,
+    "eval_ep_len": 501.0,
+    "eval/return_std": 21.6881,
+    "eval/return_max": 920.9324,
+    "eval/return_min": 836.1064,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 501.0,
+    "eval/ep_len_min": 501.0
+   }
+  }
+ ],
+ "sys_mem_used_peak_mb": 3943,
+ "elapsed_s": 2537.3,
+ "done": true
+}

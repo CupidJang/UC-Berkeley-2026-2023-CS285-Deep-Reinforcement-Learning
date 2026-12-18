@@ -1,0 +1,119 @@
+{
+ "spec": {
+  "slug": "cs285-hw4-p5",
+  "device": "gpu",
+  "hours": 4.0,
+  "deadline_s": 14106,
+  "torch": "2.9.1",
+  "tqdm_interval": 30.0,
+  "built_at_kst": "2026-11-30 20:40"
+ },
+ "machine": {
+  "gpus": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "nproc": 4,
+  "mem": "total        used        free      shared  buff/cache   available\nMem:           32098        1104       26538           1        4912       30993",
+  "python_default": "Python 3.13.16"
+ },
+ "install": {
+  "uv": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "swig": {
+   "rc": 0,
+   "s": 4.7
+  },
+  "libgl": {
+   "rc": 0,
+   "s": 0.0
+  },
+  "uv_sync": {
+   "rc": 0,
+   "s": 70.7
+  },
+  "torch_cuda": {
+   "rc": 0,
+   "s": 90.1
+  },
+  "total_s": 165.7
+ },
+ "checks": {
+  "env": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n  deprecation(\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\n  deprecation(\n  logger.deprecation(\n  if not isinstance(done, (bool, np.bool8)):\n  deprecation(\npython 3.10.22 | torch 2.9.1+cu128 cuda 12.8 True\nnumpy 1.26.4 | gym 0.25.2 | mujoco 3.4.0 | matplotlib 3.10.8 | cv2 4.11.0 | tensorboardX 2.6.5 | tqdm 4.70.1\ndevices ['Tesla T4', 'Tesla T4']\nmlp ok cuda:0 (1000, 21)\nmlp ok cuda:1 (1000, 21)\ncheetah-cs285-v0 obs (21,) act (6,) reset (21,) step_len 4\nobstacles-cs285-v0 obs (4,) act (2,) reset (4,) step_len 4\nreacher-cs285-v0 obs (20,) act (7,) reset (20,) step_len 4\nrender cheetah-cs285-v0 MUJOCO_GL egl ndarray (480, 480, 3)\nrender reacher-cs285-v0 MUJOCO_GL egl list (1, 480, 3)",
+  "env_s": 11.0
+ },
+ "jobs": [
+  {
+   "name": "cem2",
+   "cmd": "/kaggle/working/jobs/cem2/code/cs285/scripts/run_hw4.py -cfg config.yaml",
+   "slot": 1,
+   "threads": 2,
+   "cuda_visible_devices": "1",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 3407.5,
+   "iters_started": 5,
+   "iter_start_times_s": [
+    7.06,
+    384.06,
+    1120.78,
+    1849.8,
+    2642.77
+   ],
+   "peak_rss_mb": 1168,
+   "exp_dirs": [
+    "jobs/cem2/exp/cheetah-cs285-v0_cheetah_cem_iters2_l2_h250_mpccem_horizon15_actionseq1000_cem_iters2_30-11-2026_14-49-42"
+   ],
+   "last_scalars": {
+    "total_envsteps": 25050.0,
+    "dynamics_loss": 0.0044,
+    "eval_return": 577.3742,
+    "eval_ep_len": 501.0,
+    "eval/return_std": 26.7479,
+    "eval/return_max": 605.9495,
+    "eval/return_min": 521.3888,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 501.0,
+    "eval/ep_len_min": 501.0
+   }
+  },
+  {
+   "name": "cem4",
+   "cmd": "/kaggle/working/jobs/cem4/code/cs285/scripts/run_hw4.py -cfg config.yaml",
+   "slot": 0,
+   "threads": 2,
+   "cuda_visible_devices": "0",
+   "device_line": "GPU id 0",
+   "rc": 0,
+   "interrupted": null,
+   "wall_s": 6640.5,
+   "iters_started": 5,
+   "iter_start_times_s": [
+    7.08,
+    732.52,
+    2177.85,
+    3671.88,
+    5141.22
+   ],
+   "peak_rss_mb": 1169,
+   "exp_dirs": [
+    "jobs/cem4/exp/cheetah-cs285-v0_cheetah_cem_l2_h250_mpccem_horizon15_actionseq1000_cem_iters4_30-11-2026_14-49-42"
+   ],
+   "last_scalars": {
+    "total_envsteps": 25050.0,
+    "dynamics_loss": 0.0074,
+    "eval_return": 902.3974,
+    "eval_ep_len": 501.0,
+    "eval/return_std": 41.8167,
+    "eval/return_max": 956.4273,
+    "eval/return_min": 827.3416,
+    "eval/ep_len_std": 0.0,
+    "eval/ep_len_max": 501.0,
+    "eval/ep_len_min": 501.0
+   }
+  }
+ ],
+ "sys_mem_used_peak_mb": 2646,
+ "elapsed_s": 6819.2,
+ "done": true
+}
