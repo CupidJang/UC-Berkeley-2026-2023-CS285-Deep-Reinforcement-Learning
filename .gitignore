@@ -1,0 +1,77 @@
+# Course materials (subtitles, slides, homework PDFs) are for personal study only
+lectures/
+homework/**/*.pdf
+tools/download_course_materials.sh
+tools/pdf2txt.py
+tools/vtt2txt.py
+
+# Private notes and working documents
+PRIVATE.md
+CLAUDE.md
+PLAN.md
+notes/
+notes/private/
+notes/**/teacher_guide*.md
+notes/**/review_log.md
+runs/LEDGER.md
+
+# Environments, caches, credentials
+.venv/
+**/.venv/
+.vscode/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+*.env
+.env*
+**/credentials*
+
+# Large or raw experiment outputs
+wandb/
+*.zip
+*.zarr/
+*.pt
+*.pth
+*.ckpt
+runs/**/checkpoints/
+runs/**/events.out.tfevents.*
+runs/**/*.mp4
+runs/**/log.pkl
+runs/**/gpu_usage.csv
+runs/**/mem_usage.csv
+runs/**/install.log
+tools/kaggle_*/build/
+
+# Output links inside homework folders (files live in runs/<homework>/local/)
+homework/hw1_2023_imitation_learning_bc_dagger/data
+homework/hw1_2026_imitation_learning_flow_matching/data/
+homework/hw1_2026_imitation_learning_flow_matching/exp
+homework/hw2_2026_policy_gradients/exp
+homework/hw3_2026_dqn_sac/exp
+homework/hw4_2023_model_based_rl/data
+homework/hw5_2023_exploration_offline_rl/data
+homework/hw5_2026_offline_rl/exp
+
+# Final weights behind the README results and videos
+!runs/hw1_2023_imitation_learning_bc_dagger/local/q2_dagger_Ant_video_Ant-v4_18-12-2026_23-00-00/policy_itr_9.pt
+!runs/hw1_2023_imitation_learning_bc_dagger/local/q2_dagger_HalfCheetah_video_HalfCheetah-v4_18-12-2026_23-00-56/policy_itr_9.pt
+!runs/hw1_2023_imitation_learning_bc_dagger/local/q2_dagger_Hopper_video_Hopper-v4_16-12-2026_01-15-47/policy_itr_0.pt
+!runs/hw1_2023_imitation_learning_bc_dagger/local/q2_dagger_Hopper_video_Hopper-v4_16-12-2026_01-15-47/policy_itr_9.pt
+!runs/hw1_2023_imitation_learning_bc_dagger/local/q2_dagger_Walker2d_video_Walker2d-v4_18-12-2026_23-01-34/policy_itr_9.pt
+!runs/hw1_2026_imitation_learning_flow_matching/local/seed_42_20261102_180044/checkpoint_step_70000.pkl
+!runs/hw1_2026_imitation_learning_flow_matching/local/seed_42_20261103_215714/checkpoint_step_75600.pkl
+!runs/hw2_2026_policy_gradients/local/CartPole-v0_cartpole_rtg_na_sd1_20261109_212646/agent.pt
+!runs/hw2_2026_policy_gradients/local/HalfCheetah-v4_cheetah_baseline_sd1_20261111_171116/agent.pt
+!runs/hw2_2026_policy_gradients/local/InvertedPendulum-v4_pendulum_b1000_rtg_na_g0.95_sd3_20261111_235219/agent.pt
+!runs/hw2_2026_policy_gradients/local/LunarLander-v2_lunar_lander_lambda0.98_sd1_20261111_223717/agent.pt
+!runs/hw3_2026_dqn_sac/kaggle_hw3_hc_autotune_20261122/jobs/hc_at_sd1/exp/HalfCheetah-v4_sac_autotune_sd1_20261122_081637/agent.pt
+!runs/hw3_2026_dqn_sac/kaggle_hw3_hopper_q_20261122/jobs/hop_clip/exp/Hopper-v4_sac_clipq_sd1_20261122_065608/agent.pt
+!runs/hw3_2026_dqn_sac/kaggle_hw3_ll_dq_sd1_20261118/jobs/ll_dq_sd1/exp/LunarLander-v2_dqn_sd1_20261118_065955/agent.pt
+!runs/hw3_2026_dqn_sac/kaggle_hw3_pacman_sd1_20261118/jobs/pacman_sd1/exp/MsPacman_dqn_sd1_20261118_070105/agent.pt
+!runs/hw3_2026_dqn_sac/local/CartPole-v1_dqn_sd1_20261116_233020/agent.pt
+!runs/hw4_2023_model_based_rl/kaggle_hw4_p3reacher_20261219/jobs/rea/exp/reacher-cs285-v0_reacher_multi_l2_h250_mpcrandom_horizon10_actionseq1000_18-12-2026_15-11-52/actor_agent.pt
+!runs/hw4_2023_model_based_rl/kaggle_hw4_p6video_20261216/jobs/r10/exp/cheetah-cs285-v0_cheetah_mbpo_rollout10_l2_h250_mpcrandom_horizon10_actionseq1000_15-12-2026_16-32-26/actor_agent.pt
+!runs/hw4_2023_model_based_rl/local/obstacles-cs285-v0_obstacles_multi_l2_h250_mpcrandom_horizon10_actionseq1000_18-12-2026_22-40-28/actor_agent.pt
+!runs/hw5_2026_offline_rl/local/q3/antsoccer-arena/agent.pt
+!runs/hw5_2026_offline_rl/local/q3/cube-single/agent.pt

@@ -1,0 +1,53 @@
+# One environment for every homework in this repo. Install: bash tools/setup_env.sh  (GPU: --gpu)
+# Versions follow the course's uv.lock files; only cross-homework conflicts are resolved.
+# Homework code is not installed (folders reuse package names like cs285/, infrastructure/); tools/run.sh puts it on PYTHONPATH.
+[project]
+name = "cs285-unified"
+version = "0.1.0"
+requires-python = "==3.10.*"          # gym 0.25.2 Atari (ale-py 0.7.5) has wheels only up to Python 3.10
+dependencies = [
+    "torch==2.9.1",                   # 2026 locks: 2.9.1 (HW1/2/5), 2.10.0 (HW3); 2023: 1.12/1.13
+    "numpy==1.26.4",                  # gym 0.25.2, ale-py 0.7.5 need numpy 1.x (HW2/HW3 lock)
+    # 2026 HW1
+    "datasets==4.4.1", "gym-pusht==0.1.6", "imageio>=2.37.2", "imageio-ffmpeg>=0.6.0", "pymunk<7",
+    "tyro>=1.0.3", "zarr>=2.18,<3", "setuptools>=80.9.0", "ruff",   # zarr 3 needs Python >= 3.11
+    # 2026 HW2/HW3 and 2023 HW1/4/5: gym 0.25.2 without extras that pin mujoco==2.2.0 / pygame==2.1.0
+    "gym==0.25.2", "box2d-py==2.3.5", "ale-py~=0.7.5", "autorom[accept-rom-license]~=0.4.2",
+    "matplotlib==3.10.8", "ml-collections>=1.1.0", "tqdm>=4.67.1", "pyyaml>=6.0", "gradescope-utils>=0.5.0",
+    "opencv-python==4.11.0.86",       # HW5 lock had 4.12.0.88, which requires numpy 2
+    "wandb[media]==0.23.1", "modal>=1.3.0.post1",
+    # 2026 HW5
+    "ogbench==1.2.0", "dm-control==1.0.34", "mujoco==3.4.0",
+    # 2023 HW1/HW4/HW5
+    "tensorboard", "tensorboardX", "moviepy==1.0.3", "networkx", "ipdb", "pyvirtualdisplay",
+    # repo tools (tools/pdf2txt.py)
+    "pypdf",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+# VS Code (Pylance) / pyright: resolve each homework's own code the way tools/run.sh does (folders reuse package names).
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.10"
+exclude = ["lectures", "**/.venv", "**/__pycache__"]
+executionEnvironments = [
+  { root = "homework/hw1_2026_imitation_learning_flow_matching", extraPaths = ["homework/hw1_2026_imitation_learning_flow_matching/src"] },
+  { root = "homework/hw2_2026_policy_gradients", extraPaths = ["homework/hw2_2026_policy_gradients/src"] },
+  { root = "homework/hw3_2026_dqn_sac", extraPaths = ["homework/hw3_2026_dqn_sac/src"] },
+  { root = "homework/hw5_2026_offline_rl", extraPaths = ["homework/hw5_2026_offline_rl/src"] },
+  { root = "homework/hw1_2023_imitation_learning_bc_dagger", extraPaths = ["homework/hw1_2023_imitation_learning_bc_dagger"] },
+  { root = "homework/hw4_2023_model_based_rl/cs285/agents/hw3_2026_sac", extraPaths = ["homework/hw3_2026_dqn_sac/src"] },
+  { root = "homework/hw4_2023_model_based_rl", extraPaths = ["homework/hw4_2023_model_based_rl"] },
+  { root = "homework/hw5_2023_exploration_offline_rl", extraPaths = ["homework/hw5_2023_exploration_offline_rl"] },
+]
