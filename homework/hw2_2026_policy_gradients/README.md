@@ -1,32 +1,32 @@
 # HW2 (Spring 2026): Policy Gradients
 
-[English](README.en.md) | **한국어**
+**English** | [한국어](README.ko.md)
 
-REINFORCE에 reward-to-go, advantage normalization, 신경망 baseline, GAE를 차례로 붙여 CartPole·HalfCheetah·LunarLander·InvertedPendulum에서 비교했다. 핵심 `TODO`는 직접 구현했고, 실험 스크립트·그림·이 문서는 Claude와 함께 만들었다. 모든 실행은 노트북 CPU(공용 `.venv`, `tools/run.sh`)에서 했다.
+Added reward-to-go, advantage normalization, a neural-network baseline, and GAE to REINFORCE one at a time and compared them on CartPole, HalfCheetah, LunarLander, and InvertedPendulum. I implemented the core `TODO`s myself; the experiment scripts, figures, and this document were made with Claude. All runs were on a laptop CPU (shared `.venv`, `tools/run.sh`).
 
-진행: Exp 1–4 완료
+Status: Exp 1–4 done
 
-## 영상
+## Videos
 
-환경마다 대표 run의 마지막 가중치(`runs/hw2_2026_policy_gradients/local/<run>/agent.pt`)로 episode 하나를 그렸다. 행동은 학습 중 평가처럼 정책 분포에서 뽑았고, 시연용이라 seed 0–4 중 return이 가장 큰 episode를 골랐다(괄호는 5개의 범위). 성능 수치는 각 Exp의 평가를 기준으로 한다.
+For each environment, one episode was rendered with the final weights of a representative run (`runs/hw2_2026_policy_gradients/local/<run>/agent.pt`). Actions were sampled from the policy distribution, as in evaluation during training. Since the videos are for demonstration, the episode with the highest return among seeds 0–4 was chosen (parentheses give the range over the 5). Performance numbers are based on the evaluation in each Exp.
 
 | CartPole (reward-to-go + advantage normalization) | LunarLander (GAE λ = 0.98) |
 |---|---|
 | <img src="figures/videos/cartpole.gif" width="400"> | <img src="figures/videos/lunarlander.gif" width="400"> |
-| return 200(최대, 5개 모두 200) | return 248(5개 −30 ~ 248) |
-| HalfCheetah (신경망 baseline) | InvertedPendulum (seed 3) |
+| return 200 (max; all 5 are 200) | return 248 (5 episodes: −30 to 248) |
+| HalfCheetah (neural-network baseline) | InvertedPendulum (seed 3) |
 | <img src="figures/videos/halfcheetah.gif" width="400"> | <img src="figures/videos/invertedpendulum.gif" width="300"> |
-| return 525(5개 262 ~ 525). 1000 step 중 앞 8초 | return 1000(최대, 5개 825 ~ 1000). 앞 6초 |
+| return 525 (5 episodes: 262 to 525). First 8 s of 1000 steps | return 1000 (max; 5 episodes: 825 to 1000). First 6 s |
 
-- 다시 만들기: `MUJOCO_GL=egl bash tools/run.sh hw2_2026_policy_gradients scripts/make_videos.py`
+- To regenerate: `MUJOCO_GL=egl bash tools/run.sh hw2_2026_policy_gradients scripts/make_videos.py`
 
 ## Exp 1. CartPole: return estimator, normalization, batch size
 
 ![Exp 1 learning curves](figures/exp1_cartpole.png)
 
-x축은 env step(`Train_EnvstepsSoFar`), y축은 Eval 평균 return이다. 점선은 normalization 없음, 실선은 `-na`. seed 1 하나로 돌렸다.
+x-axis: env steps (`Train_EnvstepsSoFar`); y-axis: mean Eval return. Dashed lines are without normalization, solid lines are `-na`. Ran with a single seed, 1.
 
-| run | Eval이 처음 200에 닿은 env step | 마지막 10 iteration Eval 평균 |
+| run | Env step when Eval first reached 200 | Mean Eval over final 10 iterations |
 |---|---|---|
 | `cartpole` | 60,390 | 167.0 |
 | `cartpole_rtg` | 28,488 | 188.6 |
@@ -37,17 +37,17 @@ x축은 env step(`Train_EnvstepsSoFar`), y축은 Eval 평균 return이다. 점�
 | `cartpole_lb_na` | 68,869 | 200.0 |
 | `cartpole_lb_rtg_na` | 52,424 | 196.5 |
 
-8개 모두 최대 return 200에 닿았다. 표 원본: [`results/exp1_summary.md`](results/exp1_summary.md)
+All 8 reached the maximum return of 200. Source table: [`results/exp1_summary.md`](results/exp1_summary.md)
 
-**Normalization 없이 어느 estimator가 나았나?** reward-to-go. 처음 200까지 작은 batch에서 60k → 28k step, 큰 batch에서 77k → 53k step이었고, 마지막 10 iteration 평균도 두 batch size 모두 reward-to-go가 높다.
+**Without normalization, which estimator was better?** Reward-to-go. Steps to first reach 200 went from 60k → 28k with the small batch and 77k → 53k with the large batch, and the mean over the final 10 iterations is also higher with reward-to-go for both batch sizes.
 
-**왜 하나를 일반적으로 선호하나?** reward-to-go는 지금 행동이 바꿀 수 없는 과거 reward 항을 뺀다. 그 항의 기대값은 0이라 gradient의 기대값은 그대로이고 variance만 줄어든다. 이 실험은 `--discount`가 기본값 1.0이라 두 estimator의 기대값이 정확히 같다. 반례도 있었다. normalization을 켜면 trajectory return 쪽이 더 안정적이었다(작은 batch의 `rtg_na`는 200에 닿은 뒤 50k step 근처에서 90까지 떨어졌다가 회복). seed가 1개라 우연인지는 가리지 못했다.
+**Why is one generally preferred?** Reward-to-go drops the past reward terms that the current action cannot change. Their expected value is 0, so the expected gradient stays the same and only the variance decreases. In this experiment `--discount` is the default 1.0, so the two estimators have exactly the same expectation. There was also a counterexample: with normalization on, trajectory return was more stable (with the small batch, `rtg_na` reached 200, then dropped to 90 around 50k steps before recovering). With 1 seed, it could not be determined whether this was chance.
 
-**Normalization이 도움이 되었나?** 그렇다. trajectory return에서 크고(작은 batch 60k → 23k, 큰 batch 77k → 69k), reward-to-go에서는 작다(28k → 25k, 53k → 52k). CartPole은 reward가 매 step +1이라 trajectory return은 궤적의 모든 행동에 같은 큰 양수를 곱한다. 짧게 끝난 나쁜 궤적의 행동도 확률이 올라가고, 좋고 나쁨은 크기 차이로만 드러난다. batch 평균을 빼면 평균보다 짧은 궤적의 행동은 확률이 내려간다. reward-to-go는 실패 직전 행동의 가중치가 이미 작아서 normalization으로 더 얻을 것이 적다.
+**Did normalization help?** Yes. The effect is large with trajectory return (small batch 60k → 23k, large batch 77k → 69k) and small with reward-to-go (28k → 25k, 53k → 52k). In CartPole the reward is +1 every step, so trajectory return multiplies every action in a trajectory by the same large positive number. Actions in bad trajectories that ended early also get their probability raised, and good versus bad shows up only as a difference in magnitude. Subtracting the batch mean lowers the probability of actions in trajectories shorter than average. With reward-to-go, actions just before failure already have small weights, so there is less to gain from normalization.
 
-**Batch size가 영향을 주었나?** 그렇다. 큰 batch(`-b 4000`)는 gradient 추정의 variance가 작아 곡선이 덜 흔들리고 크게 무너지지 않았다. 대신 같은 env step에서 update 횟수가 4분의 1이라 처음 200에 닿은 step은 오히려 늦었다(작은 batch 23–60k, 큰 batch 52–77k). 안정성과 sample efficiency를 맞바꾼다.
+**Did batch size matter?** Yes. The large batch (`-b 4000`) has lower variance in the gradient estimate, so its curves fluctuated less and did not collapse badly. On the other hand, it makes 1/4 as many updates for the same env steps, so it reached 200 later (small batch 23–60k, large batch 52–77k). It trades sample efficiency for stability.
 
-명령(과제 PDF p.5 그대로, `scripts/run_exp1.sh`):
+Commands (as given in the homework PDF p.5, `scripts/run_exp1.sh`):
 
 ```bash
 python src/scripts/run.py --env_name CartPole-v0 -n 100 -b 1000 --exp_name cartpole
@@ -60,28 +60,28 @@ python src/scripts/run.py --env_name CartPole-v0 -n 100 -b 4000 -na --exp_name c
 python src/scripts/run.py --env_name CartPole-v0 -n 100 -b 4000 -rtg -na --exp_name cartpole_lb_rtg_na
 ```
 
-나머지 인자는 기본값이다(`--discount 1.0`, `-lr 5e-3`, `-l 2`, `-s 64`, `-eb 400`, `--seed 1`).
+Other arguments are defaults (`--discount 1.0`, `-lr 5e-3`, `-l 2`, `-s 64`, `-eb 400`, `--seed 1`).
 
-## Exp 2. HalfCheetah: 신경망 baseline
+## Exp 2. HalfCheetah: neural-network baseline
 
 ![Exp 2 baseline loss and eval return](figures/exp2_cheetah.png)
 
-공통 인자는 `-n 100 -b 5000 -eb 3000 -rtg --discount 0.95 -lr 0.01`, seed 1이다. 왼쪽은 critic의 MSE(iteration마다 마지막 `-bgs` gradient step의 값), 오른쪽은 Eval 평균 return이다.
+Shared arguments: `-n 100 -b 5000 -eb 3000 -rtg --discount 0.95 -lr 0.01`, seed 1. Left: critic MSE (value at the last of the `-bgs` gradient steps in each iteration). Right: mean Eval return.
 
-| run | 마지막 Eval return | 마지막 10 iteration Eval 평균 | baseline loss 처음 → 마지막 |
+| run | Final Eval return | Mean Eval over final 10 iterations | baseline loss first → final |
 |---|---|---|---|
-| baseline (`-blr 0.01 -bgs 5`, 과제 명령) | **453.6** | 425.6 | 200.2 → 17.6 |
-| baseline 없음 (과제 명령) | -159.0 | -179.3 | - |
+| baseline (`-blr 0.01 -bgs 5`, homework command) | **453.6** | 425.6 | 200.2 → 17.6 |
+| no baseline (homework command) | -159.0 | -179.3 | - |
 | baseline, `-bgs 1` | 5.7 | 51.2 | 230.6 → 62.5 |
 | baseline, `-blr 0.001` | 163.3 | 186.2 | 191.6 → 15.6 |
 
-baseline run은 seed 1에서 과제 기준(학습 끝 평균 return 300 이상)을 넘었다. 표 원본: [`results/exp2_summary.md`](results/exp2_summary.md)
+The baseline run passed the homework criterion (mean return of at least 300 at the end of training) with seed 1. Source table: [`results/exp2_summary.md`](results/exp2_summary.md)
 
-**`-bgs`나 `-blr`를 줄이면 (a) baseline 학습 곡선은?** 기본값에서는 loss가 처음 2만 step 안에 200에서 수십으로 떨어진다. 줄이면 처음 10만 step 동안 loss가 높게 머물고 크게 요동친다(0–100k 평균: 기본 42, `-bgs 1` 173, `-blr 0.001` 264, 최고 약 490). `-blr 0.001`은 결국 기본값 수준(16)까지 내려오지만, `-bgs 1`은 끝까지 더 높고 흔들린다(63).
+**With lower `-bgs` or `-blr`, (a) what happens to the baseline learning curve?** With the defaults, the loss falls from 200 to the tens within the first 20k steps. With lower values, the loss stays high and fluctuates strongly for the first 100k steps (mean over 0–100k: default 42, `-bgs 1` 173, `-blr 0.001` 264, peak about 490). `-blr 0.001` eventually comes down to the default level (16), but `-bgs 1` stays higher and noisier to the end (63).
 
-**(b) 정책 성능은?** 학습이 느려진다. 마지막 return이 기본 454, `-blr 0.001` 163, `-bgs 1` 6이다. critic이 덜 맞은 처음 10만 step 동안 두 run의 return은 baseline 없는 run과 거의 같고(0–100k 평균: 없음 -824, `-bgs 1` -809, `-blr 0.001` -892, 기본 -674), critic이 따라잡은 뒤에야 위로 벌어진다. state에만 의존하는 baseline은 틀려도 gradient를 bias시키지 않으므로, critic이 부정확하면 학습이 틀린 방향으로 가지 않고 variance 감소만 덜 얻어 느려진다. critic은 MC reward-to-go에 회귀하므로 `-blr`·`-bgs`가 variance 감소의 크기를 정한다.
+**(b) What happens to policy performance?** Learning slows down. Final return: default 454, `-blr 0.001` 163, `-bgs 1` 6. During the first 100k steps, while the critic fits poorly, the returns of these two runs are almost the same as the run without a baseline (mean over 0–100k: none -824, `-bgs 1` -809, `-blr 0.001` -892, default -674); they pull ahead only after the critic catches up. A baseline that depends only on the state does not bias the gradient even when it is wrong, so an inaccurate critic does not push learning in the wrong direction; it only gives less variance reduction, and learning slows. The critic regresses onto MC reward-to-go, so `-blr` and `-bgs` set how much variance is reduced.
 
-명령(`scripts/run_exp2.sh`):
+Commands (`scripts/run_exp2.sh`):
 
 ```bash
 python src/scripts/run.py --env_name HalfCheetah-v4 -n 100 -b 5000 -eb 3000 -rtg --discount 0.95 -lr 0.01 --exp_name cheetah
@@ -94,9 +94,9 @@ python src/scripts/run.py --env_name HalfCheetah-v4 -n 100 -b 5000 -eb 3000 -rtg
 
 ![Exp 3 learning curves](figures/exp3_lunar_lander.png)
 
-공통 인자는 과제 명령 그대로(`--ep_len 1000 --discount 0.99 -n 200 -b 2000 -eb 2000 -l 3 -s 128 -lr 0.001 -rtg --use_baseline`), seed 1이다. 굵은 선은 10 iteration moving average, 옅은 선은 iteration마다의 Eval 평균 return이다. 표는 moving average 전 값이다.
+Shared arguments are the homework command as given (`--ep_len 1000 --discount 0.99 -n 200 -b 2000 -eb 2000 -l 3 -s 128 -lr 0.001 -rtg --use_baseline`), seed 1. Thick lines are a 10-iteration moving average; faint lines are the mean Eval return of each iteration. The table uses values before the moving average.
 
-| λ | Eval 최대 | 처음 150을 넘은 env step | 150을 넘은 iteration 수(200 중) | 마지막 10 iteration Eval 평균 | 마지막 10 iteration episode 길이 |
+| λ | Max Eval | Env step when first above 150 | Iterations above 150 (of 200) | Mean Eval over final 10 iterations | Episode length over final 10 iterations |
 |---|---|---|---|---|---|
 | 0 | 132.1 | - | 0 | -61.6 | 321 |
 | 0.95 | 128.8 | - | 0 | -52.4 | 1000 |
@@ -104,71 +104,71 @@ python src/scripts/run.py --env_name HalfCheetah-v4 -n 100 -b 5000 -eb 3000 -rtg
 | 0.99 | 179.4 | 276,558 | 7 | 77.8 | 579 |
 | 1 | 227.5 | 340,960 | 4 | 125.4 | 933 |
 
-가장 좋은 run(λ = 0.98)이 학습 중 150을 넘어 과제 기준을 채웠다. 표 원본: [`results/exp3_summary.md`](results/exp3_summary.md)
+The best run (λ = 0.98) exceeded 150 during training and met the homework criterion. Source table: [`results/exp3_summary.md`](results/exp3_summary.md)
 
-**λ는 성능에 어떤 영향을 주었나?** 양 끝보다 1에 가까운 중간값이 나았다. λ = 0은 한 번도 150에 닿지 못했고 학습 내내 가장 낮았다. λ = 0.98이 150을 넘은 iteration이 가장 많고(17번) 마지막 평균도 가장 높았으며, λ = 1과 0.99도 150을 넘었다. λ = 0.95는 마지막 episode가 시간 제한(1000 step)까지 가서, 착륙도 추락도 하지 않고 떠 있는 쪽으로 간 것으로 보인다(영상으로는 확인하지 않음). seed가 1개라 0.98 · 1 · 0.99 사이의 순서는 우연일 수 있다.
+**How did λ affect performance?** Intermediate values close to 1 did better than either end. λ = 0 never reached 150 and was the lowest throughout training. λ = 0.98 had the most iterations above 150 (17) and the highest final mean, and λ = 1 and 0.99 also exceeded 150. With λ = 0.95 the final episodes ran to the time limit (1000 steps), which suggests the policy moved toward hovering without landing or crashing (not checked on video). With 1 seed, the ordering among 0.98, 1, and 0.99 may be chance.
 
-**λ = 0과 λ = 1은 무엇에 해당하나?** λ = 0이면 과제 PDF 식(21)에서 첫 항만 남아 advantage가 1-step TD error δ_t = r_t + γV(s_{t+1}) − V(s_t)다. variance는 작지만 critic이 틀린 만큼 bias가 생긴다. λ = 1이면 V 항이 telescoping으로 지워져 (reward-to-go) − V(s_t)가 되고, Exp 2의 baseline 설정과 같은 Monte Carlo advantage다. bias는 없지만 variance가 크다. 이 실험에서는 critic이 학습 초반 크게 틀리는(baseline loss가 처음 1만 이상) 동안 그 값을 그대로 믿는 λ = 0이 가장 나빴고, critic을 조금만 섞는 1에 가까운 λ가 bias와 variance 사이에서 가장 나았다.
+**What do λ = 0 and λ = 1 correspond to?** With λ = 0, only the first term of Eq. (21) in the homework PDF remains, and the advantage is the 1-step TD error δ_t = r_t + γV(s_{t+1}) − V(s_t). Variance is low, but bias appears to the extent the critic is wrong. With λ = 1, the V terms cancel by telescoping, leaving (reward-to-go) − V(s_t), the same Monte Carlo advantage as the baseline setup in Exp 2. There is no bias, but variance is high. In this experiment, while the critic was badly wrong early in training (baseline loss initially 10k or more), λ = 0, which trusts those values as they are, was the worst, and λ close to 1, which mixes in only a little of the critic, struck the best balance between bias and variance.
 
-참고: 과제 PDF는 "noisy actions가 있는 LunarLander"라고 적지만, 2026 코드는 `gym.make(args.env_name)`으로 환경을 그대로 만들고(`src/scripts/run.py:27`) `src`에 action noise wrapper가 없다.
+Note: the homework PDF says "LunarLander with noisy actions", but the 2026 code creates the environment as is with `gym.make(args.env_name)` (`src/scripts/run.py:27`), and there is no action noise wrapper in `src`.
 
-명령(과제 PDF p.8, `scripts/run_exp3.sh`. run당 11–20분):
+Commands (homework PDF p.8, `scripts/run_exp3.sh`; 11–20 min per run):
 
 ```bash
 python src/scripts/run.py --env_name LunarLander-v2 --ep_len 1000 --discount 0.99 -n 200 -b 2000 -eb 2000 -l 3 -s 128 -lr 0.001 --use_reward_to_go --use_baseline --gae_lambda <lambda> --exp_name lunar_lander_lambda<lambda>
 # <lambda> ∈ {0, 0.95, 0.98, 0.99, 1}
 ```
 
-## Exp 4. InvertedPendulum: 10만 step 안에 return 1000
+## Exp 4. InvertedPendulum: return 1000 within 100k steps
 
 ![Exp 4 default vs tuned](figures/exp4_pendulum.png)
 
-왼쪽은 전체 구간, 오른쪽은 처음 12만 step 확대다. 기본 설정은 seed 1, 튜닝 설정은 seed 1–5로 돌렸다. 1000에 가장 먼저 닿은 seed 3을 굵게, 나머지 seed를 옅게 그렸다.
+Left: the full run. Right: zoom on the first 120k steps. The default setting ran with seed 1, the tuned setting with seeds 1–5. Seed 3, the first to reach 1000, is drawn thick and the other seeds faint.
 
-| 설정 | seed | Eval이 처음 1000에 닿은 env step | 10만 step 안에서 1000을 찍은 iteration 수 | 10만 step 안 Eval 최대 | 마지막 10 iteration Eval 평균 |
+| Setting | seed | Env step when Eval first reached 1000 | Iterations at 1000 within 100k steps | Max Eval within 100k steps | Mean Eval over final 10 iterations |
 |---|---|---|---|---|---|
-| 기본(`-b 5000`) | 1 | 438,506 | 0 | 69 | 93 |
-| 튜닝 | 1 | 72,510 | 8 | 1000 | 864 |
-| 튜닝 | 2 | - | 0 | 182 | 160 |
-| 튜닝 | **3 (최선)** | **49,924** | 23 | 1000 | 965 |
-| 튜닝 | 4 | 74,104 | 15 | 1000 | 576 |
-| 튜닝 | 5 | 72,260 | 21 | 1000 | 1000 |
+| default (`-b 5000`) | 1 | 438,506 | 0 | 69 | 93 |
+| tuned | 1 | 72,510 | 8 | 1000 | 864 |
+| tuned | 2 | - | 0 | 182 | 160 |
+| tuned | **3 (best)** | **49,924** | 23 | 1000 | 965 |
+| tuned | 4 | 74,104 | 15 | 1000 | 576 |
+| tuned | 5 | 72,260 | 21 | 1000 | 1000 |
 
-튜닝 설정은 seed 5개 중 4개가 10만 step 안에 1000에 닿았고(처음 닿은 step 4만 9천–7만 4천), seed 2는 닿지 못했다(최대 182). 과제는 최선 run 하나만 요구하지만 cherry-picking이 되지 않게 seed 5개를 모두 적었다. 기본 설정은 10만 step까지 최대 69였고, 43만 step에서 한 번 1000에 닿은 뒤 몇 iteration 만에 35까지 무너졌다. 표 원본: [`results/exp4_summary.md`](results/exp4_summary.md)
+With the tuned setting, 4 of 5 seeds reached 1000 within 100k steps (first reached at 49k–74k steps), and seed 2 did not (max 182). The homework asks only for the best run, but all 5 seeds are reported to avoid cherry-picking. The default setting reached at most 69 by 100k steps; it hit 1000 once at 430k steps and then collapsed to 35 within a few iterations. Source table: [`results/exp4_summary.md`](results/exp4_summary.md)
 
-**최선 설정**: `-b 1000 -rtg -na --discount 0.95`, 나머지는 기본값(`-lr 5e-3`, `-l 2`, `-s 64`, baseline·GAE 없음, `-eb 1000`).
+**Best setting**: `-b 1000 -rtg -na --discount 0.95`, others default (`-lr 5e-3`, `-l 2`, `-s 64`, no baseline or GAE, `-eb 1000`).
 
-**어떤 hyperparameter가 중요했나?** 기본값에서 넷을 한꺼번에 바꿨으므로 각각의 기여는 이 실험만으로 가르지 못했다. 고른 이유와 앞 실험의 근거:
-- **`-b 1000`**: on-policy라 update마다 새 batch가 필요하다. 10만 step 안의 update가 약 20번(`-b 5000`)에서 약 90번으로 늘었다. 대신 gradient 하나의 variance가 커서 1000에 닿은 뒤에도 return이 200–600까지 출렁였다. Exp 1에서 본 sample efficiency와 안정성의 trade-off다.
-- **`-rtg -na`**: 버티는 동안 매 step reward +1이라 CartPole과 구조가 같다. Exp 1에서 둘 다 처음 200에 닿는 step을 줄였다. normalization의 평균 빼기는 상수 baseline 역할도 한다.
-- **`--discount 0.95`**: 막대가 넘어지는 원인은 최근 수십 step의 행동이라 약 20 step(1/(1−γ)) horizon이면 충분하다고 봤다. 넘어지기 직전 행동의 reward-to-go가 확 작아져 신호가 그쪽에 모인다. 대신 처음 state에서는 100 step을 버틴 궤적과 1000 step을 버틴 궤적의 discounted return이 둘 다 약 20으로 비슷해진다.
-- **baseline 없음**: Exp 2에서 critic은 처음 2만–10만 step 동안 뒤처졌다. 예산이 10만 step이라 critic이 따라잡기 전에 끝날 수 있다고 봤다.
+**Which hyperparameters mattered?** Four were changed from the defaults at once, so this experiment alone cannot separate their individual contributions. Reasons for each choice and the evidence from earlier experiments:
+- **`-b 1000`**: on-policy learning needs a new batch for every update. The number of updates within 100k steps went from about 20 (`-b 5000`) to about 90. On the other hand, each gradient has higher variance, so even after reaching 1000 the return swung as low as 200–600. This is the sample efficiency vs stability trade-off seen in Exp 1.
+- **`-rtg -na`**: the reward is +1 every step while the pole stays up, the same structure as CartPole. In Exp 1 both reduced the steps needed to first reach 200. The mean subtraction in normalization also acts as a constant baseline.
+- **`--discount 0.95`**: the pole falls because of the actions in the last few tens of steps, so I judged a horizon of about 20 steps (1/(1−γ)) to be enough. The reward-to-go of actions just before a fall drops sharply, which concentrates the signal there. The cost is that from the initial state, a trajectory that lasted 100 steps and one that lasted 1000 steps both have a discounted return of about 20.
+- **No baseline**: in Exp 2 the critic lagged behind for the first 20k–100k steps. With a budget of 100k steps, I expected training could end before the critic caught up.
 
-명령(`scripts/run_exp4.sh`. 기본 설정 run당 약 4분, 튜닝 설정 약 1–2분):
+Commands (`scripts/run_exp4.sh`; about 4 min per run for the default setting, about 1–2 min for the tuned setting):
 
 ```bash
 python src/scripts/run.py --env_name InvertedPendulum-v4 -n 100 -b 5000 -eb 1000 --exp_name pendulum
 python src/scripts/run.py --env_name InvertedPendulum-v4 -n 100 -b 1000 -eb 1000 -rtg -na --discount 0.95 --seed 3 --exp_name pendulum_b1000_rtg_na_g0.95
-# 튜닝 설정은 --seed 1–5로 돌렸고, 최선은 --seed 3
+# the tuned setting was run with --seed 1–5; the best is --seed 3
 ```
 
-## 재현
+## Reproduction
 
-저장소 맨 위에서 실행한다. `tools/run.sh`가 이 과제 코드를 `PYTHONPATH`에 두고 메모리 상한(1200M)과 thread 4개를 건다.
+Run from the repository root. `tools/run.sh` puts this homework's code on `PYTHONPATH` and sets a memory limit (1200M) and 4 threads.
 
 ```bash
-bash homework/hw2_2026_policy_gradients/scripts/run_exp1.sh     # Exp 1 (8개, 약 20분)
-bash homework/hw2_2026_policy_gradients/scripts/run_exp2.sh     # Exp 2 (4개, run당 약 9분)
-bash homework/hw2_2026_policy_gradients/scripts/run_exp3.sh     # Exp 3 (λ 5개, run당 11–20분)
-bash homework/hw2_2026_policy_gradients/scripts/run_exp4.sh     # Exp 4 (기본 1개 + 튜닝 seed 5개)
+bash homework/hw2_2026_policy_gradients/scripts/run_exp1.sh     # Exp 1 (8 runs, about 20 min)
+bash homework/hw2_2026_policy_gradients/scripts/run_exp2.sh     # Exp 2 (4 runs, about 9 min per run)
+bash homework/hw2_2026_policy_gradients/scripts/run_exp3.sh     # Exp 3 (5 λ values, 11–20 min per run)
+bash homework/hw2_2026_policy_gradients/scripts/run_exp4.sh     # Exp 4 (1 default + 5 tuned seeds)
 bash tools/run.sh hw2_2026_policy_gradients scripts/plot_exp1.py
 bash tools/run.sh hw2_2026_policy_gradients scripts/plot_exp2.py
 bash tools/run.sh hw2_2026_policy_gradients scripts/plot_exp3.py
 bash tools/run.sh hw2_2026_policy_gradients scripts/plot_exp4.py
 ```
 
-실행 스크립트는 끝난 run(`agent.pt`가 있는 폴더)을 건너뛰므로 중간에 끊겨도 다시 부르면 이어 간다. 결과는 `exp/`(git 제외)에 쌓인다. 이 README의 run 기록은 `runs/hw2_2026_policy_gradients/local/`에 있고, `agent.pt`는 영상에 쓴 4개 run만 올렸다.
+The run scripts skip finished runs (folders that contain `agent.pt`), so if interrupted, calling them again continues where they left off. Outputs accumulate in `exp/` (git-ignored). The run records for this README are in `runs/hw2_2026_policy_gradients/local/`, and `agent.pt` was uploaded only for the 4 runs used in the videos.
 
 ---
 
-원본 starter code와 README: [berkeleydeeprlcourse/homework_spring2026](https://github.com/berkeleydeeprlcourse/homework_spring2026)의 `hw2/`
+Original starter code and README: `hw2/` in [berkeleydeeprlcourse/homework_spring2026](https://github.com/berkeleydeeprlcourse/homework_spring2026)

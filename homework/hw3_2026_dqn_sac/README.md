@@ -1,186 +1,186 @@
 # HW3 (Spring 2026): Q-Learning and Actor-Critic
 
-[English](README.en.md) | **한국어**
+**English** | [한국어](README.ko.md)
 
-Discrete action은 DQN으로 CartPole → LunarLander(double Q) → MsPacman, continuous action은 SAC로 InvertedPendulum → HalfCheetah를 풀고 temperature auto-tuning과 clipped double-Q를 비교했다. 2.4–3.6과 3.5 선택 실험(고정 temperature sweep)까지 했다. 핵심 `TODO`는 직접 구현했고(`src/agents/dqn_agent.py`, `src/agents/sac_agent.py`, `src/scripts/run_dqn.py`, `src/scripts/run_sac.py`), 실험 스크립트·그림·이 문서는 Claude와 함께 만들었다.
+Discrete actions were solved with DQN on CartPole → LunarLander (double Q) → MsPacman, and continuous actions with SAC on InvertedPendulum → HalfCheetah; temperature auto-tuning and clipped double-Q were compared. Covered 2.4–3.6 and the optional 3.5 experiment (fixed temperature sweep). I implemented the core `TODO`s myself (`src/agents/dqn_agent.py`, `src/agents/sac_agent.py`, `src/scripts/run_dqn.py`, `src/scripts/run_sac.py`); the experiment scripts, figures, and this document were made with Claude.
 
-- 실행 위치: CartPole과 sanity check는 노트북 CPU(공용 `.venv`, `tools/run.sh`), LunarLander·Hopper는 Kaggle CPU, MsPacman·HalfCheetah는 Kaggle T4. Kaggle 실행기는 `tools/kaggle_hw3/`, 결과는 `runs/hw3_2026_dqn_sac/`에 있다.
-- eval return은 eval episode 10개의 평균이다. DQN은 greedy(ε = 0), SAC는 학습 때처럼 actor 분포에서 sample(`get_action`의 `.sample()`)해 평가한다.
+- Where it ran: CartPole and sanity checks on a laptop CPU (shared `.venv`, `tools/run.sh`), LunarLander and Hopper on Kaggle CPU, MsPacman and HalfCheetah on Kaggle T4. The Kaggle launcher is in `tools/kaggle_hw3/`, and the results are in `runs/hw3_2026_dqn_sac/`.
+- Eval return is the mean over 10 eval episodes. DQN is evaluated greedily (ε = 0); SAC is evaluated by sampling from the actor distribution as in training (`.sample()` in `get_action`).
 
-## 영상
+## Videos
 
-모두 run의 마지막 weight(`agent.pt`)이고, DQN은 greedy(ε = 0), SAC는 policy 분포에서 sample했다. seed 0–4 중 return이 가장 큰 episode를 골랐다(괄호는 5개의 범위). 성능은 아래 각 절의 eval 수치가 기준이다.
+All videos use the final weights of the run (`agent.pt`); DQN acts greedily (ε = 0) and SAC samples from the policy distribution. The episode with the highest return among seeds 0–4 was chosen (parentheses give the range over the 5). For performance, the eval numbers in each section below are the reference.
 
 | CartPole (DQN) | LunarLander (double Q) | MsPacman (double Q) |
 |---|---|---|
 | <img src="figures/videos/cartpole.gif" width="260"> | <img src="figures/videos/lunarlander.gif" width="300"> | <img src="figures/videos/mspacman.gif" width="200"> |
-| return 129(122 ~ 129) | return 298(251 ~ 298) | score 2200(690 ~ 2200), 앞 31초 |
+| return 129(122 ~ 129) | return 298(251 ~ 298) | score 2200(690 ~ 2200), first 31 s |
 
 | HalfCheetah (SAC, temperature auto-tuning) | Hopper (SAC, clipped double Q) |
 |---|---|
 | <img src="figures/videos/halfcheetah.gif" width="400"> | <img src="figures/videos/hopper.gif" width="360"> |
-| return 9662(7670 ~ 9662), 1000 step 중 앞 8초 | return 3378(1284 ~ 3378), 1000 step 중 앞 6초 |
+| return 9662(7670 ~ 9662), first 8 s of 1000 steps | return 3378(1284 ~ 3378), first 6 s of 1000 steps |
 
-- 다시 만들기: `MUJOCO_GL=egl bash tools/run.sh hw3_2026_dqn_sac scripts/make_videos.py [cartpole lunarlander mspacman halfcheetah hopper]`
+- To regenerate: `MUJOCO_GL=egl bash tools/run.sh hw3_2026_dqn_sac scripts/make_videos.py [cartpole lunarlander mspacman halfcheetah hopper]`
 
-## 2.4 CartPole: 기본 DQN
+## 2.4 CartPole: basic DQN
 
 ![CartPole DQN](figures/dqn_cartpole.png)
 
-왼쪽은 env step 대 eval return(2500 step마다 eval)이다. 오른쪽은 Q 값 점검으로, 점선은 target 복사 k번을 Bellman backup k번으로 볼 때 매 step 보상 1인 상태의 값 (1 − γ^k)/(1 − γ)이다.
+Left: eval return vs env step (eval every 2500 steps). Right: a check on the Q values; the dashed line is (1 − γ^k)/(1 − γ), the value of a state with reward 1 at every step, treating k target copies as k Bellman backups.
 
-| seed | eval이 처음 500에 닿은 step | 500인 eval 수 | 마지막 10번 평균 |
+| seed | first step with eval at 500 | evals at 500 | mean of final 10 |
 |---|---|---|---|
 | 1 | 22,500 | 2/40 | 208 |
 
-과제 기준("학습 중 한 번이라도 500")을 22,500 step에 넘었지만 500을 유지하지는 못했다. CartPole은 디버그용이고, 같은 코드로 LunarLander·MsPacman 기준을 넘었다.
+The assignment criterion ("500 at least once during training") was met at 22,500 steps, but the return did not stay at 500. CartPole is for debugging; the same code met the LunarLander and MsPacman criteria.
 
-## 2.5 Double Q: LunarLander와 MsPacman
+## 2.5 Double Q: LunarLander and MsPacman
 
-### LunarLander-v2 (50만 step, seed 1)
+### LunarLander-v2 (500k steps, seed 1)
 
 ![LunarLander double-Q DQN](figures/dqn_lunarlander.png)
 
-| eval이 처음 200에 닿은 step | 200 이상인 eval 수 | 최대 | 마지막 10번 평균 |
+| first step with eval at 200 | evals ≥ 200 | max | mean of final 10 |
 |---|---|---|---|
 | 130,000 | 20/50 | 275 | 223 |
 
-과제 기준("한 번이라도 200")을 13만 step에 넘었다. Kaggle CPU에서 50.5분, W&B run `puagxcuw`.
+The assignment criterion ("200 at least once") was met at 130k steps. 50.5 min on Kaggle CPU, W&B run `puagxcuw`.
 
-### MsPacman (100만 step, seed 1)
+### MsPacman (1M steps, seed 1)
 
 ![MsPacman train and eval return](figures/dqn_mspacman.png)
 
-- train은 episode마다 점, 최근 20 episode의 이동 평균을 선으로 그렸다. eval은 10판 평균이다.
-- eval 평균이 처음 1500에 닿은 것은 40만 step이다. 1500 이상인 eval은 100번 중 26번, 최대 eval 평균은 2776, 한 판 최대는 4840이다.
-- Kaggle T4에서 2시간 25분, W&B run `aouqrftt`.
+- Train return is plotted as one dot per episode, with the moving average over the last 20 episodes as a line. Eval is the mean of 10 games.
+- The eval mean first reached 1500 at 400k steps. 26 of 100 evals were ≥ 1500; the max eval mean was 2776 and the max single game was 4840.
+- 2 h 25 min on Kaggle T4, W&B run `aouqrftt`.
 
-| 구간 | ε | train 평균 | eval 평균 |
+| Steps | ε | train mean | eval mean |
 |---|---|---|---|
-| 0–2만 | 1.0 (random) | 240 | 60 |
-| 6만–15만 | 약 0.9 → 0.75 | 334 | 512 |
-| 15만–30만 | 약 0.75 → 0.5 | 553 | 718 |
-| 50만 이후 | 0.01 | 두 곡선이 거의 붙음 | |
+| 0–20k | 1.0 (random) | 240 | 60 |
+| 60k–150k | about 0.9 → 0.75 | 334 | 512 |
+| 150k–300k | about 0.75 → 0.5 | 553 | 718 |
+| after 500k | 0.01 | the two curves nearly overlap | |
 
-**train과 eval이 초반에 다른 이유**
-- ε = 1인 2만 step 전에는 eval이 train보다 훨씬 낮았다(60 대 240). eval은 아직 학습되지 않은 Q network의 greedy policy라 같은 행동을 되풀이하다 갇히고, train은 random하게 움직여 더 많이 먹었다.
-- 6만–30만 step에서는 반대로 eval이 높았다(512 대 334, 718 대 553). Q가 쓸 만해져 greedy 행동은 좋아졌지만 train은 ε이 0.9–0.5라 대부분 random이었다.
-- ε이 0.01이 된 50만 step 뒤로는 두 policy가 거의 같아져 곡선이 붙었다. 남은 차이는 1%의 random 행동과 noise 차이다(train은 한 판씩, eval은 10판 평균).
-- ε은 2만 step까지 1.0이고, 그 뒤 50만 step까지 0.01로 선형 감소한다(`src/configs/dqn_config.py`). eval은 `get_action`의 기본값 ε = 0을 쓴다.
+**Why train and eval differ early on**
+- Before 20k steps, while ε = 1, eval was much lower than train (60 vs 240). Eval runs the greedy policy of a Q network that is not trained yet, so it repeats the same action and gets stuck; train moved randomly and ate more.
+- From 60k–300k steps eval was higher instead (512 vs 334, 718 vs 553). Q had become usable, so greedy actions improved, but train had ε at 0.9–0.5 and was mostly random.
+- After 500k steps, where ε reaches 0.01, the two policies became nearly the same and the curves overlapped. The remaining gap comes from the 1% random actions and the difference in noise (train is one game at a time, eval a mean of 10 games).
+- ε is 1.0 up to 20k steps, then decays linearly to 0.01 at 500k steps (`src/configs/dqn_config.py`). Eval uses the `get_action` default ε = 0.
 
-## 2.6 Hyperparameter: target network 갱신 주기 (LunarLander)
+## 2.6 Hyperparameter: target network update period (LunarLander)
 
 ![LunarLander target_update_period sweep](figures/dqn_lunarlander_tup.png)
 
-| `target_update_period` | eval이 처음 200에 닿은 step | 200 이상인 eval 수 | 최대 | 마지막 10번 평균 |
+| `target_update_period` | first step with eval at 200 | evals ≥ 200 | max | mean of final 10 |
 |---|---|---|---|---|
-| 1000 (기본) | 130,000 | 20/50 | 275 | 223 |
+| 1000 (default) | 130,000 | 20/50 | 275 | 223 |
 | 2000 | 220,000 | 17/50 | 275 | 199 |
 | 3000 | 260,000 | 14/50 | 267 | 221 |
 | 4000 | 470,000 | 1/50 | 219 | 102 |
 
-- **고른 이유:** 주기가 길면 online network와 target network의 상관이 낮아져 double Q가 overestimation을 더 잘 줄일 것으로 기대했다. 반대로 target이 드물게 바뀌면 값이 복사 한 번에 한 단계씩만 전파되어 학습이 느려질 것으로 보았다.
-- **결과:** 주기가 길수록 늦게 배웠다. eval 평균이 처음 200에 닿은 시점은 13만(1000) → 22만 → 26만 → 47만 step(4000)이다. 4000은 50만 step 안에 200을 한 번만 넘어 수렴하지 못했고, 9.5만–10.5만 step의 training batch 평균 Q도 37.9(1000) → 9.2(4000)로 낮았다. 출렁임이 줄 것이라는 예상과 달리 25만 step 이후 eval 곡선(eval마다의 평균)의 표준편차는 오히려 커졌다(49 → 81).
-- **한계:** seed 1개. 기본값보다 짧은 주기는 돌리지 않았다. Q를 실제 discounted return과 비교하지 않아 overestimation이 실제로 줄었는지는 확인하지 못했다.
+- **Why this choice:** I expected a longer period to lower the correlation between the online and target networks, so that double Q would reduce overestimation better. On the other hand, if the target changes rarely, values propagate only one step per copy, so I expected learning to slow down.
+- **Result:** the longer the period, the slower the learning. The eval mean first reached 200 at 130k (1000) → 220k → 260k → 470k steps (4000). 4000 passed 200 only once within 500k steps and did not converge, and its mean training-batch Q over 95k–105k steps was also lower, 37.9 (1000) → 9.2 (4000). Contrary to the expectation that oscillation would shrink, the std of the eval curve (the per-eval means) after 250k steps grew (49 → 81).
+- **Limitations:** 1 seed. Periods shorter than the default were not run. Q was not compared with the actual discounted return, so whether overestimation actually decreased was not verified.
 
-2000·3000·4000은 Kaggle CPU에서 동시에 돌렸다(77분). W&B run `teu60uk6`, `x3f7c693`, `9bxnur31`.
+2000, 3000, and 4000 ran concurrently on Kaggle CPU (77 min). W&B runs `teu60uk6`, `x3f7c693`, `9bxnur31`.
 
-## 3.4 HalfCheetah: SAC (고정 temperature 0.1)
+## 3.4 HalfCheetah: SAC (fixed temperature 0.1)
 
 ![HalfCheetah SAC](figures/sac_halfcheetah.png)
 
-| seed | eval이 처음 6000에 닿은 step | 6000 이상인 eval 수 | 최대 | 마지막 10번 평균 |
+| seed | first step with eval at 6000 | evals ≥ 6000 | max | mean of final 10 |
 |---|---|---|---|---|
 | 1 | 345,000 | 128/200 | 9525 | 9387 |
 | 2 | 245,000 | 148/200 | 9858 | 9375 |
 
-- 두 seed 모두 과제 기준("한 번이라도 6000")을 넘었다.
-- 100만 step, Kaggle T4에서 seed마다 3시간 51분(71.7 steps/s, 두 seed를 GPU 1장씩 동시에). W&B run `bsvbvosy`, `g2nzqvvj`.
-- entropy는 3.7에서 약 −6.2로 내려갔다(6차원 action이라 최대 entropy는 6·log 2 ≈ 4.16). Q는 약 800까지 올랐다.
+- Both seeds met the assignment criterion ("6000 at least once").
+- 1M steps, 3 h 51 min per seed on Kaggle T4 (71.7 steps/s, both seeds concurrently, 1 GPU each). W&B runs `bsvbvosy`, `g2nzqvvj`.
+- Entropy dropped from 3.7 to about −6.2 (with a 6-dim action, the max entropy is 6·log 2 ≈ 4.16). Q rose to about 800.
 
 ## 3.5 Temperature auto-tuning
 
 ![HalfCheetah fixed vs auto-tuned temperature](figures/sac_halfcheetah_autotune.png)
 
-색은 방법, 선 모양은 seed(실선 1, 점선 2)다. 오른쪽 그림에서 고정 temperature run은 0.1 수평선이다. Auto-tuning은 α = exp(log α)를 Adam으로 배우고, target entropy는 −dim A = −6, 시작값은 0.1이다.
+Color is the method and line style is the seed (solid 1, dashed 2). In the right panel, the fixed-temperature runs are a horizontal line at 0.1. Auto-tuning learns α = exp(log α) with Adam; the target entropy is −dim A = −6 and the initial value is 0.1.
 
-| | 고정 0.1 (seed 1 / 2) | auto-tuning (seed 1 / 2) |
+| | fixed 0.1 (seed 1 / 2) | auto-tuning (seed 1 / 2) |
 |---|---|---|
-| 6000 첫 도달 | 34.5만 / 24.5만 | 22만 / 24.5만 |
-| 6000 이상인 eval 수 | 128 / 148 (200번 중) | 155 / 149 (200번 중) |
-| 최대 | 9525 / 9858 | 9844 / 9751 |
-| 마지막 10번 평균 | 9387 / 9375 | 9665 / 9587 |
-| α (끝) | 0.1 | 0.130 / 0.133 |
+| first reached 6000 | 345k / 245k | 220k / 245k |
+| evals ≥ 6000 | 128 / 148 (of 200) | 155 / 149 (of 200) |
+| max | 9525 / 9858 | 9844 / 9751 |
+| mean of final 10 | 9387 / 9375 | 9665 / 9587 |
+| α (final) | 0.1 | 0.130 / 0.133 |
 
-**① Auto-tuning이 고정 temperature만큼 하나?**
-seed 2개라 단정할 수 없지만 고정 0.1과 비슷하거나 조금 나았다(마지막 10번 평균 9665·9587 대 9387·9375, 6000 첫 도달 22만·24.5만 대 34.5만·24.5만 step). temperature를 손으로 고르지 않고 이만큼 얻었다.
+**① Does auto-tuning do as well as a fixed temperature?**
+With 2 seeds this is not conclusive, but it was similar to or slightly better than fixed 0.1 (mean of final 10: 9665·9587 vs 9387·9375; first reached 6000 at 220k·245k vs 345k·245k steps). This was obtained without picking the temperature by hand.
 
-**② Temperature는 어떻게 변하나?**
-α는 0.1에서 3만 step 만에 0.022까지 내려갔다가 계속 올라 100만 step에서 0.13이 되었다. 끝까지 천천히 오르고 있어 완전히 안정되지는 않았다. 내려갔다가 수렴할 것으로 예상했고, 다시 오르는 것은 예상하지 못했다.
+**② How does the temperature change?**
+α fell from 0.1 to 0.022 within 30k steps, then kept rising and reached 0.13 at 1M steps. It was still rising slowly at the end, so it had not fully settled. I expected it to drop and then converge; I did not expect it to rise again.
 
-**③ HalfCheetah에서 왜 이렇게 변하나?**
-α는 entropy가 target(−6)보다 크면 내려가고 작으면 올라간다. 초기 policy는 entropy가 약 3.7로 target보다 훨씬 커서 α가 빠르게 줄었다. 그 뒤 Q가 0에서 약 900까지 커지면서 actor가 더 결정적으로 가려 했고, entropy를 target에 붙잡아 두려면 α도 커져야 했다(Q 479 → 905일 때 α 0.077 → 0.130). 실제로 entropy는 50만 step 뒤 평균 −6.0으로 target을 지켰다. α는 reward(Q)의 크기를 따라가며 entropy와 return의 균형을 맞춘다.
+**③ Why does it change this way on HalfCheetah?**
+α decreases when the entropy is above the target (−6) and increases when it is below. The initial policy had an entropy of about 3.7, far above the target, so α dropped quickly. After that, as Q grew from 0 to about 900, the actor pushed toward more deterministic actions, and α had to grow to hold the entropy at the target (α 0.077 → 0.130 as Q went 479 → 905). The entropy did stay at the target, averaging −6.0 after 500k steps. α follows the scale of the reward (Q) and balances entropy against return.
 
-100만 step, Kaggle T4에서 seed마다 약 4시간. W&B run `tkd0v27f`, `947kotvi`.
+1M steps, about 4 h per seed on Kaggle T4. W&B runs `tkd0v27f`, `947kotvi`.
 
-### 선택 실험: 고정 temperature sweep
+### Optional experiment: fixed temperature sweep
 
 ![HalfCheetah temperature sweep](figures/sac_halfcheetah_temp_sweep.png)
 
-모두 seed 1이다. 파란색이 진할수록 β가 크고, 주황은 auto-tuning이다. 0.1은 3.4의 seed 1 run, auto-tuning은 위 seed 1 run이다.
+All runs are seed 1. Darker blue means larger β; orange is auto-tuning. 0.1 is the seed 1 run from 3.4, and auto-tuning is the seed 1 run above.
 
-| temperature | eval이 처음 6000에 닿은 step | 6000 이상인 eval 수 | 최대 | 마지막 10번 평균 | entropy (50만 step 이후 평균) |
+| temperature | first step with eval at 6000 | evals ≥ 6000 | max | mean of final 10 | entropy (mean after 500k steps) |
 |---|---|---|---|---|---|
 | 0.01 | 250,000 | 146/200 | 8638 | 8404 | −16.9 |
 | 0.05 | 235,000 | 153/200 | 9902 | 9737 | −9.3 |
 | 0.1 | 345,000 | 128/200 | 9525 | 9387 | −6.1 |
 | 0.5 | — | 0/200 | 4179 | 4140 | 1.6 |
 | 1.0 | — | 0/200 | 2812 | 2780 | 3.0 |
-| auto-tuning (끝 α 0.13) | 220,000 | 155/200 | 9844 | 9665 | −6.0 |
+| auto-tuning (final α 0.13) | 220,000 | 155/200 | 9844 | 9665 | −6.0 |
 
-**Temperature에 얼마나 민감한가?**
-0.01–0.1에서는 모두 6000을 넘었고 마지막 10번 평균도 8404–9737로 차이가 작았다. 0.5부터는 6000에 한 번도 닿지 못했다(최대 4179, 1.0은 2812). 이 두 run은 entropy가 1.6, 3.0으로 target(−6)보다 훨씬 커서 policy가 거의 무작위에 머물렀다. 반대로 0.01은 entropy −16.9로 지나치게 결정적이 되어 0.05·0.1보다 최대와 마지막 평균이 낮았다. 너무 작으면 조금 손해지만, 너무 크면(0.5 이상) 학습 자체가 안 된다.
+**How sensitive is it to the temperature?**
+All of 0.01–0.1 passed 6000, and the mean of the final 10 was close across them, 8404–9737. From 0.5 up the return never reached 6000 (max 4179; 2812 for 1.0). These two runs had entropy 1.6 and 3.0, far above the target (−6), so the policy stayed close to random. In the other direction, 0.01 had entropy −16.9 and became too deterministic, so its max and final mean were lower than those of 0.05 and 0.1. Too small a temperature costs a little; too large (0.5 or more) prevents learning altogether.
 
-**Auto-tuning은 손으로 찾지 않고 좋은 값을 찾았나?**
-끝 α가 0.13으로 잘 된 범위(0.05–0.1) 가까이에 있었고, 결과는 sweep에서 가장 좋은 0.05 바로 다음이었다(마지막 10번 평균 9665 대 9737). 6000에는 가장 먼저 닿았다(22만 step). 값 다섯 개를 따로 돌리지 않고 run 하나로 이만큼 얻었다. 모두 seed 1 하나라 작은 차이는 seed에 따라 바뀔 수 있다.
+**Did auto-tuning find a good value without a manual search?**
+The final α of 0.13 was close to the range that worked well (0.05–0.1), and the result was second only to 0.05, the best in the sweep (mean of final 10: 9665 vs 9737). It was the first to reach 6000 (220k steps). This came from a single run instead of five separate runs. All runs use seed 1 only, so small differences may change with the seed.
 
-0.01·0.05·0.5·1.0 네 run을 Kaggle T4 kernel 하나에서 동시에 돌렸다(GPU 1장에 2개씩, 각 7시간). W&B run `2q3ly6zz`(0.01), `hs9q50qk`(0.05), `nzt02mtb`(0.5), `whu8ajng`(1.0).
+The four runs 0.01, 0.05, 0.5, and 1.0 ran concurrently in one Kaggle T4 kernel (1 GPU per 2 runs, 7 h each). W&B runs `2q3ly6zz`(0.01), `hs9q50qk`(0.05), `nzt02mtb`(0.5), `whu8ajng`(1.0).
 
 ## 3.6 Clipped double-Q (Hopper)
 
 ![Hopper single-Q vs clipped double-Q](figures/sac_hopper_q.png)
 
-| | single-Q (critic 1개, mean) | clipped double-Q (critic 2개, min) |
+| | single-Q (1 critic, mean) | clipped double-Q (2 critics, min) |
 |---|---|---|
-| eval 최대 | 827 | 2266 |
-| eval 마지막 10번 평균 | 708 | 1715 |
-| eval 1500 이상 | 0/100 | 15/100 (첫 도달 39.5만 step) |
-| episode 길이 / step당 reward (마지막 10번) | 213 / 3.32 | 482 / 3.56 |
-| training batch 평균 Q (45만 step 이후) | 263 | 251 |
-| 실제 discounted return 추정 (아래) | 약 180–184 | 약 273–276 |
+| eval max | 827 | 2266 |
+| eval mean of final 10 | 708 | 1715 |
+| eval ≥ 1500 | 0/100 | 15/100 (first at 395k steps) |
+| episode length / reward per step (final 10) | 213 / 3.32 | 482 / 3.56 |
+| mean training-batch Q (after 450k steps) | 263 | 251 |
+| estimated actual discounted return (below) | about 180–184 | about 273–276 |
 
-**어느 쪽이 나았고, overestimation과는 어떤 관계인가**
-- clipped double-Q가 훨씬 나았다(eval 최대 2266 대 827, 마지막 10번 평균 1715 대 708).
-- single-Q는 Q가 더 높았는데(263 대 251) return은 절반도 안 됐다. episode 길이와 step당 reward로 실제 discounted return을 대략 계산하면 single은 약 180으로 Q가 약 43% overestimation이고, clipped는 약 275로 오히려 조금 underestimation이다. min backup이 비관적으로 잡아 overestimation을 없앤 것과 맞는다.
-- overestimation된 Q를 따라 actor가 실제로는 나쁜 행동을 좋게 보고 고르면서 성능이 떨어진 것으로 보인다.
-- 한계: seed 1개. 두 설정은 critic 수, backup 방식, actor 결합을 함께 바꾸므로 차이를 min 하나의 효과로 단정할 수 없다(아래 구현 메모). Q는 옛 policy 데이터가 섞인 buffer batch에서 잰 값이라 비교는 대략적이다.
-- 실제 discounted return 추정: episode 평균 길이 L과 step당 평균 reward r로 각 상태의 discounted return-to-go r·(1 − γ^(L−t))/(1 − γ)를 t에 대해 평균했다(γ = 0.99). entropy bonus β·H(β = 0.1, 기록된 entropy)를 reward에 더한 값까지 범위로 적었다.
+**Which was better, and how this relates to overestimation**
+- Clipped double-Q was much better (eval max 2266 vs 827, mean of final 10 1715 vs 708).
+- Single-Q had a higher Q (263 vs 251) but less than half the return. A rough estimate of the actual discounted return from episode length and reward per step gives about 180 for single, so its Q overestimates by about 43%, and about 275 for clipped, which slightly underestimates. This is consistent with the min backup being pessimistic and removing the overestimation.
+- The performance drop appears to come from the actor following the overestimated Q: it rates actions that are actually bad as good and picks them.
+- Limitations: 1 seed. The two settings change the number of critics, the backup, and how the actor combines the critics all at once, so the difference cannot be attributed to the min alone (see implementation notes below). Q is measured on buffer batches that mix in data from old policies, so the comparison is rough.
+- Estimate of the actual discounted return: with mean episode length L and mean reward per step r, the discounted return-to-go of each state, r·(1 − γ^(L−t))/(1 − γ), was averaged over t (γ = 0.99). The range extends to the value with the entropy bonus β·H (β = 0.1, logged entropy) added to the reward.
 
-50만 step, 둘을 Kaggle CPU에서 동시에 돌렸다(single 4시간 2분, clipped 5시간 17분). W&B run `q87oqofd`, `v5b7dvlk`.
+500k steps, both run concurrently on Kaggle CPU (single 4 h 2 min, clipped 5 h 17 min). W&B runs `q87oqofd`, `v5b7dvlk`.
 
-## 구현 메모
-- **actor loss와 critic 결합:** backup이 `min`이면 actor loss도 critic들의 min을, 아니면 평균을 쓴다(`sac_agent.py`의 `actor_loss_reparametrize`). 그래서 3.6의 두 설정은 critic 수와 backup뿐 아니라 actor가 보는 Q도 다르다.
-- **Entropy:** tanh-Gaussian은 entropy의 closed form이 없어 reparameterized sample 하나로 −log π(a|s)를 추정한다. critic target에는 γ(1 − d) 안쪽에 β·H(π(·|s′))를 더한다.
-- **Temperature auto-tuning:** `log_alpha`를 학습 parameter로 두고 loss E[−α(log π + H_target)]을 Adam으로 줄인다(dual gradient descent). H_target = −dim A.
-- **원본에서 고친 곳**
-  - `WANDB_MODE` 환경 변수를 따르게 했다(`log_utils.py`, 두 실행 스크립트).
-  - eval 평균이 가장 높았던 policy를 `agent_best.pt`로 따로 저장한다(`run_dqn.py`, `run_sac.py`).
-  - Pylance·pyright 타입 오류 104개를 없앴다. 대부분 시작 코드의 타입 표기를 실제로 넘기는 값에 맞춘 것이다(`Sequence[int]`, `parameters()`의 iterator, torch 2의 `LRScheduler`, `from_numpy`·`to_numpy`의 overload, replay buffer가 받는 int·float·bool). gym 0.25의 4개·5개 반환 union은 `cast`로, 늦게 채우는 속성은 `None`이 아님을 알리는 `assert`로 처리했다. 실행 동작은 그대로이고, 결과 표의 run은 모두 이 수정 전에 돌렸다.
-  - 검증: seed를 고정한 fingerprint 비교에서 수정 전후가 같았다(두 buffer의 sample, DQN(CartPole·Atari)과 SAC(auto temperature·min backup, 고정 std)의 action·update 통계·parameter, 분포 세 가지, trajectory 수집, Atari wrapper, logger). 2500 step짜리 DQN·SAC 학습도 끝까지 돌았다.
+## Implementation notes
+- **Actor loss and critic combination:** if the backup is `min`, the actor loss also uses the min over the critics; otherwise it uses the mean (`actor_loss_reparametrize` in `sac_agent.py`). So the two settings in 3.6 differ not only in the number of critics and the backup but also in the Q the actor sees.
+- **Entropy:** the tanh-Gaussian has no closed-form entropy, so −log π(a|s) is estimated from a single reparameterized sample. In the critic target, β·H(π(·|s′)) is added inside γ(1 − d).
+- **Temperature auto-tuning:** `log_alpha` is a learned parameter, and the loss E[−α(log π + H_target)] is minimized with Adam (dual gradient descent). H_target = −dim A.
+- **Changes from the original**
+  - The code follows the `WANDB_MODE` environment variable (`log_utils.py`, both run scripts).
+  - The policy with the highest eval mean is saved separately as `agent_best.pt` (`run_dqn.py`, `run_sac.py`).
+  - Removed 104 Pylance/pyright type errors. Most were fixed by matching the starter code's type annotations to the values actually passed (`Sequence[int]`, the iterator from `parameters()`, torch 2's `LRScheduler`, overloads of `from_numpy` and `to_numpy`, the int, float, and bool values the replay buffer takes). The union of 4- and 5-value returns in gym 0.25 was handled with `cast`, and attributes filled in later with an `assert` that they are not `None`. Runtime behavior is unchanged, and all runs in the result tables were run before this fix.
+  - Verification: a fixed-seed fingerprint comparison gave identical results before and after the fix (samples from both buffers; actions, update statistics, and parameters of DQN (CartPole, Atari) and SAC (auto temperature with min backup, fixed std); the three distributions; trajectory collection; the Atari wrapper; the logger). 2500-step DQN and SAC training runs also completed.
 
-## 재현
+## Reproduction
 
-**로컬.** 저장소 맨 위에서 실행한다. `tools/run.sh`가 이 과제 코드를 `PYTHONPATH`에 두고 과제 폴더로 들어가며, 메모리 상한(1200M)과 스레드 4개를 건다.
+**Local.** Run from the repository root. `tools/run.sh` puts this assignment's code on `PYTHONPATH`, changes into the assignment folder, and sets a memory cap (1200M) and 4 threads.
 
 ```bash
 bash tools/run.sh hw3_2026_dqn_sac src/scripts/run_dqn.py -cfg experiments/dqn/cartpole.yaml --eval_interval 2500
@@ -188,7 +188,7 @@ bash tools/run.sh hw3_2026_dqn_sac src/scripts/run_sac.py -cfg experiments/sac/s
 bash tools/run.sh hw3_2026_dqn_sac src/scripts/run_sac.py -cfg experiments/sac/sanity_invertedpendulum_autotune.yaml
 ```
 
-**Kaggle.** `tools/kaggle_hw3/launch.py`로 비공개 kernel을 만든다. 설정 yaml은 원본 그대로이고, 2.6과 temperature sweep만 `키=값`으로 사본을 고쳤다. 회수는 `launch.py fetch NAME -o runs/<폴더>`, W&B 업로드는 `bash tools/kaggle_hw3/wandb_sync.sh <offline-run 폴더>`다. 쓴 명령:
+**Kaggle.** `tools/kaggle_hw3/launch.py` creates a private kernel. The config yamls are unchanged from the original; only 2.6 and the temperature sweep override values in a copy with `key=value`. Fetch with `launch.py fetch NAME -o runs/<folder>` and upload to W&B with `bash tools/kaggle_hw3/wandb_sync.sh <offline-run folder>`. Commands used:
 
 ```bash
 K="python3 tools/kaggle_hw3/launch.py push"
@@ -211,7 +211,7 @@ $K hopper-q     --device cpu --hours 9   --stage 2:2 \
    --job "hop_single experiments/sac/hopper_singleq.yaml --seed 1" --job "hop_clip experiments/sac/hopper_clipq.yaml --seed 1"
 ```
 
-**그림.** 회수한 `runs/hw3_2026_dqn_sac/kaggle_hw3_*`와 로컬 CartPole run `runs/hw3_2026_dqn_sac/local/`을 읽는다.
+**Figures.** The scripts read the fetched `runs/hw3_2026_dqn_sac/kaggle_hw3_*` and the local CartPole run `runs/hw3_2026_dqn_sac/local/`.
 
 ```bash
 bash tools/run.sh hw3_2026_dqn_sac scripts/plot_dqn_cartpole.py
@@ -222,4 +222,4 @@ bash tools/run.sh hw3_2026_dqn_sac scripts/plot_sac.py
 
 ---
 
-원본 과제 코드와 설명: [berkeleydeeprlcourse/homework_spring2026](https://github.com/berkeleydeeprlcourse/homework_spring2026)의 `hw3`.
+Original assignment code and instructions: `hw3` in [berkeleydeeprlcourse/homework_spring2026](https://github.com/berkeleydeeprlcourse/homework_spring2026).

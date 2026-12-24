@@ -1,191 +1,191 @@
 # HW4 (Fall 2023): Model-Based RL
 
-[English](README.en.md) | **한국어**
+**English** | [한국어](README.ko.md)
 
-학습한 dynamics model로 계획하는 MBRL 과제다. 정규화한 상태 변화량을 예측하는 ensemble 모델을 만들고, random shooting과 CEM을 MPC로 써서 obstacles·reacher·cheetah를 풀었다. 핵심 `TODO`는 직접 구현했고(`cs285/agents/model_based_agent.py`, `cs285/scripts/run_hw4.py`), 실험 스크립트·그림·이 문서는 Claude와 함께 만들었다.
+An MBRL assignment: plan with a learned dynamics model. Built an ensemble model that predicts normalized state changes, and solved obstacles, reacher, and cheetah with random shooting and CEM as MPC. I implemented the core `TODO`s myself (`cs285/agents/model_based_agent.py`, `cs285/scripts/run_hw4.py`); the experiment scripts, figures, and this document were made with Claude.
 
-- Problem 1·2는 노트북 CPU(공용 `.venv`, `tools/run.sh`), Problem 3–6은 Kaggle T4에서 돌렸다. Kaggle 실행기는 `tools/kaggle_hw4/`, 실행 결과는 `runs/hw4_2023_model_based_rl/`에 있다.
-- eval return은 평가 trajectory(P2·P3 obstacles는 20개, 나머지는 10개)의 평균이고, 그림의 띠는 trajectory 사이 ±1 표준편차다.
+- Problems 1 and 2 ran on a laptop CPU (shared `.venv`, `tools/run.sh`), Problems 3–6 on a Kaggle T4. The Kaggle launcher is in `tools/kaggle_hw4/`, and run outputs are in `runs/hw4_2023_model_based_rl/`.
+- Eval return is the mean over evaluation trajectories (20 for P2 and P3 obstacles, 10 otherwise). The bands in the figures are ±1 standard deviation across trajectories.
 
-## 영상
+## Videos
 
 | cheetah: MBPO (rollout length 10) | obstacles: MPC (random shooting) | reacher: MPC (random shooting) |
 |---|---|---|
 | <img src="figures/videos/cheetah_mbpo.gif" width="300"> | <img src="figures/videos/obstacles_mpc.gif" width="240"> | <img src="figures/videos/reacher_mpc.gif" width="300"> |
-| SAC 정책, 500 step(5초 전체). return 964.5 | 파란 점이 agent, 초록 원이 목표, 회색이 장애물. 경로 셋(46·34·33 step) | 파란 구가 손끝, 초록 구가 목표. 200 step(4초 전체). return −250.4 |
+| SAC policy, 500 steps (the full 5 s). Return 964.5 | Blue dot: agent; green circle: goal; gray: obstacles. Three paths (46, 34, 33 steps) | Blue sphere: fingertip; green sphere: goal. 200 steps (the full 4 s). Return −250.4 |
 
-- cheetah(P6, rollout length 10): Kaggle T4. 회차 0–9 eval return은 −202, 66, 424, 754, 588, 751, 775, 832, 885, 940이다(GPU 연산이 결정적이지 않아 아래 표의 run, 마지막 864와 다르다). 평가처럼 정책 분포에서 행동을 뽑았고, seed 0–4 중 return이 가장 큰 에피소드를 골랐다(5개 범위 929–965). 하늘과 가까운 바닥은 잘랐다.
-- obstacles(P3): 노트북 CPU 17분. 회차 0–11 eval return은 최고 −23.1, 마지막 −41.7이다(원래 run은 최고 −23.1, 마지막 −52.0). 시작 위치가 무작위인 seed 1–10이 모두 목표에 도달했고, 그중 50 step 이하에서 장애물을 돌아가는 가장 긴 경로 셋을 이었다.
-- reacher(P3): Kaggle T4 41분. 회차 0–14 eval return은 0회차 −376.2 뒤로 −259 ~ −277 사이이고, 뒤 절반 평균 −267.6, 마지막 −264.9다(원래 run은 뒤 절반 −265.8, 마지막 −268.8). seed 0–4 중 return이 가장 큰 에피소드를 골랐다(seed 4, 5개 범위 −271.1 ~ −250.4). 50 step 안에 목표에 닿고 그 자리를 지킨다.
-- 다시 만들기: 각 설정(`-cfg experiments/mpc/halfcheetah_mbpo_rollout10.yaml --sac_config_file experiments/sac/halfcheetah_clipq_rollout10.yaml`, `-cfg experiments/mpc/obstacles_multi_iter.yaml`, `-cfg experiments/mpc/reacher_multi_iter.yaml`)으로 학습하면 `run_hw4.py`가 평가마다 `actor_agent.pt`를 남긴다. 그다음 `MUJOCO_GL=egl bash tools/run.sh hw4_2023_model_based_rl scripts/make_videos.py <actor_agent.pt가 있는 폴더> [--env obstacles|reacher]`
+- cheetah (P6, rollout length 10): Kaggle T4. Eval returns for iterations 0–9 were −202, 66, 424, 754, 588, 751, 775, 832, 885, 940 (GPU computation is not deterministic, so this differs from the run in the table below, whose final value is 864). Actions were sampled from the policy distribution as in evaluation, and the episode with the highest return among seeds 0–4 was chosen (range over the 5: 929–965). The sky and the floor near the camera were cropped.
+- obstacles (P3): laptop CPU, 17 min. Over iterations 0–11, the best eval return was −23.1 and the final −41.7 (original run: best −23.1, final −52.0). All of seeds 1–10, which have random start positions, reached the goal. The video joins the three longest paths among them that go around the obstacles in 50 steps or fewer.
+- reacher (P3): Kaggle T4, 41 min. Over iterations 0–14, eval return was −376.2 at iteration 0 and between −259 and −277 afterwards; mean over the second half −267.6, final −264.9 (original run: second half −265.8, final −268.8). The episode with the highest return among seeds 0–4 was chosen (seed 4; range over the 5: −271.1 to −250.4). The arm reaches the goal within 50 steps and stays there.
+- To regenerate: training with each config (`-cfg experiments/mpc/halfcheetah_mbpo_rollout10.yaml --sac_config_file experiments/sac/halfcheetah_clipq_rollout10.yaml`, `-cfg experiments/mpc/obstacles_multi_iter.yaml`, `-cfg experiments/mpc/reacher_multi_iter.yaml`) makes `run_hw4.py` save `actor_agent.pt` at every evaluation. Then run `MUJOCO_GL=egl bash tools/run.sh hw4_2023_model_based_rl scripts/make_videos.py <folder containing actor_agent.pt> [--env obstacles|reacher]`
 
-## Problem 1: Dynamics model 학습
+## Problem 1: Dynamics model training
 
-`halfcheetah_0_iter.yaml`(무작위 transition 20040개, 모델 3개, 500 step). PDF 기준은 "the loss should go below 0.2 by iteration 500"이다.
+`halfcheetah_0_iter.yaml` (20040 random transitions, 3 models, 500 steps). The PDF criterion is "the loss should go below 0.2 by iteration 500".
 
-| 설정 | 0.2 아래로 | 500 step 손실 | 파라미터 수 |
+| Config | Below 0.2 at | Loss at 500 steps | Parameters |
 |---|---|---|---|
-| 기본: 1층 · 32 | 약 175 step | 약 0.07 | 1,589 |
-| 3층 · 32 | 약 170 step | 약 0.08 | 3,701 |
-| 1층 · 128 | 약 55 step | 약 0.055 | 6,293 |
+| Default: 1 layer · 32 | ~175 steps | ~0.07 | 1,589 |
+| 3 layers · 32 | ~170 steps | ~0.08 | 3,701 |
+| 1 layer · 128 | ~55 steps | ~0.055 | 6,293 |
 
 ![P1 default](figures/p1_loss_default_l1_h32.png)
 ![P1 3 layers](figures/p1_loss_l3_h32.png)
 ![P1 width 128](figures/p1_loss_l1_h128.png)
 
-너비 128은 손실이 훨씬 빨리 내려갔고, 3층은 파라미터가 2.3배인데도 기본과 차이가 없었다. 크기만으로는 설명되지 않으니, 500 step의 짧은 학습에서 깊은 망의 최적화가 느렸던 것으로 추정한다. 학습 손실만 비교했으므로 planning 성능 차이는 알 수 없다.
+Width 128 brought the loss down much faster, while 3 layers made no difference from the default despite 2.3× the parameters. Size alone does not explain this, so I suspect the deeper network optimized more slowly in the short 500-step training. Only training loss was compared, so differences in planning performance are unknown.
 
-## Problem 2: 한 회차 MPC (obstacles)
+## Problem 2: Single-iteration MPC (obstacles)
 
-`obstacles_1_iter.yaml`, random shooting. `eval_return` = −41.7 (기준 > −70). trajectory 길이는 평균 38.4(17–101), return은 최소 −138.5, 최대 −12.6.
+`obstacles_1_iter.yaml`, random shooting. `eval_return` = −41.7 (criterion > −70). Trajectory length: mean 38.4 (17–101). Return: min −138.5, max −12.6.
 
-## Problem 3: 여러 회차 MBRL
+## Problem 3: Multi-iteration MBRL
 
 ![P3 returns](figures/p3_returns.png)
 
-| 환경 | 마지막 회차 | 최고 | 뒤 절반 평균 | PDF 기대 |
+| Environment | Final iteration | Best | Mean over second half | PDF expected |
 |---|---|---|---|---|
-| obstacles | −52.0 | −23.1 | −37.6 | −25 ~ −20 |
-| reacher | −268.8 | −259.3 | −265.8 | −300 ~ −250 |
+| obstacles | −52.0 | −23.1 | −37.6 | −25 to −20 |
+| reacher | −268.8 | −259.3 | −265.8 | −300 to −250 |
 | cheetah (horizon 15) | 394.4 | 420.8 | 386.5 | 250–350 |
 
-reacher와 cheetah는 기대 범위 안이거나 그 위다. cheetah는 회차마다 on-policy 데이터가 쌓이며 꾸준히 오른다. obstacles는 회차마다 −23 ~ −54를 오가고 평균이 기대보다 낮다. 평가 trajectory 사이 표준편차가 최대 53이고 101 step을 다 쓴 trajectory가 있어서, 목표에 못 간 trajectory 몇 개(하나에 약 −187)가 평균을 끌어내린 것으로 보인다. 회차당 모델 학습이 20 step뿐인 설정도 원인일 수 있다. 둘 다 확인하지는 않았다.
+reacher and cheetah are within or above the expected range. cheetah rises steadily as on-policy data accumulates each iteration. obstacles swings between −23 and −54 across iterations, and its mean is below the expected range. The standard deviation across evaluation trajectories reaches 53 and some trajectories used all 101 steps, so a few trajectories that did not reach the goal (about −187 each) appear to pull the mean down. The config's 20 model-training steps per iteration may also be a cause. Neither was checked.
 
-## Problem 4: 하이퍼파라미터 ablation (reacher)
+## Problem 4: Hyperparameter ablation (reacher)
 
-`reacher_ablation.yaml`에서 한 번에 하나만 바꿨다(`experiments/mpc/reacher_ablation_{ens1,ens5,seq100,seq3000,h5,h20}.yaml`). 표는 15회차 중 뒤 절반의 평균 eval return이다.
+Changed one value at a time from `reacher_ablation.yaml` (`experiments/mpc/reacher_ablation_{ens1,ens5,seq100,seq3000,h5,h20}.yaml`). The table shows the mean eval return over the second half of 15 iterations.
 
 ![P4 ablation](figures/p4_ablation.png)
 
-| 바꾼 값 | 작음 | 기본 | 큼 | 걸린 시간(분) |
+| Changed value | Smaller | Default | Larger | Time (min) |
 |---|---|---|---|---|
-| ensemble 크기 1 · 3 · 5 | −275.2 | −269.4 | −267.4 | 11 · 30 · 41 |
-| action sequence 수 100 · 1000 · 3000 | −306.2 | −269.4 | −261.1 | 16 · 30 · 36 |
+| ensemble size 1 · 3 · 5 | −275.2 | −269.4 | −267.4 | 11 · 30 · 41 |
+| number of action sequences 100 · 1000 · 3000 | −306.2 | −269.4 | −261.1 | 16 · 30 · 36 |
 | horizon 5 · 10 · 20 | −249.0 | −269.4 | −304.2 | 13 · 30 · 47 |
 
-- horizon: 짧을수록 좋았다. horizon이 길면 모델 예측 오차가 rollout 동안 쌓여 action sequence의 평가가 부정확해지고, random shooting은 7차원 × 20 = 140차원을 샘플 1000개로 찾아야 해서 좋은 sequence를 만나기 어렵다. reacher 보상은 매 step 손끝과 목표 사이 거리라서 짧게 봐도 좋은 방향을 알 수 있다.
-- ensemble: 클수록 조금 나았지만 차이는 평가 잡음 수준이다. reacher 모델은 손실 약 0.009까지 학습되어 모델끼리 예측이 거의 같으므로, 여러 모델로 평균해도 하나로 평가할 때와 크게 다르지 않다. 계산 시간은 크기에 비례해 늘었다.
-- action sequence 수: 많을수록 좋은 sequence를 만날 확률이 높아 나아지지만 1000 이상에서는 차이가 작다. 100개로는 7 × 10 = 70차원 공간을 너무 듬성듬성 덮는다.
+- horizon: shorter was better. With a long horizon, model prediction error accumulates over the rollout and makes the evaluation of action sequences inaccurate, and random shooting has to search 7 dimensions × 20 = 140 dimensions with 1000 samples, so it rarely hits a good sequence. The reacher reward is the fingertip-to-goal distance at every step, so a short look-ahead is enough to find a good direction.
+- ensemble: larger was slightly better, but the difference is at the level of evaluation noise. The reacher models train to a loss of about 0.009 and their predictions are nearly identical, so averaging over several models differs little from evaluating with one. Compute time grew in proportion to the size.
+- number of action sequences: more sequences raise the chance of hitting a good one, so results improve, but the difference is small above 1000. With 100, the 7 × 10 = 70-dimensional space is covered too sparsely.
 
-## Problem 5: CEM 대 random shooting (cheetah)
+## Problem 5: CEM vs random shooting (cheetah)
 
-`halfcheetah_cem.yaml`(CEM iteration 4)과 `halfcheetah_cem_iters2.yaml`(CEM iteration 2). random shooting은 Problem 3의 cheetah run이다(action 선택 방식과 회차 수만 다르다).
+`halfcheetah_cem.yaml` (4 CEM iterations) and `halfcheetah_cem_iters2.yaml` (2 CEM iterations). Random shooting is the cheetah run from Problem 3 (only the action selection method and the number of iterations differ).
 
 ![P5 CEM vs random](figures/p5_cem_vs_random.png)
 
-| 방법 | 회차 0 | 1 | 2 | 3 | 4 | 걸린 시간 |
+| Method | Iteration 0 | 1 | 2 | 3 | 4 | Time |
 |---|---|---|---|---|---|---|
 | random shooting | 138 | 233 | 297 | 365 | 346 | — |
-| CEM, iteration 2 | 187 | 425 | 505 | 499 | 577 | 57분 |
-| CEM, iteration 4 | 324 | 662 | 707 | 837 | **902** | 111분 |
+| CEM, 2 iterations | 187 | 425 | 505 | 499 | 577 | 57 min |
+| CEM, 4 iterations | 324 | 662 | 707 | 837 | **902** | 111 min |
 
-iteration 4는 PDF 기대("around 800 or higher")를 넘었다. iteration을 거듭할수록 샘플 분포가 좋은 영역으로 좁혀져 elite가 한 곳에 모이므로, 마지막 elite 평균이 믿을 만한 계획이 된다. iteration 2에서는 분포가 아직 넓어 흩어진 elite를 평균하게 된다. 정답을 아는 toy objective(−‖A − A*‖²)에서 첫 action 오차는 iteration 2가 0.174, 4가 0.042였다. 평가하는 sequence 총수(2000 대 4000)와 실행 시간도 두 배다.
+CEM with 4 iterations exceeded the PDF expectation ("around 800 or higher"). Each CEM iteration narrows the sampling distribution toward good regions and the elites gather in one place, so the final elite mean is a reliable plan. With 2 iterations the distribution is still wide, and the mean is taken over scattered elites. On a toy objective with a known optimum (−‖A − A*‖²), the first-action error was 0.174 with 2 iterations and 0.042 with 4. The total number of evaluated sequences (2000 vs 4000) and the run time are also doubled.
 
 ## Problem 6: MBPO (cheetah)
 
-`halfcheetah_mbpo.yaml` + `--sac_config_file experiments/sac/halfcheetah_clipq.yaml`(critic 2개의 min, temperature 0.05). rollout length만 바꾼 설정은 `experiments/{mpc,sac}/..._rollout1.yaml`, `..._rollout10.yaml`이다. SAC는 2026 HW3에서 직접 구현한 것을 그대로 썼다(구현 메모 참고).
+`halfcheetah_mbpo.yaml` + `--sac_config_file experiments/sac/halfcheetah_clipq.yaml` (min over 2 critics, temperature 0.05). The configs that change only the rollout length are `experiments/{mpc,sac}/..._rollout1.yaml` and `..._rollout10.yaml`. SAC is the one I implemented myself in 2026 HW3, used unchanged (see Implementation notes).
 
 ![P6 MBPO](figures/p6_mbpo.png)
 
-| rollout length | 회차 0–9 eval return | 처음 700 이상 | 뒤 절반 평균 | 걸린 시간 |
+| rollout length | Eval return, iterations 0–9 | First ≥ 700 | Mean over second half | Time |
 |---|---|---|---|---|
-| 0 (SAC만) | −797, −146, −19, 1, −142, 76, 350, 372, 284, 645 | — | 345.4 | 22분 |
-| 1 (Dyna식) | 54, −4, 46, 162, 279, 581, 663, 740, 689, 623 | 7회차 | 659.0 | 25분 |
-| 10 (MBPO) | 136, 132, 195, 466, 728, 681, 738, 762, 832, **864** | 4회차 | 775.4 | 39분 |
+| 0 (SAC only) | −797, −146, −19, 1, −142, 76, 350, 372, 284, 645 | — | 345.4 | 22 min |
+| 1 (Dyna-style) | 54, −4, 46, 162, 279, 581, 663, 740, 689, 623 | iteration 7 | 659.0 | 25 min |
+| 10 (MBPO) | 136, 132, 195, 466, 728, 681, 738, 762, 832, **864** | iteration 4 | 775.4 | 39 min |
 
-rollout length 10은 PDF 기대("around 700 or higher")를 넘었다.
+Rollout length 10 exceeded the PDF expectation ("around 700 or higher").
 
-세 run 모두 회차당 실제 transition 5000개, SAC update 5000번으로 같고, 다른 것은 update마다 모델로 만들어 넣는 transition 수 L뿐이다. 같은 실제 데이터로 SAC가 학습하는 데이터가 (1 + L)배가 되고, model rollout은 현재 정책의 action으로 굴리므로 지금 정책이 고를 action의 결과도 담긴다. 길이 10이 가장 빨리 배운 것은 이 데이터 증폭 효과로 본다.
+All three runs use the same 5000 real transitions and 5000 SAC updates per iteration; the only difference is L, the number of model-generated transitions added per update. From the same real data, SAC trains on (1 + L) times as much data, and since model rollouts use actions from the current policy, they also contain the outcomes of actions the current policy would choose. I attribute length 10 learning fastest to this data amplification.
 
-모델 오차가 쌓이는데도 길이 10이 나았던 것은 10 step이 짧아서 오차가 크게 쌓이지 않았기 때문이다. rollout은 실제 상태에서 시작하므로 오차는 많아야 10 step 쌓이고, 이는 episode 길이 500 step, discount 0.99의 유효 horizon(약 1/(1 − γ) = 100 step)보다 훨씬 짧다. rollout 끝 너머의 가치는 critic target r + γQ(s′, a′)가 이어 준다. 다만 HW4에서 L을 키우면 rollout length와 모델 데이터 양(실제 데이터 비율 1/(1 + L): 100% · 50% · 약 9%)이 함께 바뀌므로, 이 비교만으로 길이 자체의 효과를 떼어 볼 수는 없다. MBPO 논문은 둘을 나눠, HalfCheetah에서 길이 1 rollout을 환경 step당 400개 만든다(논문 부록 표 1).
+Length 10 did better despite accumulating model error because 10 steps is short enough that the error does not grow large. Rollouts start from real states, so error accumulates for at most 10 steps, much shorter than the 500-step episode and the effective horizon for discount 0.99 (about 1/(1 − γ) = 100 steps). The critic target r + γQ(s′, a′) carries the value beyond the end of the rollout. However, in HW4 increasing L changes both the rollout length and the amount of model data (real-data fraction 1/(1 + L): 100%, 50%, about 9%), so this comparison alone cannot isolate the effect of length itself. The MBPO paper separates the two: on HalfCheetah it generates 400 rollouts of length 1 per environment step (paper appendix, Table 1).
 
-코드는 모델 데이터를 비우지 않는다. 10회차 동안 들어가는 transition이 55만 개로 buffer 용량 100만보다 적어 아무것도 빠지지 않으므로, 9회차에도 SAC buffer의 약 45%가 0–4회차의 옛 모델이 만든 데이터다. SAC critic은 (s, a, r, s′)가 맞기만 하면 어느 정책이 만든 데이터든 쓸 수 있으므로, 옛 데이터의 문제는 주로 옛 모델의 예측 오차다. 이보다 rollout length에서 오는 오차가 더 크다고 보았지만, seed 하나이고 buffer를 비우는 실험은 하지 않아서 확인하지 못했다.
+The code never clears model data. The 10 iterations add 550k transitions, fewer than the buffer capacity of 1M, so nothing is evicted; even at iteration 9, about 45% of the SAC buffer is data generated by the old models of iterations 0–4. The SAC critic can use data from any policy as long as (s, a, r, s′) is correct, so the problem with old data is mainly the prediction error of the old models. I judged the error from rollout length to be larger than this, but with a single seed and no buffer-clearing experiment, this was not verified.
 
-길이 0은 회차마다 크게 흔들리다 마지막에 645로 올라 9회차만 보면 길이 1(623)과 비슷하지만, 뒤 절반 평균은 345 대 659로 길이 1이 앞선다.
+Length 0 swings widely across iterations and rises to 645 at the end, so at iteration 9 alone it looks similar to length 1 (623), but the mean over the second half is 345 vs 659 in favor of length 1.
 
 ## Analysis 2.1: Alternative Simulation Lemma
 
-**설정** [HW4-2023 p.2]. 표 형식 할인 MDP $M$, 보상 $\in[0,1]$, $\gamma\in(0,1)$. $(s,a)$마다 시뮬레이터를 $N$번 불러 $\widehat P(s'\mid s,a)=\text{count}(s,a,s')/N$을 만든다. $\widehat M$은 $M$에서 dynamics만 $\widehat P$로 바꾼 MDP이고, $\widehat Q^\pi,\widehat V^\pi$는 $\widehat M$에서의 가치다. 벡터 표기는 강의를 따른다 [2023 lec-17 p.8]: $P$는 $\lvert S\rvert\lvert A\rvert\times\lvert S\rvert$, $\Pi$는 $\lvert S\rvert\times\lvert S\rvert\lvert A\rvert$(원소 $\pi(a\mid s)$), $P^\pi=P\Pi$, $V^\pi=\Pi Q^\pi$.
+**Setup** [HW4-2023 p.2]. Tabular discounted MDP $M$, rewards $\in[0,1]$, $\gamma\in(0,1)$. For each $(s,a)$, call the simulator $N$ times and build $\widehat P(s'\mid s,a)=\text{count}(s,a,s')/N$. $\widehat M$ is the MDP obtained from $M$ by replacing only the dynamics with $\widehat P$, and $\widehat Q^\pi,\widehat V^\pi$ are values in $\widehat M$. Vector notation follows the lecture [2023 lec-17 p.8]: $P$ is $\lvert S\rvert\lvert A\rvert\times\lvert S\rvert$, $\Pi$ is $\lvert S\rvert\times\lvert S\rvert\lvert A\rvert$ (entries $\pi(a\mid s)$), $P^\pi=P\Pi$, $V^\pi=\Pi Q^\pi$.
 
-**보일 식**
+**To show**
 
 $$
 Q^\pi-\widehat Q^\pi=\gamma\,(I-\gamma P^\pi)^{-1}(P-\widehat P)\,\widehat V^\pi
 $$
 
-**증명**
+**Proof**
 
 $$
 \begin{aligned}
 Q^\pi-\widehat Q^\pi
-&=(I-\gamma P^\pi)^{-1}r-\widehat Q^\pi &&\text{(1) 참 MDP의 Bellman식 } Q^\pi=r+\gamma P^\pi Q^\pi\text{을 } Q^\pi\text{에 대해 푼다}\\
-&=(I-\gamma P^\pi)^{-1}r-(I-\gamma P^\pi)^{-1}(I-\gamma P^\pi)\widehat Q^\pi &&\text{(2) } \widehat Q^\pi \text{ 앞에 항등 행렬을 끼운다}\\
-&=(I-\gamma P^\pi)^{-1}(I-\gamma\widehat P^\pi)\widehat Q^\pi-(I-\gamma P^\pi)^{-1}(I-\gamma P^\pi)\widehat Q^\pi &&\text{(3) 모델 MDP의 Bellman식 } r=(I-\gamma\widehat P^\pi)\widehat Q^\pi\\
-&=(I-\gamma P^\pi)^{-1}\big[(I-\gamma\widehat P^\pi)-(I-\gamma P^\pi)\big]\widehat Q^\pi &&\text{(4) 공통 인자로 묶는다}\\
-&=\gamma\,(I-\gamma P^\pi)^{-1}(P^\pi-\widehat P^\pi)\widehat Q^\pi &&\text{(5) } I\text{가 지워지고 } +\gamma(P^\pi-\widehat P^\pi)\text{가 남는다}\\
+&=(I-\gamma P^\pi)^{-1}r-\widehat Q^\pi &&\text{(1) solve the true-MDP Bellman equation } Q^\pi=r+\gamma P^\pi Q^\pi\text{ for } Q^\pi\\
+&=(I-\gamma P^\pi)^{-1}r-(I-\gamma P^\pi)^{-1}(I-\gamma P^\pi)\widehat Q^\pi &&\text{(2) insert an identity matrix before } \widehat Q^\pi\\
+&=(I-\gamma P^\pi)^{-1}(I-\gamma\widehat P^\pi)\widehat Q^\pi-(I-\gamma P^\pi)^{-1}(I-\gamma P^\pi)\widehat Q^\pi &&\text{(3) model-MDP Bellman equation } r=(I-\gamma\widehat P^\pi)\widehat Q^\pi\\
+&=(I-\gamma P^\pi)^{-1}\big[(I-\gamma\widehat P^\pi)-(I-\gamma P^\pi)\big]\widehat Q^\pi &&\text{(4) factor out the common terms}\\
+&=\gamma\,(I-\gamma P^\pi)^{-1}(P^\pi-\widehat P^\pi)\widehat Q^\pi &&\text{(5) } I\text{ cancels and } +\gamma(P^\pi-\widehat P^\pi)\text{ remains}\\
 &=\gamma\,(I-\gamma P^\pi)^{-1}(P-\widehat P)\,\Pi\,\widehat Q^\pi &&\text{(6) } P^\pi=P\Pi,\ \widehat P^\pi=\widehat P\Pi\\
 &=\gamma\,(I-\gamma P^\pi)^{-1}(P-\widehat P)\,\widehat V^\pi &&\text{(7) } \widehat V^\pi=\Pi\widehat Q^\pi
 \end{aligned}
 $$
 
-- 역행렬이 있는 이유((1), (2)): $P^\pi$의 각 행은 확률 분포라 합이 1이므로 $\Vert P^\pi v\Vert_\infty\le\Vert v\Vert_\infty$이고 $\Vert(\gamma P^\pi)^t\Vert_\infty\le\gamma^t$다. $\gamma<1$이면 $\sum_{t\ge0}(\gamma P^\pi)^t$가 수렴하고, $(I-\gamma P^\pi)\sum_{t\ge0}(\gamma P^\pi)^t=I$이므로 이것이 역행렬이다. 원소가 $[0,1]$ 안에 있는 것만으로는 부족하다. 원소가 모두 0.9인 $3\times3$ 행렬은 고윳값이 2.7이라 급수가 발산한다. 행의 합이 1이어서 벡터를 키우지 않는다는 점이 필요하고, $\widehat P^\pi$도 마찬가지다.
-- 같은 $\Pi$와 $r$을 쓰는 이유((3), (6), (7)): $\widehat M$은 $M$에서 dynamics만 바꾼 MDP다 [HW4-2023 p.2]. 두 Q가 같은 정책 $\pi$의 가치라 $\Pi$가 같고, 보상 $r$도 같아서 (3)에서 바꿔 쓸 수 있다.
-- 강의 판과 비교 [2023 lec-17 p.9]: 강의 식 $\gamma(I-\gamma\widehat P^\pi)^{-1}(P-\widehat P)V^\pi$는 (1)에서 모델 MDP의 식으로 $\widehat Q^\pi$를 쓰고 (3)에서 참 MDP의 Bellman식을 쓴다. 과제 판은 두 MDP의 역할이 바뀌어, 평가 연산자는 참 MDP의 것이고 확률 차이에 곱하는 가치는 모델 MDP의 것이다.
-- 수치 확인: `scripts/check_simulation_lemma.py`가 무작위 MDP와 count 기반 모델에서 양변을 직접 계산한다. 세 설정($\lvert S\rvert,\lvert A\rvert,\gamma,N$ = (4, 3, 0.9, 5), (10, 4, 0.99, 20), (3, 2, 0.5, 2))에서 양변의 최대 차이는 $3\times10^{-13}$ 이하였고, $(P-\widehat P)$를 $(\widehat P-P)$로 뒤집으면 차이가 0.6–3.0으로 벌어진다.
+- Why the inverse exists ((1), (2)): each row of $P^\pi$ is a probability distribution and sums to 1, so $\Vert P^\pi v\Vert_\infty\le\Vert v\Vert_\infty$ and $\Vert(\gamma P^\pi)^t\Vert_\infty\le\gamma^t$. For $\gamma<1$, $\sum_{t\ge0}(\gamma P^\pi)^t$ converges, and $(I-\gamma P^\pi)\sum_{t\ge0}(\gamma P^\pi)^t=I$, so this sum is the inverse. Entries in $[0,1]$ alone are not enough. A $3\times3$ matrix with all entries 0.9 has eigenvalue 2.7, so the series diverges. What is needed is that the rows sum to 1 and therefore do not enlarge vectors; the same holds for $\widehat P^\pi$.
+- Why the same $\Pi$ and $r$ are used ((3), (6), (7)): $\widehat M$ is $M$ with only the dynamics changed [HW4-2023 p.2]. Both Q's are values of the same policy $\pi$, so $\Pi$ is the same, and the reward $r$ is also the same, so it can be substituted in (3).
+- Comparison with the lecture version [2023 lec-17 p.9]: the lecture's $\gamma(I-\gamma\widehat P^\pi)^{-1}(P-\widehat P)V^\pi$ writes $\widehat Q^\pi$ with the model-MDP equation in (1) and uses the true-MDP Bellman equation in (3). The homework version swaps the roles of the two MDPs: the evaluation operator belongs to the true MDP, and the value multiplying the probability difference belongs to the model MDP.
+- Numerical check: `scripts/check_simulation_lemma.py` computes both sides directly on random MDPs with count-based models. In three settings ($\lvert S\rvert,\lvert A\rvert,\gamma,N$ = (4, 3, 0.9, 5), (10, 4, 0.99, 20), (3, 2, 0.5, 2)), the maximum difference between the two sides was at most $3\times10^{-13}$; flipping $(P-\widehat P)$ to $(\widehat P-P)$ widens the difference to 0.6–3.0.
 
-## Analysis 2.2: 어느 진술이 맞나
+## Analysis 2.2: Which statements are true
 
-**답: 1과 3이 맞고, 2와 4는 틀리다.**
+**Answer: 1 and 3 are true; 2 and 4 are false.**
 
-PDF Hint 1에 따라, 인용한 부등식을 올바르게 적용했고 적용 전에 그 가정이 성립해야 맞는 진술로 본다 [HW4-2023 p.3]. Hoeffding은 i.i.d. 표본과 정해진 범위를 가정한다 [2023 lec-17 p.6]. $(s,a)$에서 관측한 다음 상태 $s'_i$마다 $X_i=\mathbb{I}_{s'_i}\cdot V=V(s'_i)$로 두면 $\mathbb E[X_i]=P(\cdot\mid s,a)\cdot V$, $\frac1N\sum_iX_i=\widehat P(\cdot\mid s,a)\cdot V$다. $s'_i$들은 독립이지만, $V$가 바로 그 표본들로 계산된 벡터이면 $X_i$들이 독립이라고 할 수 없다.
+Following PDF Hint 1, a statement counts as true only if the cited inequality is applied correctly and its assumptions hold before it is applied [HW4-2023 p.3]. Hoeffding assumes i.i.d. samples with a fixed range [2023 lec-17 p.6]. For each next state $s'_i$ observed from $(s,a)$, let $X_i=\mathbb{I}_{s'_i}\cdot V=V(s'_i)$; then $\mathbb E[X_i]=P(\cdot\mid s,a)\cdot V$ and $\frac1N\sum_iX_i=\widehat P(\cdot\mid s,a)\cdot V$. The $s'_i$ are independent, but if $V$ is a vector computed from those same samples, the $X_i$ cannot be called independent.
 
-**네 벡터** (hat은 관측한 transition으로 만든 모델 MDP $\widehat M$의 값이다 [HW4-2023 p.2]. star는 최적이라는 뜻일 뿐 데이터와 관계없다)
+**The four vectors** (hat denotes values of the model MDP $\widehat M$ built from the observed transitions [HW4-2023 p.2]; star only means optimal and has nothing to do with the data)
 
-| 벡터 | 어느 MDP | 관측한 transition과 무관한가 |
+| Vector | Which MDP | Relation to the observed transitions |
 |---|---|---|
-| $V^\pi$ | 참 $M$ | 무관 |
-| $V^\star$ | 참 $M$ | 무관 |
-| $\widehat V^\pi$ | 모델 $\widehat M$ | 의존 |
-| $\widehat V^\star$ | 모델 $\widehat M$ | 의존 |
+| $V^\pi$ | true $M$ | independent |
+| $V^\star$ | true $M$ | independent |
+| $\widehat V^\pi$ | model $\widehat M$ | dependent |
+| $\widehat V^\star$ | model $\widehat M$ | dependent |
 
-**진술별 판단**
-1. **맞다.**
-   - 첫 부등호($\lvert(P-\widehat P)(\cdot\mid s,a)\cdot V\rvert\le\Vert P(\cdot\mid s,a)-\widehat P(\cdot\mid s,a)\Vert_1\Vert V\Vert_\infty$, Hölder)는 확률이 들지 않는 결정적 부등식이라 데이터에 의존하는 $\widehat V^\pi$에도 성립한다. 보상이 $[0,1]$이라 $\Vert\widehat V^\pi\Vert_\infty\le1/(1-\gamma)$도 항상 성립한다.
-   - 둘째 부등호의 좌변 $\max_{s,a}\Vert P-\widehat P\Vert_1$에는 $V$가 없어서 독립성 문제가 생기지 않는다.
-   - 상수: 이산 분포 집중 [2023 lec-17 p.7]에 union bound($\delta/(\lvert S\rvert\lvert A\rvert)$)를 쓰면 $\sqrt{\lvert S\rvert/N}+\sqrt{\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$이고, $\log(\lvert S\rvert\lvert A\rvert/\delta)\ge1$이면 두 항을 묶어 $2\sqrt{\cdots}=\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$이다.
-   - 진술이 든 "Hoeffding과 union bound"로도 나온다. $\Vert x\Vert_1=\max_{u\in\{\pm1\}^{\lvert S\rvert}}u\cdot x$이고 부호 벡터 $u$는 데이터와 무관하다. $u$마다 범위 2인 Hoeffding을 쓰고 $2^{\lvert S\rvert}\lvert S\rvert\lvert A\rvert$개 사건에 union bound를 걸면 $\sqrt{2(\lvert S\rvert\log2+\log(\lvert S\rvert\lvert A\rvert/\delta))/N}$이고, $\lvert S\rvert\lvert A\rvert/\delta\ge2$이면 이것도 위 값 이하다. $\lvert S\rvert$는 부호 벡터 $2^{\lvert S\rvert}$개에 건 union bound에서 온다.
-   - 이 bound는 $\pi$와 무관하므로 모든 $\pi$에 동시에 성립한다.
-2. **틀리다.** $\widehat V^\pi$는 관측한 transition으로 만든 $\widehat M$의 값이라, $X_i=\widehat V^\pi(s'_i)$들이 독립이라는 Hoeffding의 가정이 성립하지 않는다. 이 양은 1번처럼 1-norm 경로로 묶어야 하고, 그러면 $\sqrt{\lvert S\rvert}$가 붙는다.
-3. **맞다.** $V^\star$는 참 MDP의 최적 가치라 데이터와 무관한 고정 벡터다. 그래서 $X_i$들이 독립이고 $0\le X_i\le\Vert V^\star\Vert_\infty\le1/(1-\gamma)$다. PDF Hint 3의 형식대로 $(s,a)$마다 확률 $1-\delta/(\lvert S\rvert\lvert A\rvert)$ 이상으로 $\sqrt{2\Vert V^\star\Vert_\infty^2\log(2\lvert S\rvert\lvert A\rvert/\delta)/N}$이 성립한다. 양쪽 꼬리를 쓰므로 로그 안에 2가 붙고, $\lvert S\rvert\lvert A\rvert$개 사건에 union bound를 걸면 무한 노름 bound가 된다. 범위 폭을 $\Vert V\Vert_\infty$로 잡으면 $\Vert V\Vert_\infty\sqrt{\log(2\lvert S\rvert\lvert A\rvert/\delta)/(2N)}$까지 줄어드는데, Hint 3의 상수는 폭 $2\Vert V\Vert_\infty$에 해당하는 2배 느슨한 상한이라 여전히 맞다.
-4. **틀리다.** $\widehat V^\star$는 $\widehat M$의 최적 가치라 데이터에 의존한다. 2번과 같은 이유로 Hoeffding을 바로 쓸 수 없고, 1-norm 경로를 쓰면 $\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$ 꼴이 된다.
+**Statement by statement**
+1. **True.**
+   - The first inequality ($\lvert(P-\widehat P)(\cdot\mid s,a)\cdot V\rvert\le\Vert P(\cdot\mid s,a)-\widehat P(\cdot\mid s,a)\Vert_1\Vert V\Vert_\infty$, Hölder) is deterministic, with no probability involved, so it also holds for the data-dependent $\widehat V^\pi$. Since rewards are in $[0,1]$, $\Vert\widehat V^\pi\Vert_\infty\le1/(1-\gamma)$ also always holds.
+   - The left side of the second inequality, $\max_{s,a}\Vert P-\widehat P\Vert_1$, contains no $V$, so the independence problem does not arise.
+   - Constant: applying a union bound ($\delta/(\lvert S\rvert\lvert A\rvert)$) to the concentration of discrete distributions [2023 lec-17 p.7] gives $\sqrt{\lvert S\rvert/N}+\sqrt{\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$, and if $\log(\lvert S\rvert\lvert A\rvert/\delta)\ge1$ the two terms combine into $2\sqrt{\cdots}=\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$.
+   - The same bound also follows from "Hoeffding and union bound", which the statement cites. $\Vert x\Vert_1=\max_{u\in\{\pm1\}^{\lvert S\rvert}}u\cdot x$, and the sign vectors $u$ do not depend on the data. Applying Hoeffding with range 2 for each $u$ and a union bound over $2^{\lvert S\rvert}\lvert S\rvert\lvert A\rvert$ events gives $\sqrt{2(\lvert S\rvert\log2+\log(\lvert S\rvert\lvert A\rvert/\delta))/N}$, which is also at most the value above when $\lvert S\rvert\lvert A\rvert/\delta\ge2$. The $\lvert S\rvert$ comes from the union bound over the $2^{\lvert S\rvert}$ sign vectors.
+   - This bound does not depend on $\pi$, so it holds for all $\pi$ simultaneously.
+2. **False.** $\widehat V^\pi$ is a value of $\widehat M$, which is built from the observed transitions, so Hoeffding's assumption that the $X_i=\widehat V^\pi(s'_i)$ are independent does not hold. This quantity has to be bounded through the 1-norm route as in statement 1, which adds a $\sqrt{\lvert S\rvert}$.
+3. **True.** $V^\star$ is the optimal value of the true MDP, a fixed vector independent of the data. So the $X_i$ are independent and $0\le X_i\le\Vert V^\star\Vert_\infty\le1/(1-\gamma)$. In the form of PDF Hint 3, for each $(s,a)$ the bound $\sqrt{2\Vert V^\star\Vert_\infty^2\log(2\lvert S\rvert\lvert A\rvert/\delta)/N}$ holds with probability at least $1-\delta/(\lvert S\rvert\lvert A\rvert)$. The 2 inside the log comes from using both tails, and a union bound over $\lvert S\rvert\lvert A\rvert$ events gives the infinity-norm bound. Taking the range width as $\Vert V\Vert_\infty$ tightens this to $\Vert V\Vert_\infty\sqrt{\log(2\lvert S\rvert\lvert A\rvert/\delta)/(2N)}$; the constant in Hint 3 is a 2× looser upper bound corresponding to width $2\Vert V\Vert_\infty$, so it is still correct.
+4. **False.** $\widehat V^\star$ is the optimal value of $\widehat M$ and depends on the data. For the same reason as statement 2, Hoeffding cannot be applied directly, and the 1-norm route gives a bound of the form $\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$.
 
-고정된 벡터에는 Hoeffding으로 $\sqrt{\lvert S\rvert}$ 없는 bound가 나오지만, Alternative lemma에 들어 있는 $\widehat V^\pi$는 데이터에 의존해서 1-norm 경로를 써야 한다. 2.1의 식, 둘째 보조정리 [2023 lec-17 p.10], 진술 1을 이으면 $\Vert Q^\pi-\widehat Q^\pi\Vert_\infty\le\frac{\gamma}{1-\gamma}\Vert(P-\widehat P)\widehat V^\pi\Vert_\infty\le\frac{\gamma}{(1-\gamma)^2}\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$이고, 강의 판과 같은 차수(표본 수에 $1/\sqrt N$, horizon에 제곱)다 [2023 lec-17 p.11–12].
+For a fixed vector, Hoeffding gives a bound without $\sqrt{\lvert S\rvert}$, but the $\widehat V^\pi$ in the Alternative lemma depends on the data, so the 1-norm route is needed. Chaining the equation from 2.1, the second lemma [2023 lec-17 p.10], and statement 1 gives $\Vert Q^\pi-\widehat Q^\pi\Vert_\infty\le\frac{\gamma}{1-\gamma}\Vert(P-\widehat P)\widehat V^\pi\Vert_\infty\le\frac{\gamma}{(1-\gamma)^2}\sqrt{4\lvert S\rvert\log(\lvert S\rvert\lvert A\rvert/\delta)/N}$, the same order as the lecture version ($1/\sqrt N$ in the number of samples, quadratic in the horizon) [2023 lec-17 p.11–12].
 
-## 구현 메모
+## Implementation notes
 
-- 모델: 다음 상태 대신 정규화한 상태 변화량을 예측한다. 입력·출력 통계는 매 회차 replay buffer 전체로 다시 구하고, 학습과 예측이 같은 `register_buffer` 값을 쓴다. 표준편차가 정확히 0인 차원(obstacles `obs[2:4]` 목표, reacher `obs[17:20]` 목표, cheetah `obs[19]` 몸통 y)이 있어서 분모에 상수 1e-8을 더한다. 학습에 안 쓴 무작위 transition에서 정규화 MSE는 0.077(학습 손실 0.074)이다.
-- action sequence 평가: ensemble의 모델마다 자기 rollout의 상태로 따로 굴리고 보상 합을 ensemble 평균한다. 보상은 예측한 다음 관측으로 계산한다(환경의 `step`과 같다). PDF는 "discounted"라고 쓰지만 주어진 코드를 따라 discount 없이 더한다.
+- Model: predicts the normalized state change instead of the next state. Input and output statistics are recomputed from the whole replay buffer every iteration, and training and prediction use the same `register_buffer` values. Some dimensions have a standard deviation of exactly 0 (obstacles `obs[2:4]` goal, reacher `obs[17:20]` goal, cheetah `obs[19]` torso y), so a constant 1e-8 is added to the denominator. On random transitions not used in training, the normalized MSE is 0.077 (training loss 0.074).
+- Action sequence evaluation: each model in the ensemble is rolled out separately on the states of its own rollout, and the reward sums are averaged over the ensemble. Rewards are computed from the predicted next observation (same as the environment's `step`). The PDF says "discounted", but following the given code, rewards are summed without discount.
 - CEM
-  - 첫 iteration은 uniform 샘플을 그대로 평가한다. elite는 보상 상위 5개다(코드는 보상 최대화, PDF 식은 비용 최소화).
-  - 평균·표준편차는 시점·action 차원마다 따로 둔다(대각 Gaussian, `(H, ac_dim)`).
-  - `cem_alpha`는 PDF와 코드에 정의가 없어서 새 elite 통계의 가중치로 해석했다: μ ← α·μ̂ + (1 − α)·μ. 설정값 1이면 새 elite 통계로 그대로 바꾼다. 초깃값은 uniform 샘플 전체의 평균·표준편차다(α = 1이면 영향 없음).
-  - 샘플은 매 iteration action 범위로 clip한 뒤 평가한다. 모델이 본 적 없는 범위 밖 action을 평가하지 않기 위해서다.
-  - 마지막 elite 평균 sequence의 첫 action을 반환한다.
-- MBPO rollout: 다음 관측은 코드 주석대로 ensemble 예측의 평균이다. 강의는 ensemble 예측을 확률 혼합으로 다루라고 하지만(MPC 쪽은 그렇게 했다), 과제 기준과 비교할 수 있도록 주석을 따랐다.
-- SAC: `cs285/agents/soft_actor_critic.py`가 2026 HW3에서 직접 구현한 SAC의 바이트 동일 사본(`cs285/agents/hw3_2026_sac/sac_agent.py`)을 상속한다. adapter는 2023 설정의 인자 두 개(`actor_gradient_type`은 reparametrize, `num_actor_samples`는 1만 허용)를 받고, numpy batch를 tensor로 바꾸고, SAC가 HW4와 같은 `pytorch_util`(같은 device)을 쓰게 한다.
-- 패키지 버전: 공용 `.venv`(Python 3.10, torch 2.9.1, gym 0.25.2, mujoco 3.4.0, numpy 1.26.4)로 돌렸고, 과제 `requirements.txt`의 고정 버전(mujoco 2.2.0, torch 1.13.1)과 다르다. Kaggle에서도 `uv.lock`의 같은 버전을 설치한다.
+  - The first iteration evaluates the uniform samples as they are. The elites are the top 5 by reward (the code maximizes reward; the PDF equation minimizes cost).
+  - Mean and standard deviation are kept separately for each time step and action dimension (diagonal Gaussian, `(H, ac_dim)`).
+  - `cem_alpha` is not defined in the PDF or the code, so I interpreted it as the weight on the new elite statistics: μ ← α·μ̂ + (1 − α)·μ. With the configured value 1, the statistics are replaced by the new elite statistics. The initial values are the mean and standard deviation of all uniform samples (no effect when α = 1).
+  - Samples are clipped to the action range at every iteration before evaluation. This avoids evaluating out-of-range actions the model has never seen.
+  - Returns the first action of the final elite mean sequence.
+- MBPO rollout: the next observation is the mean of the ensemble predictions, as the code comment says. The lecture says to treat ensemble predictions as a probabilistic mixture (the MPC side does this), but I followed the comment so the results are comparable with the homework criteria.
+- SAC: `cs285/agents/soft_actor_critic.py` subclasses a byte-identical copy (`cs285/agents/hw3_2026_sac/sac_agent.py`) of the SAC I implemented myself in 2026 HW3. The adapter accepts two arguments from the 2023 configs (`actor_gradient_type` allows only reparametrize, `num_actor_samples` only 1), converts numpy batches to tensors, and makes SAC use the same `pytorch_util` (same device) as HW4.
+- Package versions: ran with the shared `.venv` (Python 3.10, torch 2.9.1, gym 0.25.2, mujoco 3.4.0, numpy 1.26.4), which differs from the pinned versions in the homework `requirements.txt` (mujoco 2.2.0, torch 1.13.1). Kaggle also installs the same versions from `uv.lock`.
 
-## 재현
+## Reproduction
 
-로컬(저장소 맨 위에서):
+Local (from the repository root):
 
 ```bash
-bash tools/run.sh hw4_2023_model_based_rl cs285/scripts/run_hw4.py -cfg experiments/mpc/halfcheetah_0_iter.yaml       # P1 (_l3, _h128 설정도 같은 방식)
+bash tools/run.sh hw4_2023_model_based_rl cs285/scripts/run_hw4.py -cfg experiments/mpc/halfcheetah_0_iter.yaml       # P1 (same for the _l3, _h128 configs)
 bash tools/run.sh hw4_2023_model_based_rl cs285/scripts/run_hw4.py -cfg experiments/mpc/obstacles_1_iter.yaml          # P2
-bash tools/run.sh hw4_2023_model_based_rl scripts/plot_hw4.py                                                          # 그림
+bash tools/run.sh hw4_2023_model_based_rl scripts/plot_hw4.py                                                          # figures
 ```
 
-Kaggle(GPU, 비공개 커널):
+Kaggle (GPU, private kernel):
 
 ```bash
 python3 tools/kaggle_hw4/launch.py push p3 --device gpu --hours 5 --stage 3:1 \
@@ -194,6 +194,6 @@ python3 tools/kaggle_hw4/launch.py push p3 --device gpu --hours 5 --stage 3:1 \
 python3 tools/kaggle_hw4/launch.py fetch p3 -o runs/hw4_2023_model_based_rl/kaggle_hw4_p3_20261130
 ```
 
-P4–P6의 job별 명령과 설정은 `runs/hw4_2023_model_based_rl/`의 `kaggle_hw4_p4_20261130/`, `kaggle_hw4_p5_20261130/`, `kaggle_hw4_p6_20261201/`에 있는 `summary.json`과 `jobs/<job>/`에 있다. 영상용으로 다시 돌린 cheetah·reacher는 같은 곳의 `kaggle_hw4_p6video_20261216/`, `kaggle_hw4_p3reacher_20261219/`다.
+Per-job commands and configs for P4–P6 are in `summary.json` and `jobs/<job>/` inside `kaggle_hw4_p4_20261130/`, `kaggle_hw4_p5_20261130/`, `kaggle_hw4_p6_20261201/` under `runs/hw4_2023_model_based_rl/`. The cheetah and reacher reruns for the videos are `kaggle_hw4_p6video_20261216/` and `kaggle_hw4_p3reacher_20261219/` in the same place.
 
-과제 원본(starter code)은 [berkeleydeeprlcourse/homework_fall2023](https://github.com/berkeleydeeprlcourse/homework_fall2023)의 `hw4` 폴더다.
+The original assignment (starter code) is the `hw4` folder of [berkeleydeeprlcourse/homework_fall2023](https://github.com/berkeleydeeprlcourse/homework_fall2023).
